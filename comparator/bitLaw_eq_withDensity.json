@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge_bitLaw_eq_withDensity",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "BanditRate.bitLaw_eq_withDensity",
+        "BanditRate.fairCoin._proof_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

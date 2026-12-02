@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge_not_isTVSeparable_range_bitLaw",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "BanditRate.not_isTVSeparable_range_bitLaw",
+        "BanditRate.fairCoin._proof_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

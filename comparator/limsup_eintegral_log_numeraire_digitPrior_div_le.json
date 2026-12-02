@@ -1,0 +1,14 @@
+{
+    "challenge_module": "Challenge_limsup_eintegral_log_numeraire_digitPrior_div_le",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "BanditRate.limsup_eintegral_log_numeraire_digitPrior_div_le",
+        "BanditRate.fairCoin._proof_1",
+        "BanditRate.digitPrior._proof_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

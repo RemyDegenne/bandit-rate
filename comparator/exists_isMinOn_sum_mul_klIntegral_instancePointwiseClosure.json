@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_exists_isMinOn_sum_mul_klIntegral_instancePointwiseClosure",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "BanditRate.exists_isMinOn_sum_mul_klIntegral_instancePointwiseClosure"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge_log_two_lt_klDiv_of_mem_constraintNull_halfMeanConstraint",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "BanditRate.log_two_lt_klDiv_of_mem_constraintNull_halfMeanConstraint",
+        "BanditRate.halfMeanConstraint._proof_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

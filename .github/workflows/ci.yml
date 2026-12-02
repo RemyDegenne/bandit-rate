@@ -1,0 +1,66 @@
+name: CI
+
+# Build (Mathlib's and Tau Ceti's prebuilt files, warnings as errors), Mathlib's linters, the pins
+# (everything LMLExplore pins is at LMLExplore's revision), the library root, and the comparator
+# challenges.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build and check
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.0
+        with:
+          tool-cache: false
+          android: true
+          dotnet: false
+          haskell: false
+          large-packages: false
+          docker-images: false
+          swap-storage: false
+
+      - name: Check out the project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install elan
+        # Retried: the installer downloads elan from GitHub's releases, which sometimes time out.
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4; do
+            if curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+                | sh -s -- -y --default-toolchain none; then
+              break
+            fi
+            [ "$attempt" = 4 ] && exit 1
+            sleep $((attempt * 30))
+          done
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build
+        run: bash scripts/check-build.sh BanditRate
+
+      - name: Mathlib's linters
+        run: lake lint
+
+      - name: Pins are LMLExplore's
+        run: bash scripts/check-pins.sh
+
+      - name: The library root lists every module
+        run: lake exe mk_all --check --lib BanditRate
+
+      - name: Build the comparator challenges
+        run: lake build Comparator

@@ -1,0 +1,14 @@
+{
+    "challenge_module": "Challenge_not_forall_absolutelyContinuous_halfDiracNull",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "BanditRate.not_forall_absolutelyContinuous_halfDiracNull",
+        "BanditRate.halfDirac._proof_1",
+        "BanditRate.halfDirac._proof_2"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

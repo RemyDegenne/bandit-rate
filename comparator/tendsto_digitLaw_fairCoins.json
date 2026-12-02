@@ -1,0 +1,15 @@
+{
+    "challenge_module": "Challenge_tendsto_digitLaw_fairCoins",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "BanditRate.tendsto_digitLaw_fairCoins",
+        "BanditRate.instIsProbabilityMeasureForallNatBoolFairCoins",
+        "BanditRate.instIsProbabilityMeasureForallNatBoolDigitLaw",
+        "BanditRate.fairCoin._proof_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_designRate_mul_lt_eintegral_log_of_stopSet_empty",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "BanditRate.designRate_mul_lt_eintegral_log_of_stopSet_empty"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

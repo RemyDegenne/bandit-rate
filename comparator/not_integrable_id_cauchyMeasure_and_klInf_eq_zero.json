@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_not_integrable_id_cauchyMeasure_and_klInf_eq_zero",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "BanditRate.not_integrable_id_cauchyMeasure_and_klInf_eq_zero"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

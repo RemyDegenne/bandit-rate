@@ -1,0 +1,53 @@
+# The Lean formalization of "The optimal rates of sequential testing and bandit identification",
+# on top of LMLExplore. LMLExplore brings Mathlib, Tau Ceti, LML and Statlib at the versions it
+# pins: never require them here, or at other revisions (`scripts/check-pins.sh` checks).
+name = "BanditRate"
+defaultTargets = ["BanditRate"]
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = true
+weak.linter.style.longFile = 1500
+weak.linter.style.longFileDefValue = 1500
+
+[[require]]
+name = "LMLExplore"
+git = "https://github.com/LeanMachineLearning/LMLExplore"
+rev = "main"
+
+[[lean_lib]]
+name = "BanditRate"
+
+# Comparator (https://github.com/leanprover/comparator) challenge and solution modules for the
+# results of formalization.yaml that this repository proves; see comparator/README.md. The
+# challenge modules redeclare project and LMLExplore names, so they are globs of a library with a
+# stub root, never imported by a library root. One "Challenge_<name>" entry per line of
+# comparator/targets.txt.
+[[lean_lib]]
+name = "Comparator"
+srcDir = "comparator"
+leanOptions = { weak.linter.mathlibStandardSet = false, weak.linter.style.header = false }
+globs = [
+  "Comparator",
+  "Solution",
+  "Challenge_tendsto_digitLaw_fairCoins",
+  "Challenge_klDiv_fairCoins_digitLaw",
+  "Challenge_limsup_eintegral_log_numeraire_digitPrior_div_le",
+  "Challenge_bitLaw_eq_withDensity",
+  "Challenge_tvDist_bitLaw",
+  "Challenge_not_isTVSeparable_range_bitLaw",
+  "Challenge_not_exists_isEProcess_attainsBipolarRate_bitLaw",
+  "Challenge_not_exists_isLevelStoppingTime_forall_bitLaw",
+  "Challenge_klInf_constraintNull_halfMeanConstraint",
+  "Challenge_log_two_lt_klDiv_of_mem_constraintNull_halfMeanConstraint",
+  "Challenge_not_integrable_id_cauchyMeasure_and_klInf_eq_zero",
+  "Challenge_maxEPower_expDyadicLaw_eq_zero_and_klInf_eq_top",
+  "Challenge_not_forall_absolutelyContinuous_halfDiracNull",
+  "Challenge_maxLogGrowth_two_cosetNull_zero",
+  "Challenge_designRate_mul_lt_eintegral_log_of_stopSet_empty",
+  "Challenge_exists_isMinOn_sum_mul_klIntegral_instancePointwiseClosure",
+]

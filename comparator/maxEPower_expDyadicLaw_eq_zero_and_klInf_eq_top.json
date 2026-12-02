@@ -1,0 +1,14 @@
+{
+    "challenge_module": "Challenge_maxEPower_expDyadicLaw_eq_zero_and_klInf_eq_top",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "BanditRate.maxEPower_expDyadicLaw_eq_zero_and_klInf_eq_top",
+        "BanditRate.expDyadicLaw._proof_3",
+        "BanditRate.expDyadicLaw._proof_4"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

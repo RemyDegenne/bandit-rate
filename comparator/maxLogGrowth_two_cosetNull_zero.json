@@ -1,0 +1,15 @@
+{
+    "challenge_module": "Challenge_maxLogGrowth_two_cosetNull_zero",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "BanditRate.maxLogGrowth_two_cosetNull_zero",
+        "BanditRate.cosetNull._proof_1",
+        "BanditRate.cosetNull._proof_2",
+        "BanditRate.cosetNull._proof_3"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

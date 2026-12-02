@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge_klDiv_fairCoins_digitLaw",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "BanditRate.klDiv_fairCoins_digitLaw",
+        "BanditRate.fairCoin._proof_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}
