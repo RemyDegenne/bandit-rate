@@ -1,6 +1,6 @@
 # Paper roadmap: The optimal rates of sequential testing and bandit identification
 
-Paper: RemyDegenne/bandit-rate · LMLExplore e2b4c53fb446 · LMLRoadmaps b204221bb3c4 · Refreshed 2026-12-05
+Paper: RemyDegenne/bandit-rate · LMLExplore 9bef08d71161 · LMLRoadmaps b204221bb3c4 · Refreshed 2026-12-05
 
 ## Items
 
