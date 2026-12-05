@@ -5,7 +5,8 @@
 #
 # Usage: scripts/check-build.sh [library]        (default: the package's main library)
 #
-# Like scripts/build.sh, it acts on the Git checkout of the current directory.
+# Like scripts/build.sh, it acts on the Git checkout of the current directory: CI runs
+# lml-paper-template's copy from the paper project's root.
 set -euo pipefail
 
 root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"

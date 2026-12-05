@@ -1,0 +1,194 @@
+\section{Counterexamples}\label{app:counterexamples}
+
+\subsection{A dominated class}\label{app:dominated}
+
+The class of the following counterexample is dominated by a probability measure, but it is not separable in total variation.
+It complements \cref{universal-dominated-separable}.
+
+\begin{counterexample}[A dominated class on which no e-process attains the rate]\label{universal-bits}
+\lean{BanditRate.bitLaw_eq_withDensity, ProbabilityTheory.bipolarRate_singleton, BanditRate.tvDist_bitLaw, BanditRate.not_isTVSeparable_range_bitLaw, BanditRate.not_exists_isEProcess_attainsBipolarRate_bitLaw, BanditRate.not_exists_isLevelStoppingTime_forall_bitLaw}
+Let $I$ be an uncountable set and let $\cX = \{0, 1\}^I$ with the product $\sigma$-algebra.
+Let $\rho$ be the law of independent fair bits, let $\cP = \{\rho\}$, and for $i \in I$, let $Q_i$ be the law with density $2 \, \ind\{x_i = 1\}$ with respect to $\rho$.
+Then $d_\star(Q_i, \cP) = \KL(Q_i, \rho) = \log 2$ by \cref{rate-chain}, and $\mathrm{TV}(Q_i, Q_{i'}) = \frac12$ for $i \ne i'$, with the notation of \cref{universal-dominated-separable}.
+A measurable function of finitely many observations depends on only countably many coordinates, and for any other coordinate $i$, its law is the same under $Q_i$ and under $\rho$.
+If that function is an e-variable of $\cP$, its expected logarithm under $Q_i$ is then at most zero, by Jensen's inequality.
+Thus a countable family of block e-variables determines the rate at $Q_i$ only for countably many $i$.
+By \cref{universal-countable}, no e-process attains the rate on $\{Q_i : i \in I\}$, which is a class dominated by $\rho$.
+In the same way, no countable family of events separates all the $Q_i$ from $\rho$, and by \citet[Theorem~3.1]{ramdas2026complete}, no test of level $\alpha < 1$ has power one against all of them.
+\end{counterexample}
+
+\citet[Example~3.21]{ramdas2026complete} gives a class of point masses against which no test has power one, on a space with the countable--cocountable $\sigma$-algebra.
+That class is not dominated by a $\sigma$-finite measure.
+
+\subsection{Numeraires against a prior}\label{app:prior}
+
+The counterexamples of this subsection complement \cref{universal-mixture,universal-mixture-mean}.
+The first one is about the conjecture of \citet{ramdas2025hypothesis} that we recalled after \cref{universal-prior-numeraire}.
+
+\begin{counterexample}[The numeraires against a prior grow faster than the constant of the conjecture]\label{universal-target}
+\lean{ProbabilityTheory.convexHull_subset_effectiveSet, ProbabilityTheory.maxEPower_eq_zero_of_mem_effectiveSet, ProbabilityTheory.maxLogGrowth_one, ProbabilityTheory.bipolarRate_eq_klInf_of_finite, LMLExplore.klDiv_bernoulliMeasure, ProbabilityTheory.ae_tendsto_log_numeraire_bind_div_bipolarRate, ProbabilityTheory.tendsto_eintegral_log_numeraire_bind_div_bipolarRate}
+Let $\cX = \{0, 1\}$, $\cP = \{\Ber(1/4), \Ber(3/4)\}$, $Q = \Ber(1/2)$, and let $\nu$ have an atom at $Q$.
+The law $Q$ is the midpoint of the two null laws, hence it belongs to the effective null.
+As a consequence, its numeraire is the constant one, $\mu^\star = Q$, and the constant of the conjecture is $\KL(Q, \mu^\star) = a_1(Q) = 0$.
+On the other hand,
+\[
+  d_\star(Q, \cP) = \KLinf(Q, \cP) = \tfrac12 \log \tfrac43 \approx 0.1438 .
+\]
+By \cref{universal-mixture,universal-mixture-mean}, $\frac1n \log E^\nu_n$ tends to $\tfrac12 \log \tfrac43$, almost surely and in expectation.
+Thus the numeraires against the prior are not asymptotically log-optimal in the sense of \citet{ramdas2025hypothesis}, because they grow faster than $a_1(Q) = 0$.
+Numerically, the values of $a_n(Q)/n$ are approximately $0$, $0.0161$, $0.0382$, $0.0563$, $0.0940$, $0.1161$ for $n = 1, 2, 5, 10, 50, 200$.
+\end{counterexample}
+
+The laws are those of Proposition~5.6 of \citet{ram2026optimal}.
+The equality $d_\star = \KLinf$ follows from their Theorem~4.1, since a finite null is weakly compact, and it is also a case of \cref{rate-and-entropy-finite}.
+The values of $a_n$ are $\KL(Q^{\otimes n}, \frac12 \Ber(1/4)^{\otimes n} + \frac12 \Ber(3/4)^{\otimes n})$.
+The two constants agree when $a_n = n \, a_1$ for all $n$.
+By \cref{rate-superadditive,rate-chain}, this holds when $a_1(Q) = \KLinf(Q, \cP)$.
+
+The second counterexample shows that we cannot weaken the support condition of \cref{universal-mixture} to the topological one.
+
+\begin{counterexample}[A prior that charges every weak neighborhood of the alternative and misses the rate]\label{universal-support}
+\lean{BanditRate.tendsto_digitLaw_fairCoins, BanditRate.klDiv_fairCoins_digitLaw, BanditRate.limsup_eintegral_log_numeraire_digitPrior_div_le}
+Let $\cX = \{0, 1\}^{\N}$, with the product topology, let $Q$ be the law of independent fair bits $x_0, x_1, \dots$, and let $\cP = \{P\}$, where $P$ is a probability measure such that $\KL(Q, P) < \infty$.
+For $k \ge 0$, let $Q_k$ be the law with density $2 \, \ind\{x_k = 1\}$ with respect to $Q$, and let $\nu = \sum_{k \ge 0} w_k \delta_{Q_k}$ with $w_k = 6/(\pi^2 (k + 1)^2)$.
+Then $Q_k \to Q$ weakly, hence $\nu$ charges every weak neighborhood of $Q$.
+However, $\KL(Q, Q_k) = \infty$ for all $k$.
+Here, $d_\star(Q, \cP) = \KL(Q, P)$ and
+\[
+  \limsup_{n \to \infty} \frac1n \E_{Q^{\otimes n}}[\log E^\nu_n] \le \KL(Q, P) - \log 2 .
+\]
+\end{counterexample}
+
+\subsection{Two models built on an analytic set}\label{app:borel}
+
+The two counterexamples of this subsection rest on an analytic subset of $[0, 1]$ that is not Borel.
+Such sets exist, and the analytic subsets of $[0, 1]$ are exactly the projections of the Borel subsets of $[0, 1]^2$ \citep[Section~14]{kechris1995classical}.
+The first one is a Borel null and a compact class of alternatives on which no e-process attains the rate, which complements \cref{sec:universal-undominated}.
+The second one is its version for identification, which complements the paragraph on the instances that are not dominated in \cref{sec:design-settings}.
+Unlike the statements of the main text, these two counterexamples are not proved in Lean, hence we give their full proofs.
+
+\begin{counterexample}[A Borel null and a compact class on which no e-process attains the rate]\label{universal-borel}
+Let $B \subseteq [0, 1]$ be an analytic set that is not Borel, and let $C \subseteq [0, 1]^2$ be a Borel set whose projection on the first coordinate is $B$.
+Let $\cX = [0, 1]^2 \times \{0, 1\}$, let $\ell$ be the Lebesgue measure on $[0, 1]$, and let
+\[
+  P_{x, y, j} = \delta_x \otimes \bigl((1 - \tfrac1j)\,\ell + \tfrac1j\,\delta_y\bigr) \otimes \Ber(\tfrac12),
+  \qquad N_x = \delta_x \otimes \ell \otimes \Ber(\tfrac18),
+  \qquad Q_x = \delta_x \otimes \ell \otimes \Ber(\tfrac34).
+\]
+Let $\cP$ be the set of the laws $P_{x, y, j}$ with $(x, y) \in C$ and $j \ge 2$ and of the laws $N_x$ with $x \in [0, 1]$, and let $\cQ = \{Q_x : x \in [0, 1]\}$.
+\begin{enumerate}
+  \item $\cP$ is a Borel subset of the space of the probability measures on $\cX$ with the weak topology (which is a
+  compact metrizable space), and $\cQ$ is a compact subset of that space.
+  \item $d_\star(Q_x, \cP) = \KLinf(Q_x, \cP) = \kl(\frac34, \frac12)$ for $x \in B$, and
+  $d_\star(Q_x, \cP) = \KLinf(Q_x, \cP) = \kl(\frac34, \frac18)$, a larger value, for $x \notin B$.
+  \item No e-process for the i.i.d.\ null of $\cP$ attains the rate on $\cQ$.
+\end{enumerate}
+\end{counterexample}
+
+\begin{proof}
+\emph{1.} Since $\cX$ is compact and metrizable, the space of the probability measures on $\cX$ with the weak topology is compact and metrizable.
+Let $f$ be a continuous function on $\cX$.
+By dominated convergence, the integrals of $f$ under $Q_x$ and $N_x$ are continuous in $x$, and for each $j$, its integral under $P_{x, y, j}$ is continuous in $(x, y)$.
+The maps $x \mapsto Q_x$, $x \mapsto N_x$ and $(x, y) \mapsto P_{x, y, j}$ are thus continuous.
+In particular, $\cQ$ and the set of the laws $N_x$ are compact, since they are continuous images of $[0, 1]$.
+Let $j \ge 2$.
+The map $(x, y) \mapsto P_{x, y, j}$ is injective on $[0, 1]^2$.
+Indeed, the first marginal of $P_{x, y, j}$ is $\delta_x$, and $y$ is the only atom of its second marginal.
+Since $[0, 1]^2$ is compact, that map is a homeomorphism onto its image, which is compact, hence the image of the Borel set $C$ is Borel.
+We obtain that $\cP$ is a countable union of Borel sets.
+
+\emph{2.} Let $F : \cX \to [0, \infty]$ be the likelihood ratio of $\Ber(\frac34)$ to $\Ber(\frac12)$ at the third coordinate, which is equal to $\frac32$ at $1$ and to $\frac12$ at $0$.
+Its integral is $1$ under all the laws $P_{x, y, j}$ and $\frac18 \cdot \frac32 + \frac78 \cdot \frac12 = \frac58$ under all the laws $N_x$.
+It is thus an e-variable of $\cP$, and $\E_{Q_x}[\log F] = \kl(\frac34, \frac12)$ for all $x \in [0, 1]$.
+By \cref{rate-chain}, for all $x \in [0, 1]$,
+\[
+  \kl(\tfrac34, \tfrac12) \le a_1(Q_x, \cP) \le d_\star(Q_x, \cP) \le \KLinf(Q_x, \cP).
+\]
+
+Suppose first that $x \in B$, and let $y$ be such that $(x, y) \in C$.
+For $j \ge 2$, since $\ell(\{y\}) = 0$, the measure $\ell$ has density $\frac{j}{j - 1} \ind_{[0, 1] \setminus \{y\}}$ with respect to $(1 - \frac1j)\,\ell + \frac1j\,\delta_y$.
+We add the relative entropies of the three marginals and obtain $\KL(Q_x, P_{x, y, j}) = \log\frac{j}{j - 1} + \kl(\frac34, \frac12)$.
+Letting $j$ tend to infinity, we get $\KLinf(Q_x, \cP) \le \kl(\frac34, \frac12)$, hence the inequalities above are equalities.
+
+Suppose now that $x \notin B$, and let $S_x = \{x\} \times [0, 1] \times \{0, 1\}$.
+For $(x', y) \in C$, we have $x' \in B$ and thus $x' \ne x$.
+As a consequence, $N_x$ is the only member of $\cP$ that gives a positive probability to $S_x$.
+Let $F_x$ be the function equal to the likelihood ratio of $\Ber(\frac34)$ to $\Ber(\frac18)$ at the third coordinate on $S_x$, and to $1$ elsewhere.
+Its integral is $1$ under $N_x$, since the likelihood ratio has integral $1$ under $\Ber(\frac18)$, and it is $1$ under the other members of $\cP$, for which $F_x = 1$ almost surely.
+It is thus an e-variable of $\cP$, and $\E_{Q_x}[\log F_x] = \kl(\frac34, \frac18) = \KL(Q_x, N_x)$.
+By \cref{rate-chain}, we have
+\[
+  \kl(\tfrac34, \tfrac18) \le a_1(Q_x, \cP) \le d_\star(Q_x, \cP) \le \KLinf(Q_x, \cP) \le \KL(Q_x, N_x) = \kl(\tfrac34, \tfrac18).
+\]
+Finally, $\kl(\frac34, \frac18) > \kl(\frac34, \frac12)$ because $q \mapsto \kl(\frac34, q)$ is decreasing on $(0, \frac34]$.
+
+\emph{3.} We first show that for any measurable set $G \subseteq \cX^{\N}$, the map $x \mapsto Q_x^{\otimes \N}(G)$ is Borel.
+For a measurable set $A \subseteq \cX$, the map $x \mapsto Q_x(A)$ is Borel by Fubini's theorem.
+The claim hence holds for the sets $G = \{X_1 \in A_1, \dots, X_n \in A_n\}$, since then $Q_x^{\otimes \N}(G) = \prod_{i = 1}^n Q_x(A_i)$.
+These sets generate the $\sigma$-algebra of $\cX^{\N}$ and are stable under finite intersections, and the sets $G$ for which the claim holds are stable under complements and countable disjoint unions.
+By the monotone class theorem, the claim holds for all measurable sets.
+
+Let $E$ be an e-process for the i.i.d.\ null of $\cP$, in the filtration of the observations, and let $G = \{\liminf_n \frac1n \log E_n > \kl(\frac34, \frac12)\}$.
+For $x \in B$, we have $d_\star(Q_x, \cP) = \kl(\frac34, \frac12)$, hence $Q_x^{\otimes \N}(G) = 0$ by \cref{rate-as-upper}.
+Suppose that $E$ attains the rate on $\cQ$.
+Then for $x \notin B$, $\frac1n \log E_n$ tends to $\kl(\frac34, \frac18) > \kl(\frac34, \frac12)$ $Q_x^{\otimes \N}$-almost surely, hence $Q_x^{\otimes \N}(G) = 1$.
+We obtain that $B = \{x \in [0, 1] : Q_x^{\otimes \N}(G) = 0\}$, which is a Borel set.
+This contradicts the choice of $B$.
+\end{proof}
+
+Each $Q_x$ alone has an e-process at its rate (\cref{universal-eprocess} with $\rho = Q_x$).
+Moreover, the products of the likelihood ratio $F$ of item 2 of the proof are tests of power one against the whole class.
+What fails is the passage to one e-process that attains the rate on the whole class.
+Indeed, by \cref{universal-countable}, no countable family of block e-variables determines the rate on $\cQ$.
+
+\begin{counterexample}[A Borel model in which no algorithm attains $D^\star$ at every instance]\label{design-no-uniform}
+We consider one arm and the model $\cM = \cP \cup \cQ$, with $\cP$ and $\cQ$ as in \cref{universal-borel}.
+These are two disjoint Borel sets of probability measures on $[0, 1]^2 \times \{0, 1\}$.
+There are two answers, one for the members of $\cP$ and one for those of $\cQ$.
+\begin{enumerate}
+  \item At each instance, $D^\star = 1/T^\star(\mu) > 0$.
+  At $Q_x$, it is $\kl(\frac34, \frac12)$ for $x \in B$ and $\kl(\frac34, \frac18)$ for $x \notin B$.
+  It is $\kl(\frac18, \frac34)$ at $N_x$, and it is infinite at $P_{x, y, j}$.
+  \item For each instance $\mu$, there are algorithms that are $\delta$-correct on $\cM$ for all $\delta$, such that $\E_\mu[\tau_\delta]/\log(1/\delta)$ tends to $1/D^\star$.
+  \item No sequence of experts determines $D^\star$ at every $Q_x$ with $x \notin B$.
+  For any algorithms that are $\delta$-correct on $\cM$, with stopping times $\tau_\delta$, $\delta \in (0, \frac12)$, there exists $x \notin B$ such that
+  \[
+    \limsup_{\delta \to 0} \frac{\E_{Q_x}[\tau_\delta]}{\log(1/\delta)} > \frac{1}{\kl(\frac34, \frac18)}
+    = \frac{1}{D^\star}.
+  \]
+\end{enumerate}
+\end{counterexample}
+
+\begin{proof}
+The third marginal of a member of $\cP$ is $\Ber(\frac12)$ or $\Ber(\frac18)$, hence $\cP$ and $\cQ$ are disjoint.
+
+\emph{1.} With one arm, $D^\star$ is the bipolar rate $d_\star(\mu, \Alt(\mu))$ by \cref{design-blocks}, $1/T^\star(\mu)$ is $\KLinf(\mu, \Alt(\mu))$, and $D^\star \le 1/T^\star(\mu)$.
+At $Q_x$, the alternatives are the members of $\cP$, and the values are those of \cref{universal-borel}.
+At the members of $\cP$, the alternatives are the members of $\cQ$.
+For $N_x$, we have $\KL(N_x, Q_x) = \kl(\frac18, \frac34)$.
+Consider the function equal on $\{x\} \times [0, 1] \times \{0, 1\}$ to the likelihood ratio of $\Ber(\frac18)$ to $\Ber(\frac34)$ at the third coordinate, and to $1$ elsewhere.
+It is an e-variable of $\cQ$ with expected logarithm $\kl(\frac18, \frac34)$ under $N_x$.
+For $P_{x, y, j}$, the set of the points with second coordinate $y$ is null for all the members of $\cQ$, and it has positive probability, which gives $a_1 = \infty$.
+
+\emph{2.} By the remark that follows \cref{design-experts-iff}, there is a sequence of experts that determines $D^\star$ at $\mu$.
+We apply \cref{design-learning}.
+
+\emph{3.} Suppose that $\limsup_{\delta \to 0} \E_{Q_x}[\tau_\delta]/\log(1/\delta) \le 1/\kl(\frac34, \frac18)$ for all $x \notin B$.
+We first show that for each $\delta \in (0, \frac12)$, the function $x \mapsto \E_{Q_x}[\tau_\delta]$ is Borel.
+With one arm, the event $\{\tau_\delta > n\}$ is determined by the seed $U_1$ and by the first $n$ observations.
+Under $\Prob_{Q_x}$, the joint law of these variables is the product of the law of $U_1$, which does not depend on $x$, and of $Q_x^{\otimes n}$.
+By the argument of the proof of item 3 of \cref{universal-borel}, the function $x \mapsto \Prob_{Q_x}(\tau_\delta > n)$ is Borel for all $n$, hence so is $\E_{Q_x}[\tau_\delta] = \sum_{n \ge 0} \Prob_{Q_x}(\tau_\delta > n)$.
+
+By \cref{design-identification}, for $x \in B$ we have $\E_{Q_x}[\tau_\delta] \ge \kl(\delta, 1 - \delta)/\kl(\frac34, \frac12)$, also when the algorithm does not stop almost surely under $Q_x$.
+Let $\delta_k = 2^{-k}$ for $k \ge 2$.
+Since $\kl(\delta, 1 - \delta) \sim \log(1/\delta)$ as $\delta \to 0$, the limsup of $\E_{Q_x}[\tau_{\delta_k}]/\log(1/\delta_k)$ as $k \to \infty$ is at least $1/\kl(\frac34, \frac12)$ for $x \in B$.
+For $x \notin B$, it is at most $1/\kl(\frac34, \frac18) < 1/\kl(\frac34, \frac12)$.
+As a consequence, the complement of $B$ is
+\[
+  \Bigl\{x : \limsup_{k \to \infty} \frac{\E_{Q_x}[\tau_{\delta_k}]}{\log(1/\delta_k)}
+  < \frac{1}{\kl(\frac34, \frac12)}\Bigr\},
+\]
+which is a Borel set.
+This contradicts the choice of $B$.
+Finally, the statement on the experts follows from \cref{design-experts-iff}.
+\end{proof}

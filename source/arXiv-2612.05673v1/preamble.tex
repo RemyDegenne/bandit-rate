@@ -1,0 +1,182 @@
+% Preamble of the paper. Every section uses these macros; add a macro here rather than defining a
+% variant in a section.
+
+% --- Style. The style file of the Journal of Machine Learning Research (jmlr2e.sty, copied from
+% https://github.com/JmlrOrg/jmlr-style-file at commit f413f63), with its preprint option: no journal
+% header and no editor line. It sets the page, the headings, the title block and the abstract, loads
+% natbib (author-year, round brackets), hyperref (links not coloured), amssymb and graphicx, and sets
+% the bibliography style to plainnat. Its theorem environments and its proof environment are replaced
+% by those of amsthm below. Other packages come after it.
+\usepackage[preprint]{jmlr2e}
+\makeatletter
+\let\proof\relax \let\endproof\relax
+\@for\@tempa:=theorem,lemma,proposition,remark,corollary,definition,conjecture,axiom,example\do{%
+  \expandafter\let\csname\@tempa\endcsname\relax
+  \expandafter\let\csname end\@tempa\endcsname\relax}
+\let\c@theorem\relax \let\thetheorem\relax \let\c@example\relax \let\theexample\relax
+% The first page has no running head; its footer carries the \date of the draft.
+\def\ps@firstpage{\let\@mkboth\@gobbletwo\def\@oddhead{}\def\@evenhead{}%
+  \def\@oddfoot{\parbox[t]{\textwidth}{\raggedright\scriptsize\@date}}\def\@evenfoot{}}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{aliascnt}
+\usepackage{url}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+
+\definecolor{draft}{HTML}{8A5A00}
+\setlength{\bibsep}{2pt plus 1pt}
+\setlist{nosep,leftmargin=*}
+
+% --- Statements. One counter for every numbered kind, within sections. Labels are the identifiers of
+% the statements in the source material (rate-wald, design-vacuous, ...), so that \cref{rate-wald}
+% works across sections and the manifest can be checked against the labels.
+% Each kind gets an alias of the theorem counter (aliascnt), which gives cleveref the right name.
+% The heads are those of the JMLR style: bold, the note in bold parentheses, no full stop.
+\newcommand{\sharedtheorem}[2]{\newaliascnt{#1}{theorem}\newtheorem{#1}[#1]{#2}\aliascntresetthe{#1}%
+  \crefname{#1}{#2}{#2s}\Crefname{#1}{#2}{#2s}\AtEndEnvironment{#1}{\flushlean}}
+\newtheoremstyle{jmlrplain}{\topsep}{\topsep}{\itshape}{0pt}{\bfseries}{}{0.5em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{jmlrdefinition}{\topsep}{\topsep}{\normalfont}{0pt}{\bfseries}{}{0.5em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\newtheoremstyle{jmlrremark}{\topsep}{\topsep}{\normalfont}{0pt}{\bfseries}{}{0.5em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+% Proofs as in the JMLR style: a bold head without full stop, a black box at the end. The optional
+% argument (Proof idea) and \qedhere of amsthm still work.
+\renewcommand{\qedsymbol}{\BlackBox}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep6\p@\@plus6\p@\relax
+  \trivlist\item[\hskip\labelsep\bfseries #1]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+\theoremstyle{jmlrplain}
+\newtheorem{theorem}{Theorem}[section]
+\AtEndEnvironment{theorem}{\flushlean}
+\sharedtheorem{proposition}{Proposition}
+\sharedtheorem{lemma}{Lemma}
+\sharedtheorem{corollary}{Corollary}
+\sharedtheorem{conjecture}{Conjecture}
+\theoremstyle{jmlrdefinition}
+\sharedtheorem{definition}{Definition}
+\sharedtheorem{example}{Example}
+\sharedtheorem{counterexample}{Counterexample}
+\sharedtheorem{question}{Open question}
+\theoremstyle{jmlrremark}
+\sharedtheorem{remark}{Remark}
+\crefname{question}{Open question}{Open questions}\Crefname{question}{Open question}{Open questions}
+\crefname{corollary}{Corollary}{Corollaries}\Crefname{corollary}{Corollary}{Corollaries}
+
+% --- Lean. Inside a statement, right after \begin{...}[title] and \label{...}:
+%   \lean{Name.One, Name.Two}       the declarations that prove the statement (proved);
+%   \leanplanned{Name.One}          a statement fixed in Lean, its proof in progress;
+%   \leanpending                    no Lean statement yet.
+% The statement then ends with a link "Lean" to its row of Appendix A (tools/appendix.py writes the
+% anchor leanrow.<label> in each row), which lists the declarations; the names are not printed here.
+% Draft-only marks, removed before submission:
+%   \leandiffers{text}              how the Lean statement differs from the printed one;
+%   \draftnote{text}                a note to the author.
+% Long Lean names break after a dot or an underscore.
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\.\do\-}
+\DeclareUrlCommand\leanname{\urlstyle{tt}\Urlmuskip=0mu plus 1mu}
+% The declarations of Statlib, LML and LMLExplore, listed in leanlinks.tex (generated by
+% tools/leanlinks.py), link to their pages on the LML library website. Those of the paper's
+% repository, listed there with their file and line, link to their source at the commit
+% \leanrepocommit, which leanlinks.tex also defines, with its short form \leanrepocommitshort.
+\newcommand{\leanlibdecl}[1]{\expandafter\def\csname leanlib@\detokenize{#1}\endcsname{}}
+\newcommand{\leanrepodecl}[3]{\expandafter\def\csname leanrepo@\detokenize{#1}\endcsname{#2\#L#3}}
+\newcommand{\leanrepocommit}{main}
+\newcommand{\leanrepocommitshort}{main}
+\InputIfFileExists{leanlinks}{}{}
+\newcommand{\leanlibraryurl}{https://leanmachinelearning.org/library/\#/d/}
+\newcommand{\leanrepo}{https://github.com/RemyDegenne/bandit-rate}
+\newcommand{\leanrepourl}{\leanrepo/blob/\leanrepocommit/}
+\newcommand{\leanitem}[1]{%
+  \ifcsname leanlib@\detokenize{#1}\endcsname
+    \href{\leanlibraryurl\detokenize{#1}}{\expandafter\leanname\expandafter{\detokenize{#1}}}%
+  \else\ifcsname leanrepo@\detokenize{#1}\endcsname
+    \href{\leanrepourl\csname leanrepo@\detokenize{#1}\endcsname}%
+      {\expandafter\leanname\expandafter{\detokenize{#1}}}%
+  \else
+    \expandafter\leanname\expandafter{\detokenize{#1}}%
+  \fi\fi}
+\newcommand{\leansep}{}
+\newcommand{\leanlist}[1]{\renewcommand{\leansep}{}%
+  \forcsvlist{\leanlistitem}{#1}}
+\newcommand{\leanlistitem}[1]{\leansep\leanitem{#1}\renewcommand{\leansep}{,\ }}
+\newcommand{\leanline}[2]{\par\smallskip{\noindent\raggedright\normalfont\upshape\footnotesize\textsf{#1}\enspace #2\par}}
+% The key of the last \label is recorded, so that a statement can link to its row of Appendix A.
+\makeatletter
+\newcommand{\leanlastlabel}{}
+\def\lean@labelplain#1{\lean@origlabel{#1}\gdef\leanlastlabel{#1}}
+\def\lean@labelopt[#1]#2{\lean@origlabel[#1]{#2}\gdef\leanlastlabel{#2}}
+\AtBeginDocument{\let\lean@origlabel\label
+  \renewcommand{\label}{\@ifnextchar[\lean@labelopt\lean@labelplain}}
+\makeatother
+% The mark printed at the end of a statement, flush right on its last line.
+\newcommand{\leanmark}[2]{\ifvmode\noindent\fi\unskip\nobreak\hfill\mbox{\normalfont\upshape\footnotesize
+  \textsf{\hyperlink{leanrow.#1}{#2}}}}
+% The marks are stored when given and printed at the end of the statement.
+\newcommand{\leanpayload}{}
+\newcommand{\leandiffpayload}{}
+\newcommand{\lean}[1]{\xdef\leantarget{\leanlastlabel}\gdef\leanpayload{\leanmark{\leantarget}{Lean}}\ignorespaces}
+\newcommand{\leanplanned}[1]{\xdef\leantarget{\leanlastlabel}\gdef\leanpayload{\leanmark{\leantarget}{\textcolor{draft}{Lean (in progress)}}}\ignorespaces}
+\newcommand{\leanpending}{\xdef\leantarget{\leanlastlabel}\gdef\leanpayload{\leanmark{\leantarget}{\textcolor{draft}{Lean (pending)}}}\ignorespaces}
+\newif\ifdraft \draftfalse
+\newcommand{\leandiffers}[1]{\ifdraft\gdef\leandiffpayload{\leanline{\textcolor{draft}{Lean differs}}{\textcolor{draft}{#1}}}\fi\ignorespaces}
+\newcommand{\flushlean}{\leanpayload\leandiffpayload\gdef\leanpayload{}\gdef\leandiffpayload{}}
+\newcommand{\draftnote}[1]{\ifdraft{\color{draft}[\textsf{Note:} #1]}\fi}
+
+% --- Mathematics. The names are those of the source material.
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cB}{\mathcal{B}}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\KLinf}{KL_{\inf}}
+\DeclareMathOperator{\kl}{kl}
+\DeclareMathOperator{\eff}{eff}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Poi}{Poi}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Ber}{Ber}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\newcommand{\ba}{\mathrm{ba}}
+\newcommand{\as}{\text{-a.s.}}

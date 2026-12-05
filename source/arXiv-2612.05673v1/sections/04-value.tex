@@ -1,0 +1,532 @@
+\section{When the game has a value}\label{sec:value}
+
+The lower bounds on sequential tests in the literature are written with $\KLinf(Q, \cP)$.
+However, the constant that is relevant for testing against an i.i.d.\ null is the bipolar rate $d_\star(Q, \cP)$ of \cref{rate-d}, and we have $a_1 \le d_\star \le \KLinf$ (\cref{rate-chain}).
+In this section, we interpret these three numbers as values of one family of games between a statistician, who chooses a function of the observations, and Nature, who chooses a null law.
+In those games, $\KLinf$ is the min--max value and $d_\star$ is the limit of the max--min values (\cref{rate-and-entropy-game}).
+We show that the game has a value, that is $d_\star = \KLinf$, when $\KLinf(\,\cdot\,, \cP)$ is lower semicontinuous at $Q$ for a topology that uses no structure of the sample space.
+It also has a value on any finite alphabet, and for nulls given by finitely many moment constraints, under an integrability condition on $Q$.
+For those constraint nulls, one observation already attains the value.
+In general, the rate is the smallest divergence from $Q$ to a closure of the null, and the members of that closure are measures that may have lost mass.
+The gap between the two constants can be infinite for a closed null on $\N$.
+Finally, we consider two natural notions of lower semicontinuity of $\KLinf(\,\cdot\,, \cP)$ at $Q$, and neither of them is both necessary and sufficient for the game to have a value.
+
+Throughout the section, $\cP$ is a null on $(\cX, \cA)$ and $Q$ is an alternative.
+We write $a_n = a_n(Q, \cP)$ for the value of $n$ observations (\cref{rate-an}) and $d_\star = d_\star(Q, \cP)$.
+We assume no topology, no dominating measure and no convexity, unless a statement says so.
+
+\subsection{Three values of one family of games}
+
+The statistician chooses a positive function $X$ of $n$ observations and Nature chooses $P \in \cP$.
+The statistician receives the expected logarithm of $X$ under $Q^{\otimes n}$ minus the logarithm of its expectation under $P^{\otimes n}$.
+That payoff is the expected logarithm of the e-variable $X / \E_{P^{\otimes n}}[X]$ of $\{P^{\otimes n}\}$.
+We restrict the functions to be bounded and bounded away from zero, so that the payoff is a real number.
+
+\begin{proposition}[Max--min and min--max]\label{rate-and-entropy-game}
+\lean{ProbabilityTheory.betPayoff, ProbabilityTheory.iSup_iInf_betPayoff_sampleNull_eq_maxLogGrowth, ProbabilityTheory.iInf_iSup_betPayoff_sampleNull_eq_mul_klInf, ProbabilityTheory.tendsto_iSup_iInf_betPayoff_sampleNull_div_bipolarRate}
+For $n \ge 1$, let $\cB_n$ be the set of measurable functions on $\cX^n$ with values in a compact subinterval of $(0, \infty)$.
+For $X \in \cB_n$ and $P \in \cP$, let $v_n(X, P) = \E_{Q^{\otimes n}}[\log X] - \log \E_{P^{\otimes n}}[X]$.
+Then
+\[
+  \sup_{X \in \cB_n}\,\inf_{P \in \cP} v_n(X, P) = a_n(Q, \cP), \qquad
+  \inf_{P \in \cP}\,\sup_{X \in \cB_n} v_n(X, P) = n\,\KLinf(Q, \cP).
+\]
+In particular, $a_1$ is the max--min value of the game with one observation and $\KLinf$ is its min--max value.
+The bipolar rate $d_\star$ is the limit of the max--min values of the games with $n$ observations divided by $n$, while their min--max values divided by $n$ are all equal to $\KLinf$.
+\end{proposition}
+
+\citet[Theorem 4.4]{ram2026optimal} proved the max--min equality for one observation.
+We add the min--max equality, and we state both for $n$ observations.
+
+Neither extremum is attained in general.
+For example, no member of $\{\Ber(p) : \tfrac12 < p < 1\}$ attains $\KLinf(\Ber(\tfrac12), \cP) = 0$.
+When $a_n = \infty$, no member of $\cB_n$ attains the supremum, since all payoffs are finite.
+
+Each of the two values corresponds to a null of its own.
+In the max--min value, the statistician commits to one function.
+By the duality of \citet[Theorems 3.6 and 3.13]{larsson2025numeraire}, $a_1 = \min_{\mu \in \eff(\cP)} \KL(Q, \mu)$.
+It is thus the min--max value of the game in which Nature may choose any member of the effective null.
+In the min--max value, Nature commits to a law first.
+The bound $\E_Q[\tau] \ge \log(1/\alpha)/\KLinf(Q, \cP)$ of \citet[Theorem~3.1]{agrawal2025stopping} on the tests of level $\alpha$ is of that second kind.
+The bound of \cref{rate-stopping} has $d_\star$ in its place, and it is attained (\cref{rate-tests}).
+As a consequence, the bound with $\KLinf$ is sharp at first order exactly when the game has a value, and it is loose by the factor $\KLinf/d_\star$ otherwise.
+Already on two points, the game with one observation may have no value.
+Let $\cP = \{\Ber(\frac15), \Ber(\frac45)\}$ and let $Q = \Ber(\frac12)$ be the midpoint of the null.
+Then $a_1 = 0$, while $d_\star = \KLinf = \log\frac54$ by \cref{rate-and-entropy-finite} below (\cref{rate-two-coins}).
+
+\subsection{Equality under lower semicontinuity}
+
+The max--min values reach the min--max value in the limit when Nature gains nothing by moving the alternative, that is, when the laws close to $Q$ are not much closer to the null than $Q$ is.
+We measure closeness in a topology that uses no structure of $\cX$: the topology generated by the integrals of bounded measurable functions.
+
+\begin{definition}[The topology of bounded measurable functions, and two envelopes]\label{rate-and-entropy-envelopes}
+\lean{MeasureTheory.tauNbhdInf, MeasureTheory.tauEnvelope, MeasureTheory.seqTauEnvelope}
+For $n \ge 1$, the \emph{$\tau$-topology} on the probability measures on $\cX^n$ is the coarsest topology for which $S \mapsto \int g\,\dd S$ is continuous for all bounded measurable $g$.
+A \emph{basic neighborhood} of $Q^{\otimes n}$ is a set
+\[
+  U = \Bigl\{S : \Bigl\lvert \int g_i\,\dd S - \int g_i\,\dd Q^{\otimes n} \Bigr\rvert \le \varepsilon
+  \text{ for } i = 1, \dots, k\Bigr\}
+\]
+where $g_1, \dots, g_k$ are bounded measurable functions and $\varepsilon > 0$.
+Every neighborhood of $Q^{\otimes n}$ contains a basic neighborhood.
+For a law $S$ on $\cX^n$, let $\Phi_n(S) = \inf_{P \in \cP} \KL(S, P^{\otimes n})$, so that $\Phi_1(R) = \KLinf(R, \cP)$.
+The \emph{neighborhood envelope} of $\Phi_n$ at $Q^{\otimes n}$ and the \emph{sequential envelope} of $\Phi_1$ at $Q$ are
+\begin{gather*}
+  \Phi_n^\tau(Q^{\otimes n}) = \sup_{U}\,\inf_{S \in U} \Phi_n(S), \\
+  \Phi_1^{\tau,\mathrm{seq}}(Q) = \inf\Bigl\{\liminf_{k} \Phi_1(R_k) : R_k(A) \to Q(A) \text{ for every } A \in \cA\Bigr\},
+\end{gather*}
+where the supremum is over the neighborhoods $U$ of $Q^{\otimes n}$.
+The function $\KLinf(\,\cdot\,, \cP)$ is \emph{lower semicontinuous at $Q$ in the neighborhood sense} if $\Phi_1^\tau(Q) = \KLinf(Q, \cP)$, and \emph{in the sequential sense} if $\Phi_1^{\tau,\mathrm{seq}}(Q) = \KLinf(Q, \cP)$.
+\end{definition}
+
+The $\tau$-topology is the one considered by \citet{groeneboom1979large}, in which Sanov's theorem for empirical measures holds \citep[Section~6.2]{csiszar1984sanov,dembo1998large}.
+On the probability measures, it is the topology of setwise convergence, which is generated by the maps $S \mapsto S(A)$.
+Indeed, a bounded measurable function is a uniform limit of simple functions.
+
+The envelope $\Phi_n^\tau(Q^{\otimes n})$ is the min--max value of a game in which Nature may also move the alternative within a neighborhood.
+We always have $\Phi_1^\tau(Q) \le \Phi_1^{\tau,\mathrm{seq}}(Q) \le \KLinf(Q, \cP)$.
+The $\tau$-topology is not first countable in general, and the two senses of lower semicontinuity differ (\cref{rate-and-entropy-coset}).
+
+\begin{theorem}[A variational formula for the rate]\label{rate-and-entropy-variational}
+\lean{ProbabilityTheory.maxLogGrowth_le_tauEnvelope, ProbabilityTheory.tauEnvelope_le_mul_bipolarRate, ProbabilityTheory.bipolarRate_eq_iSup_tauEnvelope_div, ProbabilityTheory.tendsto_tauEnvelope_div_bipolarRate, ProbabilityTheory.maxEPower_le_tauEnvelope_klInf, ProbabilityTheory.tauEnvelope_klInf_le_bipolarRate, ProbabilityTheory.bipolarRate_le_klInf}
+For any null $\cP$ and any alternative $Q$:
+\begin{enumerate}
+  \item $a_n \le \Phi_n^\tau(Q^{\otimes n}) \le n\,d_\star$ for all $n \ge 1$,
+  \item $d_\star = \sup_{n \ge 1} \frac1n \Phi_n^\tau(Q^{\otimes n}) = \lim_{n} \frac1n \Phi_n^\tau(Q^{\otimes n})$,
+  \item $a_1 \le \Phi_1^\tau(Q) \le d_\star \le \KLinf(Q, \cP)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof idea]
+We first prove the first two inequalities of item 3, for any null and any alternative, and we obtain item 1 by applying them to blocks of $n$ observations, since $a_1(Q^{\otimes n}, \cP^{\otimes n}) = a_n$ and $d_\star(Q^{\otimes n}, \cP^{\otimes n}) \le n\,d_\star$.
+For the first inequality, the e-variables with values in a compact subinterval of $(0, \infty)$ suffice in the definition of $a_1$, by the first equality of \cref{rate-and-entropy-game}.
+For such an e-variable $E$ and $\varepsilon > 0$, the laws $R$ with $\int \log E\,\dd R > \E_Q[\log E] - \varepsilon$ form a neighborhood of $Q$, on which $\KLinf(R, \cP) \ge \int \log E\,\dd R$ by the inequality of Donsker and Varadhan.
+For the second inequality, let $U$ be a basic neighborhood of $Q$ on which $\KLinf(\,\cdot\,, \cP) \ge r$, and let $A$ be the event that the empirical law of $m$ observations lies in $U$.
+Under $P^{\otimes m}$ conditioned on $A$, the average of the laws of the observations lies in $U$, and the superadditivity and the convexity of the relative entropy give $P^{\otimes m}(A) \le e^{-mr}$.
+By Chebyshev's inequality, $Q^{\otimes m}(A) \ge 1 - D/m$ for a constant $D$.
+The e-variable $\frac12 + \frac12 e^{mr}\,\ind_A$ then gives $a_m \ge mr\,(1 - D/m) - \log 2$, and we divide by $m$.
+Item 2 follows from item 1, since $a_n/n \to d_\star$, and the last inequality of item 3 is part of \cref{rate-chain}.
+We give a complete proof in \cref{app:proofs}.
+\end{proof}
+
+We deduce from statement 2 that the rate is attained, up to any $\eta > 0$, by tests that compare the averages of finitely many bounded statistics of blocks with their means under $Q$.
+
+\begin{theorem}[Equality under lower semicontinuity]\label{rate-and-entropy-semicontinuity}
+\lean{ProbabilityTheory.bipolarRate_eq_klInf_of_forall_exists_forall_le}
+Suppose that for all real $c < \KLinf(Q, \cP)$, there exist finitely many bounded measurable functions $f_1, \dots, f_k$ on $\cX$ and $\varepsilon > 0$ such that any probability measure $R$ with $\lvert \int f_i\,\dd R - \int f_i\,\dd Q \rvert \le \varepsilon$ for all $i$ satisfies $\KLinf(R, \cP) \ge c$.
+Then $d_\star(Q, \cP) = \KLinf(Q, \cP)$.
+The hypothesis is the lower semicontinuity of $\KLinf(\,\cdot\,, \cP)$ at $Q$ in the neighborhood sense, and the common value may be infinite.
+\end{theorem}
+
+\begin{proof}
+The hypothesis says that $\Phi_1^\tau(Q) \ge \KLinf(Q, \cP)$, and item 3 of \cref{rate-and-entropy-variational} gives $\Phi_1^\tau(Q) \le d_\star(Q, \cP) \le \KLinf(Q, \cP)$.
+\end{proof}
+
+\citet[Theorem 4.1]{ram2026optimal} proved this result on a Polish space, in the case where $\KLinf(Q, \cP)$ is finite and $\KLinf(\,\cdot\,, \cP)$ is lower semicontinuous at $Q$ along weakly convergent sequences.
+We extend it to lower semicontinuity for the $\tau$-topology, to any measurable space, and to the case $\KLinf(Q, \cP) = \infty$.
+
+The hypothesis of \citet{ram2026optimal}, which holds for a weakly compact null \citep{ram2026power}, implies ours.
+Indeed, the weak topology is metrizable, and its neighborhoods contain basic neighborhoods defined by bounded continuous functions.
+The converse implication is false.
+Take $Q = \delta_0$ and $\cP = \{\tfrac12\delta_0 + \tfrac12\delta_{1/k} : k \ge 1\}$ on $[0, 1]$ \citep[Proposition 5.5]{ram2026optimal}.
+The null laws converge weakly to $Q$, and they are at relative entropy zero from the null.
+However, every member of $\{S : S\{0\} \ge 1 - \varepsilon\}$ satisfies $\KL(S, P) \ge \kl(1 - \varepsilon, \tfrac12) \to \log 2 = \KLinf(Q, \cP)$.
+The hypothesis cannot be dropped: null laws that converge in total variation to the uniform law $Q$ on $[0, 1]$ can have $\KLinf(Q, \cP) > \tfrac12$, while $\Phi_1^\tau(Q) = d_\star = 0$ \citep[Proposition 5.4]{ram2026optimal}.
+
+\subsection{Finite alphabets}
+
+On a finite alphabet, any law close to $Q$ keeps almost all the mass that $Q$ gives to each set.
+We turn this into semicontinuity with one inequality, which holds on any space: if $(1 - \delta)\,Q(A) \le R(A)$ for all measurable $A$, then $(1 - \delta)\,\KL(Q, P) \le \KL(R, P) - \delta\log\delta - (1 - \delta)\log(1 - \delta)$ for any $P$.
+
+\begin{theorem}[On a finite alphabet, the rate is the smallest relative entropy]\label{rate-and-entropy-finite}
+\lean{ProbabilityTheory.bipolarRate_eq_klInf_of_finite_measurableSet, ProbabilityTheory.bipolarRate_eq_klInf_of_finite}
+Let $(\cX, \cA)$ be a measurable space with finitely many measurable sets, for example a finite set with any $\sigma$-algebra.
+For any probability measure $Q$ and any set $\cP$ of probability measures on it,
+\[
+  d_\star(Q, \cP) = \KLinf(Q, \cP).
+\]
+\end{theorem}
+
+\begin{proof}[Proof idea]
+We check the hypothesis of \cref{rate-and-entropy-semicontinuity}, with the indicators of the finitely many measurable sets as test functions.
+Let $\delta \in (0, 1)$.
+If a probability measure $R$ satisfies $R(A) \ge (1 - \delta)\,Q(A)$ for all $A \in \cA$, then $R = (1 - \delta)\,Q + \delta R'$ for a probability measure $R'$, and $\KL(R, P) \ge (1 - \delta)\KL(Q, P) - h(\delta)$ for all $P \in \cP$, where $h$ is the binary entropy.
+Since $\cA$ is finite, this holds for all $R$ close enough to $Q$ on the sets of $\cA$, and the bound does not depend on $P$.
+We give a complete proof in \cref{app:proofs}.
+\end{proof}
+
+The proof uses no compactness, and no limit of null laws appears in it.
+The theorem is not contained in \citet[Theorem 4.1]{ram2026optimal}: that result needs a finite $\KLinf$, and for a closed null on a finite alphabet, it is the weakly compact case of our theorem.
+By \cref{rate-stein}, the theorem says that the Stein exponent of any null on a finite alphabet is $\KLinf$.
+For closed convex nulls, this is known: \citet{berta2021composite} refer to \citet{levitan2002competitive} and \citet{brandao2020adversarial}.
+We did not find the equality for an arbitrary null in the literature, but it can also be deduced from the Sanov estimate of \citet[equation (3.3)]{hoeffding1965asymptotically}, which is uniform over all sets of laws.
+A gap $d_\star < \KLinf$ requires infinitely many measurable sets (\cref{rate-and-entropy-gap}).
+
+\subsection{Constraint nulls: a value with one observation}
+
+Many nulls used in practice are given by moment constraints, for example a mean at most $m$, a mean equal to $m$ and a bounded support, or a quantile.
+\citet{larsson2026testing} described the e-variables of such nulls, and we show in this subsection that for those nulls the game has a value already with one observation.
+Let $\cP$ be a null on $(\cX, \cA)$ and $Q$ an alternative.
+A measurable set is said to be \emph{polar} for $\cP$ if it is null for all members of $\cP$, and a property holds \emph{quasi-surely} if it holds outside a polar set.
+We write $Q \ll \cP$ if all polar sets are $Q$-null.
+We note that in Lean, the null sets of a measure define the almost-everywhere filter of that measure, and the quasi-surely filter of a null is implemented as the supremum of the almost-everywhere filters of its members.
+
+\begin{definition}[{The null generated by constraints; \citealt[Definition 2.1]{larsson2026testing}}]\label{complete-classes-null}
+\lean{ProbabilityTheory.constraintNull, ProbabilityTheory.mem_constraintNull_iff}
+Let $g_1, \dots, g_d$ be measurable real functions on $\cX$.
+The \emph{null generated by} $g_1, \dots, g_d$ is the set $\cP_g$ of probability measures $\mu$ on $\cX$ under which each $g_i$ is integrable with $\int g_i\,\dd\mu \le 0$.
+We encode an equality constraint by putting both $g_i$ and $-g_i$ among the constraints.
+\end{definition}
+
+\begin{definition}[{The e-variables of finitely many constraints; \citealt[Corollary 3.3]{larsson2026testing}}]\label{complete-classes-bets}
+\lean{ProbabilityTheory.constraintBets, ProbabilityTheory.mem_constraintBets_iff}
+For $\pi \in \R_+^d$, we write $\pi \cdot g = \sum_i \pi_i g_i$.
+The set of \emph{weights} is
+\[
+  \Pi = \bigl\{\pi \in \R_+^d : 1 + \pi \cdot g \ge 0 \text{ quasi-surely for } \cP_g\bigr\},
+\]
+and the \emph{constraint e-variable} of weights $\pi \in \Pi$ is $E_\pi = (1 + \pi \cdot g)^+$.
+\end{definition}
+
+For $\pi \in \Pi$ and $\mu \in \cP_g$, we have $\int E_\pi\,\dd\mu = 1 + \sum_i \pi_i \int g_i\,\dd\mu \le 1$, which shows that all constraint e-variables are indeed e-variables of $\cP_g$.
+The notion of arbitrage determines which points the null can charge.
+
+\begin{definition}[No arbitrage]\label{complete-classes-noarbitrage}
+\lean{ProbabilityTheory.NoArbitrageOn, ProbabilityTheory.noArbitrageOn_iff}
+Real functions $u_1, \dots, u_d$ on $\cX$ \emph{admit no arbitrage} on a set $Y \subseteq \cX$ if any $\rho \in \R_+^d$ with $\rho \cdot u \ge 0$ on $Y$ satisfies $\rho \cdot u = 0$ on $Y$.
+\end{definition}
+
+In the rest of this subsection, we assume that $\cP_g$ is nonempty.
+Three numbers measure how far $Q$ is from the null:
+
+\[
+  \sup_{\pi \in \Pi} \E_Q[\log E_\pi] \;\le\; a_1(Q, \cP_g) \;\le\; \KLinf(Q, \cP_g).
+\]
+The first inequality holds because constraint e-variables are e-variables, and the second one is \cref{rate-chain}.
+The expectations follow the conventions of \cref{sec:setting-evariables}.
+With those conventions, they are defined also when $1 + \pi \cdot g$ is negative on a polar set that $Q$ charges.
+
+\begin{proposition}[The constraint e-variables attain the value of all e-variables]\label{betting-bets-suffice}
+\lean{ProbabilityTheory.maxEPower_constraintNull_eq_iSup_eintegral_log, ProbabilityTheory.maxEPower_constraintNull_le_iSup_eintegral_log_of_noArbitrageOn, ProbabilityTheory.iSup_eintegral_log_ofReal_one_add_eq_top}
+For every probability measure $Q$, $\sup_{\pi \in \Pi} \E_Q[\log E_\pi] = a_1(Q, \cP_g)$.
+If $Q \not\ll \cP_g$, then this value and $\KLinf(Q, \cP_g)$ are both $+\infty$.
+\end{proposition}
+
+\citet[Theorem 3.1]{larsson2026testing} proved that every e-variable of $\cP_g$ is dominated quasi-surely by a constraint e-variable, which gives the equality when $Q \ll \cP_g$.
+We extend it to all $Q$, by showing that both values are infinite when $Q \not\ll \cP_g$.
+
+To show that the game has a value, it remains to prove $\KLinf \le a_1$ when $Q \ll \cP_g$.
+
+\begin{theorem}[The dual formula under logarithmic integrability]\label{betting-dual}
+\lean{ProbabilityTheory.klInf_constraintNull_eq_iSup_eintegral_log, ProbabilityTheory.klInf_constraintNull_eq_maxEPower, ProbabilityTheory.klInf_constraintNull_le_maxEPower_of_noArbitrageOn, ProbabilityTheory.exists_mem_constraintBets_eintegral_log_eq_klInf, ProbabilityTheory.klInf_constraintNull_lt_top_iff, ProbabilityTheory.absolutelyContinuousSet_of_klInf_ne_top, ProbabilityTheory.eintegral_log_ofReal_one_add_lt_iSup_of_not_absolutelyContinuousSet}
+Let $Q$ be a probability measure with $\E_Q[\log^+|g_i|] < \infty$ for all $i$.
+Then
+\[
+  \KLinf(Q, \cP_g) = \sup_{\pi \in \Pi} \E_Q[\log E_\pi].
+\]
+If $Q \ll \cP_g$, both sides are finite and the supremum is attained.
+Otherwise, both sides are $+\infty$, and the supremum is not attained.
+\end{theorem}
+
+\begin{proof}[Proof idea]
+By elementary inequalities, $(\log E_\pi)^+ \le \log(1 + \sum_i \pi_i) + \sum_i \log(1 + |g_i|)$, an integrable bound, and therefore no $\E_Q[\log E_\pi]$ is $+\infty$.
+If $Q \not\ll \cP_g$, we conclude by \cref{betting-bets-suffice}.
+Otherwise, let $Y$ be a measurable set that carries $Q$ and all the members of $\cP_g$, and on which $g_1, \dots, g_d$ admit no arbitrage, which exists by an elimination argument.
+On $Y$, the non-redundant weights of \citet[Lemmas 3.2 and 7.2]{larsson2026testing} give a theorem of the alternative.
+For functions that admit no arbitrage on $Y$, any point of $Y$ is charged by a finitely supported law on $Y$ under which these functions have nonpositive means.
+Applied to $g$, it shows that $\Pi$ is the set of the weights $\pi$ such that $1 + \pi \cdot g \ge 0$ on $Y$.
+To prove $\KLinf \le a_1$, let $\delta, \varepsilon \in (0, 1)$ and let $\mu$ have density $(1 - \varepsilon)/(E^\star(1 + \delta\sum_i |g_i|))$ with respect to $Q$.
+That measure is the projection, damped so that it integrates the constraints, and scaled so that all e-variables have mean at most $1 - \varepsilon$ under it.
+Let $m = 1 - \mu(\cX)$ and $b_i = \int g_i\,\dd\mu$.
+The shifted constraints $g_i + b_i/m$ also admit no arbitrage on $Y$.
+Indeed, suppose that $\pi \cdot (g + b/m) \ge 0$ on $Y$.
+If $\pi \cdot b > 0$, the constraint e-variable of weights $m\pi/(\pi \cdot b)$ has mean one under $\mu$, while all e-variables have mean at most $1 - \varepsilon$.
+If $\pi \cdot b \le 0$, the absence of arbitrage for $g$ applies.
+The theorem of the alternative, applied to the shifted constraints, then gives a finitely supported law $\rho$ on $Y$ with $P = \mu + m\rho \in \cP_g$, and
+\[
+  \KL(Q, P) \le \KL(Q, \mu) = a_1 + \E_Q\Bigl[\log\Bigl(1 + \delta \sum_i |g_i|\Bigr)\Bigr] + \log\frac{1}{1 - \varepsilon},
+\]
+which tends to $a_1$ as $\delta, \varepsilon \to 0$ by dominated convergence.
+Finally, the supremum may be taken over the compact set of the non-redundant weights in $\Pi$.
+On that set, $\pi \mapsto \E_Q[\log E_\pi]$ is upper semicontinuous by Fatou's lemma, and the supremum is thus finite and attained.
+We give a complete proof in \cref{app:proofs}.
+\end{proof}
+
+We use the logarithmic integrability in two places: in the bound on $(\log E_\pi)^+$, and in the damping, which makes the constraints integrable under the damped projection.
+
+\begin{corollary}[One observation attains the rate]\label{betting-rate}
+\lean{ProbabilityTheory.klInf_constraintNull_eq_maxEPower, ProbabilityTheory.maxLogGrowth_one, ProbabilityTheory.bipolarRate_eq_klInf_of_klInf_le_maxLogGrowth_one, ProbabilityTheory.maxLogGrowth_eq_mul_of_klInf_le_maxLogGrowth_one, ProbabilityTheory.klInf_constraintNull_lt_top_iff, ProbabilityTheory.exists_mem_constraintBets_eintegral_log_eq_klInf, ProbabilityTheory.numeraire_sampleNull_constraintNull_ae_eq_prod}
+Let $Q$ be a probability measure with $\E_Q[\log^+|g_i|] < \infty$ for all $i$.
+Then, for the i.i.d.\ null of $\cP_g$,
+\[
+  a_n(Q, \cP_g) = n\,\KLinf(Q, \cP_g) \ \text{ for every } n \ge 1, \qquad a_1(Q, \cP_g) = d_\star(Q, \cP_g) = \KLinf(Q, \cP_g).
+\]
+If moreover $Q \ll \cP_g$, then the value is finite, and the numeraire of $\cP_g^{\otimes n}$ against $Q^{\otimes n}$ is $Q^{\otimes n}$-almost surely equal to the product $\prod_{i \le n} E_{\pi^\star}(x_i)$ of copies of a best constraint e-variable $E_{\pi^\star}$ on one observation.
+\end{corollary}
+
+As a consequence, under that integrability condition, the theorems of \cref{sec:one-stream} hold for a constraint null with $\KLinf$ in place of $d_\star$.
+Furthermore, the product of copies of a single e-variable attains the rate.
+
+\paragraph{Earlier dual formulas.}
+In the literature, the dual formula was obtained either by Lagrange duality under Slater's condition, or under compactness.
+Slater's condition asks for a member of the null that satisfies the inequality constraints strictly, and no equality constraint satisfies it.
+\citet{honda2010asymptotically} obtained the formula for the mean of an observation in $[0, 1]$.
+\citet{agrawal2025stopping} obtained it for finitely many constraints on a subset of $\R$, with a null compact for the L\'evy metric, atoms at every point, a finite value and integrable constraints.
+\citet[Theorems 3.1 and 7.3]{larsson2026testing} proved the half of the formula on the side of the e-variables.
+They showed that when $Q \ll \cP_g$ and the constraints are $Q$-integrable, a constraint e-variable maximizes $\E_Q[\log E]$ over all e-variables.
+Hence $\sup_{\pi \in \Pi} \E_Q[\log E_\pi] = a_1(Q, \cP_g)$, and the supremum is attained.
+Combined with the duality of the numeraire (\cref{defs-numeraire}), this is the dual formula with the effective null $\eff(\cP_g)$ in place of $\cP_g$.
+However, they gave no formula for $\KLinf$.
+\Cref{betting-dual} adds the equality $a_1 = \KLinf$, in which the right-hand side is the infimum over the null itself.
+Its only hypothesis is the logarithmic integrability of the constraints.
+In particular, it does not require a constraint qualification, a topology, domination or compactness.
+\citet[Proposition 4.5]{ram2026optimal} obtained $a_1 = \KLinf$ for a weakly compact convex null on a metric space, from a dual formula for $\KLinf$ over bounded continuous functions.
+A constraint null is convex, but it is not weakly compact in general, as is the case for the laws on $\R$ with a given mean.
+
+The next counterexample shows the limits of \cref{betting-dual}.
+Its first item shows that the slack $\varepsilon$ in our proof cannot be removed, because the infimum need not be attained.
+Its second item shows that, without logarithmic integrability, the game may have no value, for one observation and in the limit.
+Its third item shows that convexity is not the reason why the formula holds.
+Indeed, a convex dominated null with a member at finite relative entropy has $a_1 = \KLinf$ \citep{li1999estimation}, see \citet[Corollary 4.11]{larsson2025numeraire}.
+However, a constraint null need not be dominated, and for convex nulls that are not dominated, the identity can fail.
+
+\begin{counterexample}[Limits of the dual formula]\label{betting-limits}
+\lean{BanditRate.klInf_constraintNull_halfMeanConstraint, BanditRate.log_two_lt_klDiv_of_mem_constraintNull_halfMeanConstraint, ProbabilityTheory.isEVar_ofReal_one_add_of_mem_constraintBets, ProbabilityTheory.isEVar_meanZeroPosVarNull_iff, ProbabilityTheory.maxLogGrowth_meanZeroPosVarNull, ProbabilityTheory.klInf_constraintNull_eq_maxEPower, BanditRate.not_integrable_id_cauchyMeasure_and_klInf_eq_zero, BanditRate.maxEPower_expDyadicLaw_eq_zero_and_klInf_eq_top, BanditRate.not_forall_absolutelyContinuous_halfDiracNull, ProbabilityTheory.klInf_finitelySupported_mixtures, ProbabilityTheory.maxLogGrowth_finitelySupported_mixtures_eq_zero, ProbabilityTheory.absolutelyContinuousSet_of_klInf_ne_top, ProbabilityTheory.integrable_posLog_of_klInf_constraintNull_ne_top, ProbabilityTheory.klInf_constraintNull_eq_maxEPower_of_klInf_ne_top}
+Consider the following three nulls.
+\begin{enumerate}
+  \item On $\cX = (0, 1]$, let $g_1(x) = x - \tfrac12$ and $g_2 = -g_1$, so that the null is the set of laws with mean $\tfrac12$, and let $Q = \delta_1$.
+    Then $\KLinf(Q, \cP_g) = \log 2$, but $\KL(Q, P) > \log 2$ for every $P \in \cP_g$.
+    The supremum $\log 2$ of the dual formula is attained by the constraint e-variable $2x$.
+  \item On $\cX = \R$, let $g(x) = x$, so that the null is the set of laws with a finite first moment and a mean at most $0$.
+    Then all e-variables are at most $1$, and $a_n(Q, \cP_g) = 0$ for all $Q$ and all $n$, hence $d_\star(Q, \cP_g) = 0$.
+    If $\E_Q[\log^+|X|] < \infty$, then $\KLinf(Q, \cP_g) = 0$, also when $\E_Q|X| = \infty$, as for the Cauchy law.
+    If $\E_Q[\log^+|X|] = \infty$, as for the law of $e^{2^N}$ with $\Prob(N = n) = 2^{-(n+1)}$ for $n \ge 0$, then $\KLinf(Q, \cP_g) = \infty > d_\star(Q, \cP_g)$.
+  \item On $[0, 1]$, let $Q$ be the Lebesgue measure and let $\cP$ be the convex hull of the laws $\tfrac12 (Q + \delta_x)$ for $x \in [0, 1]$.
+    Then $\cP$ is not dominated, $\KLinf(Q, \cP) = \log 2$ and $a_1(Q, \cP) = 0$.
+\end{enumerate}
+\end{counterexample}
+
+\citet[Example 3.9]{larsson2026testing} showed that the constant $1$ is the only admissible e-variable of the laws with mean zero on $\R$.
+Item 2 complements it with the values of $\KLinf$.
+More generally, if $\KLinf(Q, \cP_g)$ is finite, then $Q \ll \cP_g$ and $\E_Q[\log^+|g_i|] < \infty$ for all $i$.
+As a consequence, the dual formula holds whenever $\KLinf$ is finite.
+
+\subsection{Formulas for the rate}
+
+Outside of these cases, the rate is still a min--max value, provided that we replace the null by a closure in which mass can be lost.
+On a countable alphabet $\cX$, with the $\sigma$-algebra of all its subsets, a measure is a function on $\cX$.
+We denote by $\cP^{v}$ the closure of $\cP$ in $[0, 1]^{\cX}$ for pointwise convergence, and we call it the \emph{pointwise closure} of the null.
+That set is compact and metrizable, and by Fatou's lemma its members are measures of mass at most one.
+On such an alphabet, $\KL(Q, S) = \sum_x Q\{x\}\log(Q\{x\}/S\{x\})$.
+We now define a second closure, directly from the e-variables.
+
+\begin{definition}[The saturation of an i.i.d.\ null]\label{rate-and-entropy-saturation}
+\lean{ProbabilityTheory.iidSaturation}
+The \emph{saturation} of $\cP$ is the set
+\[
+  \bar\cS = \bigl\{S \text{ a finite measure on } \cX : S^{\otimes n} \in \eff(\cP^{\otimes n}) \text{ for every } n \ge 1\bigr\}.
+\]
+\end{definition}
+
+The members of the saturation have mass at most one, and the saturation contains $\cP$.
+It is the set of the measures such that any e-variable, for any number of observations, has expectation at most one under the i.i.d.\ product of that measure.
+
+\begin{theorem}[On a countable alphabet, the rate is the smallest divergence to the pointwise closure]\label{rate-and-entropy-countable}
+\lean{ProbabilityTheory.pointwiseClosure, ProbabilityTheory.bipolarRate_eq_klInf_pointwiseClosure, ProbabilityTheory.exists_mem_pointwiseClosure_bipolarRate_eq_klIntegral, ProbabilityTheory.bipolarRate_eq_klInf_iidSaturation, ProbabilityTheory.mem_effectiveSet_sampleNull_iff_exists_le_lintegral_pi}
+For any null $\cP$ and any $Q$ on a countable alphabet,
+\[
+  d_\star(Q, \cP) = \min_{S \in \cP^{v}} \KL(Q, S) = \inf_{S \in \bar\cS} \KL(Q, S).
+\]
+Moreover, for all $n \ge 1$, $\eff(\cP^{\otimes n})$ is the set of the measures
+$\mu \le \int S^{\otimes n}\,\nu(\dd S)$ for some probability measure $\nu$ on $\cP^{v}$.
+\end{theorem}
+
+\begin{proof}[Proof idea]
+By Fatou's lemma, the pointwise closure is contained in the saturation.
+For $S \in \bar\cS$ and an e-variable $E$ of $\cP^{\otimes n}$, we have $\E_{S^{\otimes n}}[E] \le 1$, hence $\E_{Q^{\otimes n}}[\log E] \le n\KL(Q, S)$ by the inequality of Donsker and Varadhan.
+This gives $d_\star \le \inf_{S \in \bar\cS} \KL(Q, S) \le \inf_{S \in \cP^{v}} \KL(Q, S)$.
+For the lower bound, we merge the complement of a finite set $F \subseteq \cX$ into one point.
+The rate can only decrease, and on the finite alphabet so obtained, \cref{rate-and-entropy-finite} applies to the images of the null laws.
+In the variational formula of Donsker and Varadhan for the merged laws, each term is a continuous function of the masses that the null law gives to the points of $F$.
+By compactness of $\cP^{v}$, some $S \in \cP^{v}$ makes all these terms at most $d_\star$, for all finite sets $F$ at once, and letting $F$ increase to $\cX$ gives $\KL(Q, S) \le d_\star$.
+The members of the effective null have masses in the smallest convex, solid and closed set of functions that contains the masses of the laws $P^{\otimes n}$ \citep[Lemma~4.5]{larsson2025numeraire}.
+The measures below mixtures of the $S^{\otimes n}$ form such a set, by compactness of the probability measures on $\cP^{v}$.
+We give a complete proof in \cref{app:proofs}.
+\end{proof}
+
+On a countable alphabet, the gap between $d_\star$ and $\KLinf$ comes only from the limits of null laws that are not in the null, including limits that have lost mass.
+On a general space, we take the limits on all measurable sets of all blocks of observations, among finitely additive measures.
+For $k \ge 1$, let $\ba(\cX^k)$ be the space of the bounded finitely additive signed measures on $(\cX^k, \cA^{\otimes k})$, with the topology of convergence on all measurable sets.
+A nonnegative $\nu \in \ba(\cX^k)$ is the sum $\nu = \nu_c + \nu_p$ of a countably additive part and a purely finitely additive part.
+For a probability measure $R$ on $\cX^k$, a nonnegative $\nu \in \ba(\cX^k)$ and a finite measurable partition $\pi$ of $\cX^k$, let
+\[
+  \KL_\pi(R, \nu) = \sum_{A \in \pi} R(A)\log\frac{R(A)}{\nu(A)}, \qquad \KL(R, \nu) = \sup_\pi \KL_\pi(R, \nu) = \KL(R, \nu_c),
+\]
+where the supremum is over all finite measurable partitions, with the conventions $0 \log(0/x) = 0$ and $r\log(r/0) = \infty$
+for $r > 0$ \citep[Definition 2.2 and Proposition 2.5]{ram2026strong}.
+
+\begin{definition}[Generalized null laws]\label{rate-and-entropy-generalized}
+\lean{ProbabilityTheory.blockLaws, ProbabilityTheory.generalizedNullLaws, ProbabilityTheory.partitionDivergence, MeasureTheory.countablyAdditivePart}
+The set $\cC$ of the \emph{generalized null laws} of $\cP$ is the closure of
+$\{(P^{\otimes k})_{k \ge 1} : P \in \cP\}$ in the product over $k \ge 1$ of the spaces $\ba(\cX^k)$.
+\end{definition}
+
+The set $\cC$ is compact.
+A member $\nu = (\nu_k)_{k \ge 1}$ of that set is a sequence of finitely additive probabilities, which is a product on product partitions in the following sense.
+If $\pi$ is a finite measurable partition of $\cX^k$, then the restriction of $\nu_{mk}$ to the partition $\pi^{\otimes m}$ of $\cX^{mk}$ is the $m$-th power of the restriction of $\nu_k$ to $\pi$.
+That property holds for each $(P^{\otimes k})_k$, and it passes to limits since it involves only finitely many cell masses.
+
+\begin{theorem}[The rate on a general space]\label{rate-and-entropy-general}
+\lean{ProbabilityTheory.bipolarRate_eq_iInf_generalizedNullLaws, ProbabilityTheory.exists_mem_generalizedNullLaws_bipolarRate_eq, ProbabilityTheory.bipolarRate_eq_iSup_iInf_klDiv_map, ProbabilityTheory.partitionDivergence_add_le_of_mem_generalizedNullLaws, ProbabilityTheory.tendsto_partitionDivergence_div_of_mem_generalizedNullLaws}
+For any measurable space, any null $\cP$ and any $Q$,
+\[
+  d_\star(Q, \cP) = \min_{\nu \in \cC}\,\sup_{k \ge 1}\,\frac1k\,\KL(Q^{\otimes k}, \nu_k)
+  = \sup_{k,\,\pi}\,\frac1k\,\inf_{P \in \cP} \KL_\pi(Q^{\otimes k}, P^{\otimes k}),
+\]
+where $\pi$ ranges over the finite measurable partitions of $\cX^k$.
+For $\nu \in \cC$, the sequence $\KL(Q^{\otimes k}, \nu_k)$ is superadditive, hence the supremum over $k$ is a limit.
+\end{theorem}
+
+\begin{proof}[Proof idea]
+Let $L$ be the last expression.
+We first show that $d_\star = L$.
+By truncation and discretization, an e-variable of $\cP^{\otimes k}$ is approximated, in expected logarithm under $Q^{\otimes k}$, by an e-variable that is constant on the cells of a finite partition $\pi$.
+On these cells, the inequality of Donsker and Varadhan bounds its expected logarithm by $\inf_{P \in \cP} \KL_\pi(Q^{\otimes k}, P^{\otimes k})$, which gives $d_\star \le L$.
+To prove $L \le d_\star$, we take the blocks of $k$ observations as observations, and we merge each block into its cell of $\pi$.
+The rate of the blocks is $k\,d_\star$, merging can only decrease it, and \cref{rate-and-entropy-finite} gives the rate of the merged problem, on the finite alphabet $\pi$.
+For $\nu \in \cC$, the finitely additive measure $\nu_k$ is a limit of the laws $P^{\otimes k}$, hence its countably additive part belongs to $\eff(\cP^{\otimes k})$, and $a_k \le \KL(Q^{\otimes k}, \nu_k)$ by the duality quoted after \cref{defs-numeraire}.
+This gives $d_\star \le \sup_k \frac1k \KL(Q^{\otimes k}, \nu_k)$.
+Finally, for $\varepsilon > 0$, the sets of the $\nu \in \cC$ with $\KL_\pi(Q^{\otimes k}, \nu_k) \le k(d_\star + \varepsilon)$ are closed.
+By the inequality $L \le d_\star$, any finitely many of them contain the sequence $(P^{\otimes k})_k$ of some $P \in \cP$, as we see with a common multiple of the block lengths and a common refinement of the partitions.
+By compactness of $\cC$, some $\nu$ lies in all of them, hence $\sup_k \frac1k \KL(Q^{\otimes k}, \nu_k) \le d_\star$, and the minimum is attained at $\nu$.
+We give a complete proof in \cref{app:proofs}.
+\end{proof}
+
+\citet[Corollary 3.6]{ram2026strong} proved the duality for a single block.
+They showed that $a_k(Q, \cP)$ is the smallest relative entropy from $Q^{\otimes k}$ to the weak-$*$ closed convex hull of $\cP^{\otimes k}$ in $\ba(\cX^k)$.
+We extend that result to the rate, with a single generalized null law for all block lengths.
+
+When the countably additive parts of the generalized null laws are powers, as is the case on a countable alphabet, the formula becomes single-letter: $d_\star = \inf_{S \in \bar\cS} \KL(Q, S)$.
+It is not known whether that formula holds on all spaces.
+
+The generalized null laws are limits for the weak-$*$ topology on the finitely additive set functions, seen as the dual of the bounded measurable functions.
+On the probability measures, that topology is the $\tau$-topology.
+\citet[Section~3.1]{ramdas2026complete} used the same closures, applied to the convex hulls of the laws of the blocks under the null and under a class of alternatives, in order to answer a qualitative question.
+He showed that a test of power one exists if and only if the class is a countable union of pieces whose closed hulls are at positive total variation distance from the closed hull of the null, for some block length (his Proposition~3.8 and Corollary~3.9, after \citealt{larsson2026complete}).
+\Cref{rate-and-entropy-general} is the quantitative counterpart of that result, since it expresses the rate as a divergence to these closures.
+
+\subsection{Gaps}
+
+On an infinite alphabet, a gap $d_\star < \KLinf$ is possible, even when the null is closed.
+
+\begin{counterexample}[A closed null on $\N$ with $d_\star = \log 2$ and $\KLinf = \infty$]\label{rate-and-entropy-gap}
+\lean{ProbabilityTheory.klInf_cond_dirac_mixtures, ProbabilityTheory.bipolarRate_cond_dirac_mixtures, ProbabilityTheory.isClosed_cond_dirac_mixtures}
+On $\N$, let $Q\{x\} = 2^{-(x+1)}$, and for $j \ge 1$, let
+$P_j = \tfrac12\,Q(\,\cdot \mid \N \setminus \{j\}) + \tfrac12\,\delta_{j+1}$ and $\cP = \{P_j : j \ge 1\}$.
+\begin{enumerate}
+  \item $\KL(Q, P_j) = \infty$ for all $j$, hence $\KLinf(Q, \cP) = \infty$.
+  \item $d_\star(Q, \cP) = \log 2$.
+  \item The null $\cP$ is closed in the set of probability measures on $\N$, for the topology of weak convergence.
+\end{enumerate}
+\end{counterexample}
+
+\begin{proof}[Proof idea]
+Item 1 holds because $P_j\{j\} = 0 < Q\{j\}$.
+For the upper bound of item 2, the measure $P_j^{\otimes n}$ is at least $2^{-n}$ times the restriction of $Q^{\otimes n}$ to the samples in which $j$ does not occur.
+By Fatou's lemma, we obtain $\int E\,\dd Q^{\otimes n} \le 2^n$ for all e-variables $E$ of $\cP^{\otimes n}$, and the bound follows by Jensen's inequality.
+For the lower bound, a law $R$ that is close to $Q$ on finitely many points has $\KL(R, P_j) = \infty$ for small $j$.
+For large $j$, the Donsker--Varadhan inequality applied to a multiple of the indicator of a tail gives a lower bound on $\KL(R, P_j)$ close to $\log 2$, and we conclude with statement 3 of \cref{rate-and-entropy-variational}.
+Item 3 holds because $P_j\{j + 1\} \ge \frac12$: the laws $P_j$ with large $j$ stay away from any law that gives mass more than one half to a bounded set.
+\end{proof}
+
+\Cref{rate-and-entropy-countable} recovers that gap.
+For $j > x$, we have $P_j\{x\} = \tfrac12 Q\{x\}/(1 - Q\{j\})$.
+As a consequence, $\cP^{v} = \cP \cup \{\tfrac12 Q\}$ and $d_\star = \KL(Q, \tfrac12 Q) = \log 2$.
+Half of the mass escapes to infinity with the atoms $\delta_{j+1}$.
+The limit must be kept as a measure of mass $\tfrac12$, since the only probability measures in the saturation are the null laws.
+The property that fails here is the lower semicontinuity of $\KLinf(\,\cdot\,, \cP)$ at $Q$.
+Indeed, the laws $R_j = Q(\,\cdot \mid \N \setminus \{j\})$ tend to $Q$ in total variation, and $\KLinf(R_j, \cP) = \log 2 - q_j\log(1 + 1/q_j)$ with $q_j = Q\{j + 1\}/(1 - Q\{j\})$.
+Numerically, that value is about $0.369$ for $j = 1$, and it tends to $\log 2$ from below.
+The rate lies between the two envelopes of \cref{rate-and-entropy-envelopes}.
+
+\begin{theorem}[Sequential lower semicontinuity is necessary]\label{rate-and-entropy-sequential}
+\lean{ProbabilityTheory.tauEnvelope_klInf_le_bipolarRate, ProbabilityTheory.bipolarRate_le_seqTauEnvelope, MeasureTheory.seqTauEnvelope_le}
+For any null $\cP$ and any $Q$,
+$\Phi_1^\tau(Q) \le d_\star(Q, \cP) \le \Phi_1^{\tau,\mathrm{seq}}(Q) \le \KLinf(Q, \cP)$.
+In particular, if $d_\star = \KLinf$, then $\KLinf(\,\cdot\,, \cP)$ is lower semicontinuous at $Q$ in the sequential sense.
+\end{theorem}
+
+For the gap null, both envelopes are therefore equal to $\log 2$.
+We now give two nulls on the circle, which show that neither notion of semicontinuity is both necessary and sufficient.
+Let $\cX = [0, 1)$, with addition modulo one and its Borel sets.
+Let $Q$ be Lebesgue measure, and let $U_{x_0, N}$ be the uniform law on the coset $\{x_0 + j/N : 0 \le j < N\}$.
+
+\begin{theorem}[The coset null: equality without neighborhood semicontinuity]\label{rate-and-entropy-coset}
+\lean{ProbabilityTheory.maxLogGrowth_one_coset_mixtures_eq_zero, ProbabilityTheory.klInf_coset_mixtures, ProbabilityTheory.bipolarRate_coset_mixtures, ProbabilityTheory.exists_coset_mixture_forall_abs_integral_sub_le, ProbabilityTheory.tauEnvelope_klInf_coset_mixtures_eq_zero, BanditRate.maxLogGrowth_two_cosetNull_zero, ProbabilityTheory.seqTauEnvelope_klInf_coset_mixtures, MeasureTheory.seqTauEnvelope_le_liminf}
+Let $\varepsilon \in [0, 1)$ and
+$\cP_\varepsilon = \{(1 - \varepsilon)\,U_{x_0, N} + \varepsilon\,Q : x_0 \in \cX,\ N \ge 1\}$.
+\begin{enumerate}
+  \item Any neighborhood of $Q$ for the $\tau$-topology contains a member of $\cP_\varepsilon$.
+  Hence $\Phi_1^\tau(Q) = 0$ and $a_1(Q, \cP_\varepsilon) = 0$.
+  \item $\KLinf(Q, \cP_\varepsilon) = \log(1/\varepsilon)$, which is infinite for $\varepsilon = 0$.
+  \item $d_\star(Q, \cP_\varepsilon) = \log(1/\varepsilon)$. For $\varepsilon = 0$, $a_2 = \infty$.
+  \item $\Phi_1^{\tau,\mathrm{seq}}(Q) = \log(1/\varepsilon)$, and no sequence of members of $\cP_\varepsilon$
+  converges to $Q$ on all measurable sets.
+\end{enumerate}
+\end{theorem}
+
+Lebesgue measure is in the $\tau$-closure of the coset laws.
+However, the squares of the coset laws give mass at least $(1 - \varepsilon)^2$ to $\{x_1 - x_2 \in \mathbb{Q}\}$, which is a null set for $Q^{\otimes 2}$.
+Thus, statistics of pairs of observations give the statistician evidence against the null that no statistic of a single observation provides.
+
+\begin{counterexample}[The finite-support null: sequential semicontinuity without equality]\label{rate-and-entropy-finite-support}
+\lean{ProbabilityTheory.maxLogGrowth_finitelySupported_mixtures_eq_zero, ProbabilityTheory.bipolarRate_finitelySupported_mixtures_eq_zero, ProbabilityTheory.klInf_finitelySupported_mixtures, ProbabilityTheory.tauEnvelope_klInf_finitelySupported_mixtures_eq_zero, ProbabilityTheory.seqTauEnvelope_klInf_finitelySupported_mixtures}
+Let $\varepsilon \in [0, 1)$ and let
+$\cP'_\varepsilon = \{(1 - \varepsilon) F + \varepsilon Q : F \text{ a law carried by a finite set}\}$, which
+contains $\cP_\varepsilon$.
+Then $\Phi_1^\tau(Q) = 0$,
+$\Phi_1^{\tau,\mathrm{seq}}(Q) = \KLinf(Q, \cP'_\varepsilon) = \log(1/\varepsilon)$, and
+$a_n(Q, \cP'_\varepsilon) = 0$ for all $n$.
+In particular, $d_\star(Q, \cP'_\varepsilon) = 0$.
+\end{counterexample}
+
+\begin{corollary}[No single-letter envelope gives the rate]\label{rate-and-entropy-no-envelope}
+\lean{ProbabilityTheory.not_exists_forall_bipolarRate_eq_envelopes, ProbabilityTheory.maxLogGrowth_one_coset_mixtures_eq_zero, ProbabilityTheory.maxLogGrowth_finitelySupported_mixtures_eq_zero, ProbabilityTheory.tauEnvelope_klInf_coset_mixtures_eq_zero, ProbabilityTheory.tauEnvelope_klInf_finitelySupported_mixtures_eq_zero, ProbabilityTheory.seqTauEnvelope_klInf_coset_mixtures, ProbabilityTheory.seqTauEnvelope_klInf_finitelySupported_mixtures, ProbabilityTheory.klInf_coset_mixtures, ProbabilityTheory.klInf_finitelySupported_mixtures, ProbabilityTheory.bipolarRate_coset_mixtures, ProbabilityTheory.bipolarRate_finitelySupported_mixtures_eq_zero}
+At the Lebesgue measure $Q$, the nulls $\cP_\varepsilon$ and $\cP'_\varepsilon$, with $0 < \varepsilon < 1$, have the same $a_1 = 0$, the same
+neighborhood envelope $\Phi_1^\tau(Q) = 0$, the same sequential envelope and the same
+$\KLinf = \log(1/\varepsilon)$.
+However, their rates are $\log(1/\varepsilon)$ and $0$ respectively.
+Thus $d_\star$ is not a function of these four numbers.
+Lower semicontinuity in the neighborhood sense is sufficient but not necessary for $d_\star = \KLinf$, while lower semicontinuity in the sequential sense is necessary but not sufficient.
+Finally, the supremum over $n$ in statement 2 of \cref{rate-and-entropy-variational} cannot be dropped.
+\end{corollary}
+
+\Cref{tab:value-five-numbers} collects the numbers of the chain
+$a_1 \le \Phi_1^\tau \le d_\star \le \Phi_1^{\tau,\mathrm{seq}} \le \KLinf$ in the examples.
+Each inequality is strict in some row of the table.
+For the two coins, $\Phi_1^\tau(Q) = \KLinf$, since on a finite alphabet the hypothesis of \cref{rate-and-entropy-semicontinuity} holds, which is how \cref{rate-and-entropy-finite} is proved.
+These examples appear again in the other settings of the paper.
+In \cref{sec:design}, we apply the results on finite and countable alphabets to the block problems of a design.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Null and alternative & $a_1$ & $\Phi_1^\tau(Q)$ & $d_\star$ & $\Phi_1^{\tau,\mathrm{seq}}(Q)$ & $\KLinf$ \\
+\midrule
+Two atoms & $\log 2$ & $\log 2$ & $\log 2$ & $\log 2$ & $\log 2$ \\
+Two coins & $0$ & $\log\frac54$ & $\log\frac54$ & $\log\frac54$ & $\log\frac54$ \\
+Coset null (\cref{rate-and-entropy-coset}) & $0$ & $0$ & $\log\frac1\varepsilon$ & $\log\frac1\varepsilon$ & $\log\frac1\varepsilon$ \\
+Finite-support null (\cref{rate-and-entropy-finite-support}) & $0$ & $0$ & $0$ & $\log\frac1\varepsilon$ & $\log\frac1\varepsilon$ \\
+Null laws converging to $Q$ & $0$ & $0$ & $0$ & $0$ & $> \frac12$ \\
+Gap null on $\N$ (\cref{rate-and-entropy-gap}) & $\le 0.301$ & $\log 2$ & $\log 2$ & $\log 2$ & $\infty$ \\
+\bottomrule
+\end{tabular}
+\caption{The five numbers in the examples. The two coins are the null $\{\Ber(\frac15), \Ber(\frac45)\}$ against the alternative
+$\Ber(\frac12)$. The two atoms and the null laws converging to $Q$ are Propositions 5.5 and 5.4 of
+\citet{ram2026optimal}, respectively. For the gap
+null, $0.301$ is a numerical upper bound. It is the divergence from $Q$ to the best mixture of $\tfrac12 Q$ and of the
+$P_j$ with $j \le 40$, which are all members of $\eff(\cP)$.}
+\label{tab:value-five-numbers}
+\end{table}

@@ -1,0 +1,550 @@
+\section{Bandit identification}\label{sec:design}
+
+In \cref{sec:one-stream}, we proved that the bipolar rate $d_\star$ bounds all the e-processes of one stream of observations, at any stopping time with finite mean.
+We now consider a setting in which the statistician has a choice: at each time, an algorithm decides which of $K$ arms to observe, as a function of what it has observed so far.
+The lower bounds of bandit theory are written with the entropy constant $v(\mu, \Lambda)$ and the characteristic time $T^\star(\mu)$ of \cref{design-correct}.
+Both are built from the following quantity: for each allocation $w$ of the observations, the smallest over the alternatives $\lambda$ of the growth $\sum_a w_a \KL(\mu_a, \lambda_a)$ of the best e-variable for $\lambda$ alone.
+This is the min--max side of the game between e-variables and alternatives.
+The true constant is $D^\star$ of \cref{design-value}, which is the best growth per observation of an e-variable for all the alternatives at once, on designs that sample the arms in fixed blocks.
+It is the max--min side of the game, and each block contributes the bipolar rate $d_\star$ of \cref{sec:one-stream}.
+In this section, we prove a Wald inequality at $D^\star$ for all adaptive sampling rules (\cref{design-wald}), and we give algorithms that attain it for testing and for identification (\cref{design-testing,design-learning,design-learning-dominated}).
+The algorithms are however only of theoretical interest and do not offer practical implementations.
+We describe the classes of instances that one algorithm can serve (\cref{design-experts-iff}).
+We prove the equality $D^\star = 1/T^\star(\mu)$ on finite alphabets, for the best arm in exponential families and among all the laws on $[0, 1]$ (\cref{design-countable,design-expfam,design-weak}), and we exhibit two models in which $D^\star < 1/T^\star(\mu)$ (\cref{design-vacuous,design-two-arms}).
+We use the setting and the notation of \cref{sec:setting-design}.
+
+\subsection{Designs in blocks}
+
+A \emph{design} is a vector $n \in \N^K$: under that design, arm $a$ is sampled $n_a$ times, whatever is observed.
+We define the value of a design as the analogue of the value $a_n$ of \cref{rate-an}, in which the table of size $n$ takes the place of $n$ observations.
+
+\begin{definition}[The value of a design, $D^\star$ and $\bar D$]\label{design-value}
+\lean{ProbabilityTheory.designValue, ProbabilityTheory.designRate, ProbabilityTheory.designGrowth}
+Let $\mu$ be an instance and $\Lambda$ a nonempty set of instances.
+For $n \in \N^K$, let
+\[
+\begin{aligned}
+  a(n) = \sup\bigl\{\E_\mu[\log X] :{}& X \text{ is } \cT_n\text{-measurable with values in } [0, \infty], \\
+  & \E_\lambda[X] \le 1 \text{ for every } \lambda \in \Lambda\bigr\}.
+\end{aligned}
+\]
+We then define
+\[
+  D^\star = \sup_{n \ne 0} \frac{a(n)}{\lvert n \rvert} \in [0, \infty], \qquad
+  \bar D(x) = \inf_{\varepsilon > 0}\ \liminf_{m \to \infty}\
+  \frac{a\bigl(\lceil m\,(x + \varepsilon\,\ind_{\supp x}) \rceil\bigr)}{m}
+  \quad \text{for } x \in [0, \infty)^K,
+\]
+where $\ind_{\supp x}$ is the indicator of the coordinates at which $x$ is positive, and the ceiling is taken coordinate by coordinate.
+In particular, an arm with $x_a = 0$ gets no sample.
+\end{definition}
+
+The value $a(n)$ is the best expected logarithm of an e-variable on the table of size $n$.
+It depends on $\mu$ and $\Lambda$, but we omit them from the notation.
+The letter $a$ also denotes an arm, and we always write the value with its argument.
+The constant $D^\star$ is the best growth per observation over all designs, and $\bar D(x)$ is the growth per unit of $m$ of the designs that sample arm $a$ about $m x_a$ times.
+Both are max--min values: the e-variable is chosen before the alternative, and it must work against all $\lambda \in \Lambda$ at once.
+
+\begin{proposition}[Designs in blocks, and the link with one stream]\label{design-blocks}
+\lean{ProbabilityTheory.designValue_zero, ProbabilityTheory.designValue_mono, ProbabilityTheory.designValue_anti, ProbabilityTheory.maxLogGrowth_designLaw, ProbabilityTheory.designRate_eq_iSup_bipolarRate, ProbabilityTheory.designRate_unique, ProbabilityTheory.designGrowth_le_designRate_mul}
+Fix an instance $\mu$ and a nonempty set $\Lambda$ of instances.
+\begin{enumerate}
+  \item $a(0) = 0$, the function $a$ is nondecreasing for the coordinatewise order of $\N^K$, and $a(n)$ decreases when $\Lambda$ grows.
+  \item For $r \in \N^K \setminus \{0\}$, let $\mu^{(r)} = \bigotimes_a \mu_a^{\otimes r_a}$ be the law of a block of $r_a$ observations of each arm, and let $\Lambda^{(r)} = \{\lambda^{(r)} : \lambda \in \Lambda\}$.
+  Then for all $m \ge 1$, $a(m r) = a_m(\mu^{(r)}, \Lambda^{(r)})$, which is the value of $m$ blocks (\cref{rate-an}).
+  As a consequence,
+  \[
+    \lim_{m \to \infty} \frac{a(m r)}{m} = \sup_{m \ge 1} \frac{a(m r)}{m} = d_\star\bigl(\mu^{(r)}, \Lambda^{(r)}\bigr),
+    \qquad D^\star = \sup_{r \ne 0} \frac{d_\star\bigl(\mu^{(r)}, \Lambda^{(r)}\bigr)}{\lvert r \rvert}.
+  \]
+  In the case of a single arm, $D^\star = d_\star(\mu_1, \{\lambda_1 : \lambda \in \Lambda\})$.
+  \item For all $x \in [0, \infty)^K$, $\bar D(x) \le D^\star \sum_a x_a$, with the convention $\infty \cdot 0 = 0$.
+\end{enumerate}
+\end{proposition}
+
+In other words, $D^\star$ is the best one-stream rate over the designs in blocks, counted per observation.
+By \cref{rate-chain}, $d_\star(\mu^{(r)}, \Lambda^{(r)})$ is at most the smallest relative entropy from $\mu^{(r)}$ to $\Lambda^{(r)}$, and \cref{rate-and-entropy-gap} shows that it can be smaller.
+
+\subsection{Lower bounds}
+
+\begin{theorem}[Wald inequality with a design]\label{design-wald}
+\lean{Bandits.ArrayModel.eintegral_log_le_designRate_mul_lintegral, Learning.IsAlgEnvSeq.eintegral_log_le_designRate_mul_lintegral, Bandits.ArrayModel.eintegral_log_le_designGrowth, Learning.IsAlgEnvSeq.eintegral_log_le_designGrowth}
+Let $\Lambda$ be a nonempty set of instances and $\mu$ an instance.
+Consider an algorithm with a stopping time $\tau$ such that $\E_\mu[\tau] < \infty$, and let $Y$ be an e-variable at $\tau$ for $\Lambda$.
+Then
+\[
+  \E_\mu[\log Y] \le \bar D\bigl(\E_\mu[N(\tau)]\bigr) \le D^\star\,\E_\mu[\tau],
+\]
+where $\E_\mu[\log Y] = -\infty$ if the negative part of $\log Y$ is not integrable, and with the convention $0 \cdot \infty = 0$.
+\end{theorem}
+
+The first bound is the growth of the designs that are proportional to the expected numbers of pulls.
+That is, an adaptive rule does not beat the designs that sample each arm as often as the rule does in expectation.
+The second bound forgets the proportions.
+That theorem contains the two inequalities on which the two halves of this paper rest.
+With a single arm, it is the Wald inequality at the rate (\cref{rate-wald}).
+If we bound $a(n)$ by relative entropies, we obtain the transportation lemma of bandit theory (\cref{design-entropy,design-transportation}), from which the classical lower bounds for identification and regret follow.
+The theorem is the bridge between the one-stream results of \cref{sec:one-stream,sec:value,sec:universal} and the results with several arms of this section.
+The idea of the proof is to run the algorithm several times on one table.
+
+\begin{proof}[Proof idea]
+We first stop the algorithm at $\tau \wedge T$, so that it reads at most $T$ entries of each row, and we replace $Y$ by the bounded e-variable $V = \min\{(1 - \eta)\,Y\,\ind\{\tau \le T\} + \eta, e^c\}$.
+We run that algorithm $m$ times in a row on one table, each run reading the entries that the earlier runs have not read.
+Since the entries are independent and the law of an entry depends only on its row, the product of the values of $V$ in the $m$ runs has expectation at most one under all instances of $\Lambda$.
+Under $\Prob_\mu$, the runs are independent copies of $(N(\tau \wedge T), V)$.
+We keep that product when the $m$ runs fit in the table of size $\lceil m(x + \varepsilon\,\ind_{\supp x}) \rceil$, where $x = \E_\mu[N(\tau \wedge T)]$, and we average it over the seeds of the algorithm.
+This gives one of the functions in the definition of $a(n)$.
+By Chebyshev's inequality, the runs fit in that table with probability at least $1 - K T^2/(m \varepsilon^2)$, hence the expected logarithm of that function is $m\,\E_\mu[\log V]$ up to a constant.
+We divide by $m$ and let $m \to \infty$, and we obtain $\E_\mu[\log V] \le \bar D(x) \le \bar D(\E_\mu[N(\tau)])$.
+We then let $T \to \infty$, $\eta \to 0$ and $c \to \infty$.
+The second inequality is item 3 of \cref{design-blocks}.
+We give a complete proof in \cref{app:proofs}.
+\end{proof}
+
+Compared with the proof of \cref{rate-wald}, a restart happens at a vector of numbers of pulls, and the strong Markov property is replaced by the fact that the entries read form a rectangle, whose complement is a shifted copy of the table.
+This is the only place where the presence of several arms plays a role.
+
+\begin{remark}[Stopping times of infinite mean]\label{design-infinite-mean}
+\lean{Bandits.ArrayModel.eintegral_log_le_designRate_mul_lintegral}
+If $\tau < \infty$ $\mu$-almost surely and $\E_\mu[\tau] = \infty$, then the inequality $\E_\mu[\log Y] \le D^\star\,\E_\mu[\tau]$ still holds, with $0 \cdot \infty = 0$.
+Indeed, for $\eta \in (0, 1)$ and $T \ge 1$, the variable $Y_T = (1 - \eta)\,Y\,\ind\{\tau \le T\} + \eta$ is an e-variable at the bounded stopping time $\tau \wedge T$.
+Hence $\E_\mu[\log Y_T] \le D^\star\,\E_\mu[\tau \wedge T]$ by \cref{design-wald}.
+As $T \to \infty$, $Y_T$ tends to $(1 - \eta) Y + \eta$ almost surely.
+Since $\log Y_T \ge \log \eta$, we can apply Fatou's lemma, and we obtain $\E_\mu[\log((1 - \eta) Y + \eta)] \le D^\star\,\E_\mu[\tau]$.
+We then let $\eta \to 0$.
+The bound with $\bar D$, which is defined only on $[0, \infty)^K$, has no counterpart.
+\end{remark}
+
+\begin{counterexample}[Nothing holds for an algorithm that may never stop]\label{design-never-stops}
+\lean{BanditRate.designRate_mul_lt_eintegral_log_of_stopSet_empty}
+Consider a single arm and $\Lambda = \{\mu\}$, so that $D^\star = d_\star(\mu_1, \{\mu_1\}) = 0$.
+Let $\tau = \infty$ and $Y = \infty$.
+Then $\E_\mu[Y\,\ind\{\tau < \infty\}] = 0$, hence $Y$ is an e-variable at $\tau$ for $\Lambda$.
+However, $\E_\mu[\log Y] = \infty$, while $D^\star\,\E_\mu[\tau] = 0$.
+The reason is that an e-variable at $\tau$ is not constrained on $\{\tau = \infty\}$.
+\end{counterexample}
+
+We now derive from \cref{design-wald} the transportation lemma of bandit theory \citep{kaufmann2016complexity}.
+To obtain it, we bound $\bar D$ and $D^\star$ by relative entropies.
+
+\begin{corollary}[The bound with relative entropies]\label{design-entropy}
+\lean{ProbabilityTheory.designGrowth_le_weightedKLInf, ProbabilityTheory.designRate_le_iSup_weightedKLInf, Bandits.ArrayModel.eintegral_log_le_iInf_sum_mul_klDiv, Learning.IsAlgEnvSeq.eintegral_log_le_iInf_sum_mul_klDiv}
+Let $\mu$ be an instance, let $\Lambda$ be a nonempty set of instances and let $x \in [0, \infty)^K$.
+Then, with $0 \cdot \infty = 0$,
+\[
+  \bar D(x) \le \inf_{\lambda \in \Lambda} \sum_a x_a\,\KL(\mu_a, \lambda_a), \qquad D^\star \le v(\mu, \Lambda),
+\]
+where $v(\mu, \Lambda) = \sup_{w \in \Delta_K} \inf_{\lambda \in \Lambda} \sum_a w_a\,\KL(\mu_a, \lambda_a)$ is the entropy constant (\cref{design-correct}).
+As a consequence, $\E_\mu[\log Y] \le \inf_{\lambda \in \Lambda} \sum_a \E_\mu[N_a(\tau)]\,\KL(\mu_a, \lambda_a)$ for any algorithm, any stopping time $\tau$ with $\E_\mu[\tau] < \infty$ and any e-variable $Y$ at $\tau$ for $\Lambda$.
+\end{corollary}
+
+The last inequality is the transportation lemma of bandit theory, combined with the inequality of Donsker and Varadhan ($\E_\mu[\log X] \le \KL(\mu, \lambda)$ when $\E_\lambda[X] \le 1$) and written for e-variables.
+In the literature, that lemma is stated for events.
+
+\begin{theorem}[The transportation lemma; \citealt{kaufmann2016complexity}, Lemma~1]\label{design-transportation}
+\lean{LMLExplore.Identification.klBer_measureReal_histOutputMeasure_le}
+Suppose that $\cX$ is countably generated, and let $\mu$ and $\lambda$ be instances such that $\mu_a$ and $\lambda_a$ are mutually absolutely continuous for all arms $a$.
+Consider an algorithm that does not use its seed, let $\cF_t$ be the $\sigma$-algebra generated by $A_1, Z_1, \dots, A_t, Z_t$, and let $\tau$ be an almost surely finite stopping time with respect to $(\cF_t)$.
+Then
+\[
+  \sum_a \E_\mu[N_a(\tau)]\,\KL(\mu_a, \lambda_a) \ge \sup_{\cE \in \cF_\tau}
+  \kl\bigl(\Prob_\mu(\cE), \Prob_\lambda(\cE)\bigr).
+\]
+\end{theorem}
+
+\Cref{design-entropy} implies this lemma for stopping times of finite mean, without absolute continuity and for randomized algorithms.
+Indeed, for $\cE \in \cH_\tau$ with $p = \Prob_\mu(\cE)$ and $q = \Prob_\lambda(\cE)$, the variable equal to $p/q$ on $\cE$ and to $(1 - p)/(1 - q)$ elsewhere is an e-variable at $\tau$ for $\{\lambda\}$.
+Its expected logarithm under $\mu$ is $\kl(p, q)$, with the conventions of \cref{sec:setting-evariables}.
+The lemma also covers stopping times of infinite mean with a finite left-hand side, a situation that occurs when arms with $\KL(\mu_a, \lambda_a) = 0$ are pulled infinitely often in expectation.
+That case is not covered by \cref{design-wald}.
+The two bounds on $\bar D(x)$ are not comparable.
+The bound $D^\star \sum_a x_a$ is larger when $x$ has poor proportions (\cref{design-countable}), and the entropy bound is larger when the rate of a block is below the relative entropy (\cref{design-vacuous}).
+
+\begin{corollary}[The number of observations of a $\delta$-correct algorithm]\label{design-identification}
+\lean{LMLExplore.Identification.IdentTask.IsDeltaCorrectOnStop.klBer_div_designRate_le_expectedStoppingTime, LMLExplore.Identification.IdentTask.designRate_le_inv_charTime, LMLExplore.Identification.IdentTask.IsDeltaCorrectOnStop.klBer_le_designGrowth}
+Let $0 < \delta \le 1/2$, let $\mu \in \cM$ be such that $\Alt(\mu)$ is nonempty, and let $D^\star$ and $\bar D$ be computed for $\mu$ and $\Lambda = \Alt(\mu)$.
+For any $\delta$-correct algorithm with $\Prob_\mu(\tau < \infty) = 1$,
+\[
+  \E_\mu[\tau] \ge \frac{\kl(\delta, 1 - \delta)}{D^\star}, \qquad \text{and, when } \E_\mu[\tau] < \infty,
+  \quad \kl(\delta, 1 - \delta) \le \bar D\bigl(\E_\mu[N(\tau)]\bigr).
+\]
+Moreover, $D^\star \le 1/T^\star(\mu)$, hence the first bound is at least $T^\star(\mu)\,\kl(\delta, 1 - \delta)$.
+\end{corollary}
+
+The second inequality is a constraint on the expected number of pulls of each arm, and not only on their sum.
+The corollary fails for $\delta > 1/2$.
+Indeed, in a model in which exactly two answers occur, consider the algorithm that stops at $\tau = 0$ and recommends an answer drawn from a fair coin carried by the seed.
+It is $\delta$-correct for all $\delta \ge 1/2$, while $\kl(\delta, 1 - \delta)/D^\star > 0 = \E_\mu[\tau]$ when $\delta > 1/2$ and $D^\star < \infty$.
+The classical lower bound is the entropy form of the first inequality.
+
+For best-arm identification in a one-parameter exponential family, the classical lower bound of \citet[Theorem~1]{garivier2016optimal} states that a $\delta$-PAC strategy satisfies $\E_\mu[\tau_\delta] \ge T^\star(\mu)\,\kl(\delta, 1 - \delta)$ at all instances with a unique best arm.
+
+Its proof consists in applying \cref{design-transportation} to the event that the recommendation is $i^\star(\mu)$, then replacing the proportions of pulls by the best ones.
+For $\delta \le 1/2$, the bound of \cref{design-identification} implies this one, since $D^\star \le 1/T^\star(\mu)$.
+Our bound also holds in any model, and for algorithms that need not stop at instances other than $\mu$.
+The two bounds are equal on finite alphabets (\cref{design-countable}).
+They differ in \cref{design-vacuous}, where $T^\star(\mu) = 0$, and in \cref{design-two-arms}, where both are informative.
+If some $\delta$-correct algorithms satisfy $\limsup_{\delta \to 0} \E_\mu[\tau_\delta]/\log(1/\delta) \le c$, then the first bound of \cref{design-identification} gives $D^\star \ge 1/c$, since $\kl(\delta, 1 - \delta) \sim \log(1/\delta)$ as $\delta \to 0$.
+As a consequence, at an instance where $D^\star < 1/T^\star(\mu)$, no algorithm attains the entropy bound.
+
+\subsection{Testing and identification at the rate}
+
+We now show that these lower bounds are attained to first order, first for testing and then for identification.
+
+\begin{theorem}[The smallest expected number of observations of a test]\label{design-testing}
+\lean{ProbabilityTheory.tendsto_iInf_expectedStoppingTime_div_log, Learning.IdentAlg.IsLevelTest.toENNReal_log_inv_div_designRate_le_expectedStoppingTime, Bandits.ArrayModel.eintegral_log_le_designRate_mul_lintegral}
+Fix an instance $\mu$ and a nonempty set $\Lambda$ of instances such that $0 < D^\star < \infty$.
+An algorithm with a stopping time $\tau$ is called a \emph{test of level $\delta$} of $\Lambda$ if $\Prob_\lambda(\tau < \infty) \le \delta$ for all $\lambda \in \Lambda$.
+Then, as $\delta \to 0$,
+\[
+  \inf\bigl\{\E_\mu[\tau] : \text{tests of level } \delta \text{ of } \Lambda\bigr\}
+  = (1 + o(1))\,\frac{\log(1/\delta)}{D^\star}.
+\]
+\end{theorem}
+
+The tests of the upper bound sample the arms in blocks of a fixed shape $r$, such that $d_\star(\mu^{(r)}, \Lambda^{(r)})/\lvert r \rvert$ is close to $D^\star$ (\cref{design-blocks}).
+The blocks are i.i.d.\ under each instance, and on the sequence of blocks, we use the tests of \cref{rate-tests} for the i.i.d.\ null of $\Lambda^{(r)}$.
+These are the products of a single e-variable on $n$ consecutive blocks, stopped when they reach $1/\delta$.
+They use about $\lvert r \rvert \log(1/\delta)/d_\star(\mu^{(r)}, \Lambda^{(r)})$ observations in expectation, which is close to $\log(1/\delta)/D^\star$.
+Both $r$ and the e-variable depend on $\mu$.
+The lower bound does not use the hypothesis on $D^\star$.
+In particular, if $D^\star = 0$, then any test of level $\delta < 1$ has $\E_\mu[\tau] = \infty$.
+
+An identification algorithm does not know the instance, while the design that attains $D^\star$ depends on it.
+The algorithm that we describe below never estimates the instance.
+Instead, it estimates the values of countably many bounded e-variables on blocks, and those estimates concentrate at a speed that depends only on the range of the e-variables.
+In the rest of this subsection, $\cX$ is an arbitrary measurable space, and the model has a countable set $\cI$ of answers, at least two of which occur, so that all the sets $\Alt_j$ are nonempty.
+A \emph{block} of shape $S \in \N^K \setminus \{0\}$ consists of $S_a$ observations of each arm $a$.
+Under $\Prob_\lambda$, fresh entries of the table form a block of law $\lambda^{(S)} = \bigotimes_a \lambda_a^{\otimes S_a}$.
+
+An \emph{expert} is a triple $(j, S, F)$, where $j \in \cI$, $S \in \N^K \setminus \{0\}$, and $F$ is a function on the blocks of shape $S$ that is an e-variable of $\Alt_j^{(S)} = \{\lambda^{(S)} : \lambda \in \Alt_j\}$ with bounded logarithm.
+The \emph{value} of that expert at an instance $\mu$ is $\E_{\mu^{(S)}}[\log F] / \lvert S \rvert$.
+Let $\mu \in \cM$.
+The value of an expert with $j = i^\star(\mu)$ is at most $a(S)/\lvert S \rvert \le D^\star$, both computed for $\mu$ and $\Alt(\mu)$, since $F$ is one of the functions in the definition of $a(S)$.
+On the other hand, an expert with $j \ne i^\star(\mu)$ has value at most $0$ by Jensen's inequality, since $\mu \in \Alt_j$.
+We denote by $v_e(\mu)$ the values of a sequence of experts $(j_e, S_e, F_e)_{e \ge 1}$.
+We say that the sequence \emph{determines $D^\star$ at} $\mu \in \cM$ if the supremum of the values of its experts with $j_e = i^\star(\mu)$ is $D^\star$.
+
+\begin{theorem}[An algorithm that attains $D^\star$ wherever its experts determine it]\label{design-learning}
+\lean{LMLExplore.Identification.designLearning, LMLExplore.Identification.IdentTask.isDeltaCorrectOnStop_designLearning, LMLExplore.Identification.IdentTask.stopsAS_designLearning, LMLExplore.Identification.IdentTask.ae_eventually_stoppingTime_designLearning_le, LMLExplore.Identification.IdentTask.tendsto_expectedStoppingTime_designLearning_div_log}
+For any sequence of experts, there exist an algorithm and, for all $\delta \in (0, 1)$, a stopping time $\tau_\delta$ of it with a recommendation $\hat\jmath_\delta$ (the sampling rule does not depend on $\delta$), such that:
+\begin{enumerate}
+  \item for all $\delta \in (0, 1)$, $(\tau_\delta, \hat\jmath_\delta)$ is $\delta$-correct on $\cM$;
+  \item for all $\mu \in \cM$ with $D^\star > 0$ at which the sequence determines $D^\star$:
+  $\tau_\delta < \infty$ $\mu$-almost surely,
+  $\limsup_{\delta \to 0} \tau_\delta/\log(1/\delta) \le 1/D^\star$ $\mu$-almost surely, and
+  \[
+    \lim_{\delta \to 0} \frac{\E_\mu[\tau_\delta]}{\log(1/\delta)} = \frac{1}{D^\star}, \qquad
+    \text{with } 1/\infty = 0.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof idea]
+The algorithm keeps one product $W^j$ for each answer $j$, and it stops the first time some $W^j$ reaches $1/(\delta w_j)$, for weights $w_j > 0$ with $\sum_j w_j \le 1$.
+It then recommends $j$.
+It proceeds in rounds, which occupy windows of time fixed in advance.
+In round $t$, each expert $e$ such that $e + \lvert S_e \rvert + c_e \le \log_2 t$, where $c_e$ is an integer bound on $\lvert \log F_e \rvert$, reads $t^2$ fresh blocks of its shape, and we estimate its value from these blocks only.
+The expert with the best estimate then reads about $2^t$ observations, which multiply the product of its answer.
+Each block reads fresh entries, hence for $\lambda \in \Alt_j$ the product $W^j$ is a nonnegative supermartingale under $\Prob_\lambda$, and Ville's inequality gives the $\delta$-correctness.
+At an instance at which the experts determine $D^\star$, Hoeffding's inequality shows that the selected expert of round $t$ has the correct answer and a value close to $D^\star$, except with a probability that decreases faster than any exponential in $t$.
+When all the rounds from half the current round on have that property, the logarithm of the product of the correct answer after $n$ observations is at least $D n$, for a rate $D$ close to $D^\star$.
+This gives the growth almost surely and in expectation.
+The lower bound follows from \cref{design-identification}.
+We give a complete proof in \cref{app:proofs}.
+\end{proof}
+
+The algorithm pays in two ways for not knowing the instance.
+First, it explores.
+Since the exploitation of round $t$ has $2^t$ observations, the algorithm stops in a round $t$ of order $\log\log(1/\delta)$.
+Up to that round, the exploration uses a number of observations that is polynomial in $t$, which is negligible compared to $\log(1/\delta)$.
+Second, a round with wrong estimates can waste its exploitation, or even decrease the product of the correct answer.
+In the proof, we charge such a round $t$ to all the times of the rounds $t$ to $2t + 1$, which are of the order of $4^t$ up to a factor polynomial in $t$.
+Hence the probability of wrong estimates at precision $\eta$ must be small compared to $4^{-t}$.
+This holds only after a number of rounds of order $\eta^{-2} \log^2(1/\eta)$, and those first rounds contain a number of observations that is exponential in that number.
+For $D^\star < \infty$, we obtain in the proof that $\E_\mu[\tau_\delta] \le \log(1/\delta)/(D^\star - 8\eta) + C(\eta)$ for small $\eta > 0$, where $C(\eta)$ depends on $\mu$, on the experts and on $\eta$.
+The bound therefore converges very slowly, and the second-order term is open (\cref{rate-second-order}).
+
+That theorem makes no assumption on $\cX$, nor on the model beyond its countably many answers.
+The only object that matters is the sequence of experts.
+Any set of instances that is separable in total variation provides such a sequence, by the argument that \citet[Proposition~3.25(a)]{ramdas2026complete} gave for one stream.
+On a countably generated space, a dominating measure on each arm also provides one.
+
+\begin{lemma}[Experts for a separable set of instances]\label{design-experts-separable}
+\lean{LMLExplore.Identification.IdentTask.exists_isExpert_determinesDesignRate_of_forall_exists_etvDist_lt}
+Let $\cM' \subseteq \cM$ be separable for the distance $\max_a \mathrm{TV}(\mu_a, \lambda_a)$ between instances, where $\mathrm{TV}(\mu_a, \lambda_a) = \sup_A \lvert \mu_a(A) - \lambda_a(A) \rvert$.
+Then there exists a sequence of experts that determines $D^\star$ at all $\mu \in \cM'$.
+\end{lemma}
+
+\begin{corollary}[Experts for the dominated instances]\label{design-experts}
+\lean{LMLExplore.Identification.IdentTask.exists_isExpert_determinesDesignRate_of_absolutelyContinuous}
+Suppose that $\cX$ is countably generated, and let $\nu_a$ be a $\sigma$-finite measure on $\cX$ for each arm $a$.
+Then there exists a sequence of experts that determines $D^\star$ at all $\mu \in \cM$ such that $\mu_a \ll \nu_a$ for all arms $a$.
+\end{corollary}
+
+\begin{corollary}[An algorithm that attains $D^\star$ at every dominated instance]\label{design-learning-dominated}
+\lean{LMLExplore.Identification.IdentTask.exists_isExpert_determinesDesignRate_of_absolutelyContinuous, LMLExplore.Identification.designLearning, LMLExplore.Identification.IdentTask.isDeltaCorrectOnStop_designLearning, LMLExplore.Identification.IdentTask.stopsAS_designLearning, LMLExplore.Identification.IdentTask.ae_eventually_stoppingTime_designLearning_le, LMLExplore.Identification.IdentTask.tendsto_expectedStoppingTime_designLearning_div_log}
+Suppose that $\cX$ is countably generated, and let $\nu_a$ be a $\sigma$-finite measure on $\cX$ for each arm $a$.
+Then there exist an algorithm and stopping times $\tau_\delta$ with recommendations, as in \cref{design-learning}, that are $\delta$-correct on $\cM$ for all $\delta \in (0, 1)$ and that have the properties of item 2 of \cref{design-learning} at all $\mu \in \cM$ such that $D^\star > 0$ and $\mu_a \ll \nu_a$ for all arms $a$.
+\end{corollary}
+
+If we use instead the experts of \cref{design-experts-separable}, we obtain the same conclusion on any measurable spaces, at all instances with $D^\star > 0$ of a set of instances that is separable in total variation.
+Since we do not give an explicit construction of the experts, the algorithm is not explicit either, and only serves to show that the lower bound is attained.
+
+The limit also holds when $D^\star = 0$, with $1/0 = \infty$.
+Indeed, for $\delta < 1/2$, any $\delta$-correct algorithm then has $\E_\mu[\tau] = \infty$.
+This follows from \cref{design-identification} if the algorithm stops almost surely under $\mu$, and it is trivial otherwise.
+As a consequence, $D^\star$ is the complexity of identification at any dominated instance.
+We do not use any regularity of the model, of $D^\star$ or of the best designs.
+With the counting measures, all instances on countable alphabets are dominated.
+We come back to the instances that are not dominated in \cref{sec:design-settings}.
+
+\subsection{The constant in several settings}\label{sec:design-settings}
+
+\paragraph{Countable alphabets.}
+On countable alphabets, the constant has a closed form, which involves the divergence $\KL(\mu_a, \lambda_a)$ to a measure of mass at most one (\cref{defs-divergence}).
+
+\begin{proposition}[Countable alphabets]\label{design-countable}
+\lean{ProbabilityTheory.designRate_eq_iSup_iInf_sum_mul_klIntegral_of_countable, BanditRate.exists_isMinOn_sum_mul_klIntegral_instancePointwiseClosure, ProbabilityTheory.designRate_eq_iSup_weightedKLInf_of_finite, LMLExplore.Identification.IdentTask.designRate_eq_inv_charTime_of_finite, ProbabilityTheory.designGrowth_eq_weightedKLInf_of_finite}
+Suppose that $\cX$ is countable, with the $\sigma$-algebra of all its subsets.
+Let $\mu$ be an instance and let $\Lambda$ be a nonempty set of instances.
+Let $\Lambda^v$ be the closure of $\Lambda$ in $([0, 1]^{\cX})^K$ for the pointwise convergence of the tuples $(\lambda_a)_a$.
+Its members are tuples of measures of mass at most one.
+Then, with $0 \cdot \infty = 0$,
+\[
+  D^\star = \sup_{w \in \Delta_K}\ \min_{\lambda \in \Lambda^v}\ \sum_a w_a\,\KL(\mu_a, \lambda_a).
+\]
+If $\cX$ is finite, then $D^\star = v(\mu, \Lambda)$, which is $1/T^\star(\mu)$ for $\Lambda = \Alt(\mu)$, and
+\[
+  \bar D(x) = \inf_{\lambda \in \Lambda} \sum_a x_a\,\KL(\mu_a, \lambda_a) \qquad \text{for all } x \in [0, \infty)^K.
+\]
+\end{proposition}
+
+As a consequence, on countable alphabets, the bound of \cref{design-identification} is the formula of \citet{garivier2016optimal} for the closed set of alternatives, in which the limits that have lost mass count as alternatives.
+If no mass can escape along $\Lambda$ (for example under a tightness condition), then $D^\star$ is the entropy constant of the closed set.
+On a finite alphabet, no mass can escape and the relative entropies are continuous, with values in $[0, \infty]$, hence the formula gives $D^\star = v(\mu, \Lambda)$.
+In that case, nothing is gained: \cref{design-wald} becomes the inequality of \cref{design-entropy}, and \cref{design-identification} is the bound of \citet{garivier2016optimal} for general instances.
+Beyond finite alphabets, we have $D^\star = v(\mu, \Lambda)$ as soon as $d_\star(\mu^{(r)}, \Lambda^{(r)}) = \inf_\lambda \sum_a r_a \KL(\mu_a, \lambda_a)$ for all shapes $r$.
+This is the case under the lower semicontinuity of \cref{rate-and-entropy-semicontinuity} for each block problem.
+For the best arm in exponential families, we prove the equality $D^\star = 1/T^\star(\mu)$ in \cref{design-expfam}.
+
+\paragraph{Two examples with a smaller constant.}
+We now give two models in which $D^\star$ is smaller than the entropy constant.
+
+\begin{example}[A vacuous entropy bound]\label{design-vacuous}
+\lean{ProbabilityTheory.klInf_cond_dirac_mixtures, LMLExplore.Identification.IdentTask.charTime_eq_zero_of_cond_dirac_mixtures, ProbabilityTheory.designRate_cond_dirac_mixtures, LMLExplore.Identification.IdentTask.IsDeltaCorrectOnStop.klBer_div_designRate_le_expectedStoppingTime, ProbabilityTheory.tendsto_iInf_expectedStoppingTime_div_log}
+We consider one arm with observations in $\N$, and we take $Q\{x\} = 2^{-(x+1)}$ and $P_j = \tfrac12\,Q(\,\cdot \mid \N \setminus \{j\}) + \tfrac12\,\delta_{j+1}$ for $j \ge 1$, as in \cref{rate-and-entropy-gap}.
+The model is $\cM = \{Q\} \cup \{P_j : j \ge 1\}$, and the question is whether the law is $Q$, so that $\Alt(Q) = \{P_j : j \ge 1\}$.
+Since $P_j\{j\} = 0 < Q\{j\}$, we have $\KL(Q, P_j) = \infty$ for all $j$.
+As a consequence, $1/T^\star(Q) = \infty$ and the entropy bound $T^\star(Q)\,\kl(\delta, 1 - \delta)$ is zero.
+By \cref{design-blocks,rate-and-entropy-gap}, $D^\star = d_\star(Q, \{P_j\}) = \log 2$.
+By \cref{design-identification}, any $\delta$-correct algorithm that stops almost surely under $Q$ satisfies $\E_Q[\tau] \ge \kl(\delta, 1 - \delta)/\log 2$.
+Numerically, that lower bound is about $3.82$ for $\delta = 0.05$ and $6.50$ for $\delta = 0.01$.
+By \cref{design-testing}, the smallest expected number of observations of a test of level $\delta$ of $\{P_j\}$ is $(1 + o(1))\log(1/\delta)/\log 2$.
+Adding arms whose law is the same in all the instances does not change anything, since $a(n)$ then depends only on $n_1$.
+\end{example}
+
+In that example, a single arm carries all the information, and the bound already follows from \cref{rate-wald}.
+In the next example, both arms are informative.
+
+\begin{example}[Two informative arms]\label{design-two-arms}
+\lean{ProbabilityTheory.closedNullTwoSources, ProbabilityTheory.not_absolutelyContinuous_cond_dirac_mixture, ProbabilityTheory.iSup_weightedKLInf_closedNullTwoSources_bernoulli, ProbabilityTheory.designValue_anti, ProbabilityTheory.designValue_le_mul_bipolarRate_of_forall_ne, ProbabilityTheory.designValue_le_sum_mul_klDiv, ProbabilityTheory.designRate_closedNullTwoSources_bernoulli, LMLExplore.Identification.IdentTask.IsDeltaCorrectOnStop.klBer_div_designRate_le_expectedStoppingTime, ProbabilityTheory.instancePointwiseClosure_closedNullTwoSources, ProbabilityTheory.bipolarRate_cond_dirac_mixtures_eq_klIntegral, ProbabilityTheory.designRate_eq_iSup_iInf_sum_mul_klIntegral_of_countable}
+Let $\cX = \N$, let arm 1 be as in \cref{design-vacuous}, and let arm 2 have Bernoulli laws, which are carried by $\{0, 1\}$, with
+\[
+  \mu = (Q, \Ber(1/2)), \qquad \Lambda = \{(P_j, \Ber(1/2)) : j \ge 1\} \cup \{(Q, \Ber(1/5))\}.
+\]
+For a probability vector $w$, the infimum $\inf_{\lambda \in \Lambda} \sum_a w_a \KL(\mu_a, \lambda_a)$ is equal to $w_2\,\kl(1/2, 1/5)$ if $w_1 > 0$, and to $0$ if $w_1 = 0$.
+The entropy constant is thus $v(\mu, \Lambda) = \kl(1/2, 1/5) = \log(5/4) \approx 0.223$, and that supremum is approached as $w_1 \to 0$.
+The value $a(n)$ decreases when the null grows.
+Against the instances $(P_j, \Ber(1/2))$ alone, arm 2 carries no information, and the value is at most $n_1 \log 2$ by \cref{design-vacuous}.
+Against $(Q, \Ber(1/5))$ alone, the value is at most $n_2 \log(5/4)$ by \cref{design-entropy}.
+Hence $a(n) \le \min(n_1 \log 2,\ n_2 \log(5/4))$ and
+\[
+  D^\star \le \max_{w \in \Delta_2} \min\bigl(w_1 \log 2,\ w_2 \log(5/4)\bigr)
+  = \Bigl(\frac{1}{\log 2} + \frac{1}{\log(5/4)}\Bigr)^{-1} \approx 0.169.
+\]
+By \cref{design-countable}, this bound is an equality.
+Indeed, the closure $\Lambda^v$ adds to $\Lambda$ a single tuple, the limit $(\tfrac12 Q, \Ber(1/2))$ of the instances $(P_j, \Ber(1/2))$, and $\KL(Q, \tfrac12 Q) = \log 2$.
+The minimum over $\Lambda^v$ in \cref{design-countable} is then $\min(w_1 \log 2,\ w_2 \log(5/4))$.
+Its maximum is attained at $w_1 = \log(5/4)/(\log 2 + \log(5/4)) \approx 0.244$, hence the best designs sample arm 1 about a quarter of the time.
+On the model $\{\mu\} \cup \Lambda$, with the question whether the instance is $\mu$, an algorithm that is $\delta$-correct and stops almost surely under $\mu$ needs at least $\kl(\delta, 1 - \delta)/D^\star \approx 5.92\,\kl(\delta, 1 - \delta)$ observations in expectation under $\mu$.
+For comparison, the entropy bound is $T^\star(\mu)\,\kl(\delta, 1 - \delta) \approx 4.48\,\kl(\delta, 1 - \delta)$.
+For $\delta = 0.05$, the two bounds are about $15.7$ and $11.9$.
+\end{example}
+
+\paragraph{Instances that are not dominated.}
+
+\Cref{design-learning} requires nothing but a sequence of experts, and in \cref{design-learning-dominated}, domination serves only to produce one.
+We now show that a sequence of experts is also necessary (\cref{design-experts-iff}).
+We then show that such a sequence exists without domination under a lower semicontinuity condition for countably many test functions.
+That condition holds for all the laws on $[0, 1]$, and it gives a direct proof of $D^\star = 1/T^\star$ in exponential families (\cref{design-testfunctions,design-weak,design-expfam}).
+Finally, we explain why no such sequence exists in general (\cref{design-no-uniform}).
+As in \cref{design-learning}, $\cX$ is an arbitrary measurable space, and the model has a countable set of answers, at least two of which occur.
+
+\begin{theorem}[The classes of instances on which $D^\star$ is attained]\label{design-experts-iff}
+\lean{LMLExplore.Identification.IdentTask.exists_isExpert_determinesDesignRate_iff_exists_identAlg, LMLExplore.Identification.IdentTask.exists_isExpert_determinesDesignRate_of_isDeltaCorrectOnStop}
+Let $\cM' \subseteq \cM$.
+The following are equivalent:
+\begin{enumerate}
+  \item there is a sequence of experts that determines $D^\star$ at each $\mu \in \cM'$;
+  \item for each $\delta \in (0, \frac12)$, there is an algorithm that is $\delta$-correct on $\cM$, with a stopping time $\tau_\delta$ and a recommendation, and these algorithms satisfy
+  $\limsup_{\delta \to 0} \E_\mu[\tau_\delta]/\log(1/\delta) \le 1/D^\star$ for all $\mu \in \cM'$ with
+  $D^\star > 0$, where $1/\infty = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof idea]
+Item 1 implies item 2 by \cref{design-learning}.
+For the converse, fix $\delta$, the algorithm of item 2, an answer $j$ and a time $T$.
+The variable $V$ equal to $(1 - \delta)/\delta$ when the algorithm has stopped by time $T$ and recommends $j$, and to $\delta/(1 - \delta)$ otherwise, is an e-variable at $\tau_\delta \wedge T$ for $\Alt_j$.
+At the instances $\mu$ of answer $j$ under which the algorithm stops almost surely, its expected logarithm is at least $\kl(\delta, 1 - \delta) - 2\,\Prob_\mu(\tau_\delta > T) \log((1 - \delta)/\delta)$.
+As in the proof of \cref{design-wald}, we run the algorithm, stopped at $\tau_\delta \wedge T$, $m$ times on disjoint parts of the table of size $n$, we multiply the values of $V$, and we average over the seeds.
+After a mixture with the constant one, this gives a function of the table with bounded logarithm, which is an expert for the answer $j$ and does not depend on the instance.
+These experts, for $\delta = 1/(r + 3)$ with $r \in \N$, all the answers, $T \ge 1$, $m \ge 1$ and $n \in \N^K \setminus \{0\}$, form a countable family, to which we add the constant experts.
+At $\mu \in \cM'$, the proof of \cref{design-wald} shows that their values approach $\kl(\delta, 1 - \delta)/\E_\mu[\tau_\delta]$ as $T$ and $m$ grow, and item 2 makes this at least $D^\star$ in the limit $\delta \to 0$.
+We give a complete proof in \cref{app:proofs}.
+\end{proof}
+
+For a single instance $\mu$, there always exists a sequence of experts that determines $D^\star$.
+Indeed, $D^\star$ is the supremum of the values $a(n)/\lvert n \rvert$, and e-variables with bounded logarithm suffice in the definition of $a(n)$, since $(1 - \delta)\min(E, K) + \delta$ is an e-variable for any e-variable $E$, $\delta \in (0, 1)$ and $K \ge 1$.
+The union of countably many sequences of experts is again a sequence of experts.
+As a consequence, in any model with countably many answers, at least two of which occur, $D^\star$ is the complexity of identification at each instance, and a single algorithm attains it at all the instances of any countable set.
+Separability in total variation (and in particular domination, on a countably generated space) gives more: a single algorithm for an uncountable class (\cref{design-experts-separable}).
+
+In the next proposition, we build experts from test functions.
+For each arm $a$, let $\cG_a$ be a set of measurable real functions on $\cX$, bounded or not.
+A \emph{box} is a nonempty set of instances of the form
+\[
+  V = \Bigl\{\kappa : g \text{ is } \kappa_a\text{-integrable and }
+  \Bigl\lvert \int g\,\dd\kappa_a - q_{a,g} \Bigr\rvert \le \varepsilon
+  \text{ for every arm } a \text{ and every } g \in F_a\Bigr\},
+\]
+where $F_a$ is a finite subset of $\cG_a$, possibly empty, $q_{a,g} \in \R$ and $\varepsilon > 0$.
+Such a description is said to be \emph{rational} if the $q_{a,g}$ and $\varepsilon$ are rational.
+The box is said to be \emph{around} $\mu$ if it contains $\mu$ and the inequalities are strict at $\kappa = \mu$.
+Here an instance is any family of $K$ probability measures on $\cX$, in the model or not.
+For an instance $\mu$, a nonempty set $\Lambda$ of instances and $x \in [0, \infty)^K$, we define, with
+$0 \cdot \infty = 0$,
+\[
+  \Psi_x(\kappa) = \inf_{\lambda \in \Lambda} \sum_a x_a\,\KL(\kappa_a, \lambda_a), \qquad
+  \Psi^{\cG}_x(\mu) = \sup_{V \text{ around } \mu}\ \inf_{\kappa \in V} \Psi_x(\kappa) \le \Psi_x(\mu).
+\]
+The equality $\Psi^{\cG}_x(\mu) = \Psi_x(\mu)$ is a lower semicontinuity of $\Psi_x$ at $\mu$ in the neighborhood sense, as in \cref{rate-and-entropy-envelopes}, for the test functions of $\cG$ on each arm.
+
+\begin{proposition}[Experts from countably many test functions]\label{design-testfunctions}
+\lean{ProbabilityTheory.testEnvelope_le_designGrowth, ProbabilityTheory.designGrowth_le_weightedKLInf, ProbabilityTheory.iSup_testEnvelope_le_designRate, ProbabilityTheory.designRate_le_iSup_weightedKLInf, ProbabilityTheory.designGrowth_eq_weightedKLInf_of_testEnvelope_eq, ProbabilityTheory.designRate_eq_iSup_weightedKLInf_of_testEnvelope_eq, LMLExplore.Identification.IdentTask.exists_isExpert_determinesDesignRate_of_testEnvelope_eq, LMLExplore.Identification.IdentTask.designRate_eq_inv_charTime_of_testEnvelope_eq}
+\leavevmode
+\begin{enumerate}
+  \item Let $\mu$ be an instance and $\Lambda$ a nonempty set of instances such that, for all arms $a$, the
+  functions of $\cG_a$ are integrable under $\mu_a$ and under $\lambda_a$ for all $\lambda \in \Lambda$.
+  Then for all $x \in [0, \infty)^K$,
+  \[
+    \Psi^{\cG}_x(\mu) \le \bar D(x) \le \Psi_x(\mu), \qquad\text{and so}\qquad
+    \sup_{w \in \Delta_K} \Psi^{\cG}_w(\mu) \le D^\star \le v(\mu, \Lambda).
+  \]
+  If $\Psi^{\cG}_x(\mu) = \Psi_x(\mu)$ for all $x$, then
+  $\bar D(x) = \inf_{\lambda \in \Lambda} \sum_a x_a \KL(\mu_a, \lambda_a)$ for all $x$, and
+  $D^\star = v(\mu, \Lambda)$.
+  \item Suppose that each $\cG_a$ is countable and that its functions are integrable under $\lambda_a$ for all
+  $\lambda \in \cM$.
+  Then there is a sequence of experts, which depends only on the model and on the sets $\cG_a$, that determines $D^\star$ at each $\mu \in \cM$ such that
+  $\Psi^{\cG}_w(\mu) = \Psi_w(\mu)$ for all $w \in \Delta_K$ with rational coordinates, where $\Psi$ is
+  computed for $\Lambda = \Alt(\mu)$.
+  At these instances, $D^\star = 1/T^\star(\mu)$.
+\end{enumerate}
+\end{proposition}
+
+Consider one arm, a Polish space and a countable set of bounded continuous test functions that generates the weak topology.
+In that case, item 2 is the analogue for identification of \citet[Proposition~3.25(b)]{ramdas2026complete}, which gives a single e-process for a class of alternatives at each member of which $\KLinf$ is weakly lower semicontinuous.
+We also obtain from the experts of item 2, through \cref{universal-countable}, an e-process with the growth properties of the e-process of \citet[Theorem 7.2]{ram2026power}.
+We extend that result to several arms, to any countable sets of integrable test functions, and to the growth $\bar D$ of the designs.
+
+\begin{corollary}[Alternatives with a weakly compact closure, and bounded observations]\label{design-weak}
+\lean{LMLExplore.Identification.IdentTask.exists_isExpert_determinesDesignRate_of_isCompact, LMLExplore.Identification.IdentTask.designRate_eq_inv_charTime_of_isCompact, ProbabilityTheory.designGrowth_eq_weightedKLInf_of_isCompact, LMLExplore.Identification.designRate_baiTask_unitIntervalLaws_pos, LMLExplore.Identification.designRate_baiTask_unitIntervalLaws_eq_inv_charTime, LMLExplore.Identification.designRate_baiTask_unitIntervalLaws_le_log_two, LMLExplore.Identification.exists_isExpert_determinesDesignRate_baiTask_unitIntervalLaws, LMLExplore.Identification.exists_identAlg_isDeltaPAC_attainsCharTime_baiTask_unitIntervalLaws}
+Suppose that $\cX$ is a separable metrizable space with its Borel $\sigma$-algebra.
+Then there is a sequence of experts that determines $D^\star$ at each $\mu \in \cM$ with the following property: $\Alt(\mu)$ is contained in a set $\bar\Lambda$ of instances that is compact for the product of the weak topologies, and
+\[
+  \inf_{\lambda \in \bar\Lambda} \sum_a w_a\,\KL(\mu_a, \lambda_a)
+  = \inf_{\lambda \in \Alt(\mu)} \sum_a w_a\,\KL(\mu_a, \lambda_a) \qquad \text{for every } w \in \Delta_K.
+\]
+At these instances, $D^\star = 1/T^\star(\mu)$ and
+$\bar D(x) = \inf_{\lambda \in \Alt(\mu)} \sum_a x_a \KL(\mu_a, \lambda_a)$ for all $x \in [0, \infty)^K$.
+
+In particular, let $K \ge 2$, let $\cX = [0, 1]$, and let $\cM$ be the set of all the instances with a unique arm of largest mean, that arm being the correct answer.
+Then $0 < D^\star = 1/T^\star(\mu) < \infty$ at each $\mu \in \cM$.
+Furthermore, the algorithm of \cref{design-learning}, run with these experts, is $\delta$-correct on $\cM$ for all $\delta \in (0, 1)$, and it satisfies $\E_\mu[\tau_\delta]/\log(1/\delta) \to T^\star(\mu)$ at each $\mu \in \cM$.
+\end{corollary}
+
+For the best arm among the laws on $[0, 1]$, the Top Two algorithms of \citet{jourdan2022top} are explicit, and they attain $T^\star_\beta(\mu)$, the characteristic time when a fraction $\beta$ of the observations goes to the best arm.
+For the laws $R$ on $\R$ with $\int f(\lvert y \rvert)\,R(\dd y) \le c$, where $f$ is convex, continuous and nondecreasing with $f(y)/y \to \infty$, \citet{agrawal2020optimal} gave an explicit algorithm that attains the lower bound with $T^\star$.
+That set of laws is weakly compact and the mean is continuous on it.
+As a consequence, the model of the instances with a unique arm of largest mean also satisfies the hypothesis of \cref{design-weak}, by the same mixtures with the point masses at $\pm y_0$, for any $y_0 > 0$ with $f(y_0) \le c$.
+In contrast, the algorithm of \cref{design-weak} is not explicit: its experts are indexed by the boxes on which a bound holds.
+
+With the mean as a test function, we obtain from \cref{design-testfunctions} a direct proof of the equality of the two constants in exponential families, as well as the growth of each design.
+We consider the model of \citet{garivier2016optimal}.
+
+\begin{definition}[Best-arm identification in an exponential family, and the closed alternative]\label{identification-family}
+\lean{LMLExplore.Identification.baiTask}
+Let $\{p_m : m \in \Theta\}$ be a regular one-parameter exponential family indexed by its mean $m$ in an open interval $\Theta \subseteq \R$.
+That is, $p_m(x) = \exp(\theta(m)\,x - \psi(\theta(m)))$ is a probability density with mean $m$ with respect to a reference measure on $\R$, and $\theta$ is smooth and increasing.
+There are $K \ge 2$ arms, and $\cX = \R$.
+We identify a point $\lambda \in \Theta^K$ with the instance $(p_{\lambda_a})_a$, so that
+\[
+  \KL(m, m') = \KL(p_m, p_{m'}) = \psi(\theta(m')) - \psi(\theta(m)) - (\theta(m') - \theta(m))\,m.
+\]
+The model $\cM$ is the set of the points of $\Theta^K$ with a unique largest coordinate, the answers are the arms, and $i^\star(\lambda)$ is the best arm.
+The \emph{closed alternative} to the arm $i$, and its cost at the proportions $w \in \Delta_K$ and the means $m \in \Theta^K$, are
+\[
+  C_i = \{\lambda \in \Theta^K : \lambda_a \ge \lambda_i \text{ for some } a \ne i\}, \qquad
+  F_i(w, m) = \inf_{\lambda \in C_i} \sum_a w_a\,\KL(m_a, \lambda_a).
+\]
+\end{definition}
+
+In addition to $\Alt_i$, the set $C_i$ contains the points with ties, which are not in the model.
+
+\begin{table}[ht]
+\centering\small
+\caption{The constant of identification in several settings.}\label{tab:design-settings}
+\begin{tabular}{@{}p{0.34\linewidth}p{0.36\linewidth}p{0.22\linewidth}@{}}
+\toprule
+Setting & $D^\star$ & An algorithm at the rate \\
+\midrule
+Finite alphabets, any model with countably many answers & $1/T^\star(\mu)$ (\cref{design-countable}) & \cref{design-learning-dominated} \\
+Best arm, one-parameter exponential family & $1/T^\star(\mu)$ (\cref{design-expfam}) & Track-and-Stop, \cref{design-learning-dominated} \\
+Countable alphabets & entropy constant of the pointwise closure (\cref{design-countable}) & \cref{design-learning-dominated} \\
+\Cref{design-vacuous}: one arm, countable alphabet & $\log 2$, while $1/T^\star(\mu) = \infty$ & \cref{design-learning-dominated} \\
+\Cref{design-two-arms}: two arms, countable and binary & about $0.169$, while $1/T^\star(\mu) \approx 0.223$ & \cref{design-learning-dominated} \\
+Best arm, all the laws on $[0, 1]$ & $1/T^\star(\mu)$ (\cref{design-weak}) & \cref{design-learning} with the experts of \cref{design-weak} \\
+A class on which countably many experts determine $D^\star$ & as defined & \cref{design-learning}, and none on another class (\cref{design-experts-iff}) \\
+\Cref{design-no-uniform}: one arm, a Borel model & $1/T^\star(\mu)$ & one for each instance, none for all \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{corollary}[Exponential families]\label{design-expfam}
+\lean{LMLExplore.Identification.designGrowth_baiTask_restrict_eq_iInf_sum_mul_expFamilyDiv, LMLExplore.Identification.designRate_baiTask_restrict_eq_inv_charTime, LMLExplore.Identification.exists_isExpert_determinesDesignRate_baiTask_restrict}
+In the model of \cref{identification-family}, let $\mu \in \cM$.
+Then
+\[
+  \bar D(x) = \inf_{\lambda \in \Alt(\mu)} \sum_a x_a\,\KL(\mu_a, \lambda_a)
+  \quad\text{for every } x \in [0, \infty)^K, \qquad\text{and}\qquad D^\star = \frac{1}{T^\star(\mu)}.
+\]
+Moreover, the experts of item 2 of \cref{design-testfunctions}, with the identity of $\R$ as the only test function of each arm, determine $D^\star$ at all the instances of the model.
+\end{corollary}
+
+The equality $D^\star = 1/T^\star(\mu)$ also follows from the analysis of Track-and-Stop.
+With a threshold that depends on $\alpha > 1$, Track-and-Stop is $\delta$-correct, stops almost surely and satisfies $\limsup_{\delta \to 0} \E_\mu[\tau_\delta]/\log(1/\delta) \le \alpha\,T^\star(\mu)$ \citep[Propositions~12, 13 and Theorem~14]{garivier2016optimal}.
+By \cref{design-identification}, we obtain $D^\star \ge 1/(\alpha\,T^\star(\mu))$ for all $\alpha > 1$.
+The proof of \cref{design-expfam} uses only the closed form of the cost $F_i$ of the alternative, with the fact that $C_i$ is the closure of $\Alt_i$, and it also gives $\bar D$.
+Its experts are explicit.
+An expert is the average of the constant one and of the indicator of a box of empirical means, scaled by $e^c$ with $c$ at most the cost $c_n(V)$ of the box.
+For a box that keeps the mean of each arm in a cube $U$ inside $\Theta^K$, the cost is
+$c_n(V) = \inf_{y \in U} \inf_{\lambda \in \Alt_j} \sum_a n_a \KL(y_a, \lambda_a)$, a quantity that involves only the family.
+
+\begin{remark}[A Borel model with no common algorithm]
+Some condition on the class is needed, even when the two constants are equal and positive at each instance.
+In \cref{app:borel}, we build a model with one arm, made of two disjoint Borel sets of laws on a compact metrizable space, in which $D^\star = 1/T^\star(\mu) > 0$ and each instance has its own algorithms at the rate, but no algorithm attains $D^\star$ at every instance (\cref{design-no-uniform}).
+The model rests on an analytic set that is not Borel.
+\end{remark}

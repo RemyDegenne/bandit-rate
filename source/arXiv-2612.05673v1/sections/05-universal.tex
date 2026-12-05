@@ -1,0 +1,239 @@
+\section{Attaining \texorpdfstring{$d_\star$}{d*} without knowing \texorpdfstring{$Q$}{Q}}\label{sec:universal}
+
+The tests of \cref{rate-tests} and the numeraires of \cref{rate-as-numeraire} attain the rate, but they are built from the alternative $Q$.
+In this section, we look for one e-process, fixed in advance, that attains $d_\star(Q, \cP)$ under all $Q$ in a class (\cref{universal-attain}).
+We derived several results to answer this question, but most of them are also provided by the concurrent work of \citet{ramdas2026complete} (note that he writes $\Gamma(Q)$ for our $d_\star(Q, \cP)$).
+The questions in this section are natural continuations of the previous work of Ramdas and collaborators, and it is right to leave the proofs to \citet{ramdas2026complete}.
+We hence do not give the proofs here.
+The main answer is that a class has an e-process that attains the rate everywhere if and only if countably many block e-variables determine the rate on it, and a class that is separable in total variation has one.
+We still list the results in \Cref{sec:universal-classes,sec:universal-dominated}, for two reasons.
+First, they are the case of a single stream in the setting of \cref{sec:design}, and the identification algorithms of that section rely on the same countable families of block e-variables (\cref{design-learning,design-experts-iff}).
+Second, their Lean statements can be reused for further formalization.
+In \cref{sec:universal-undominated}, we recall that without domination, no e-process may attain the rate, even on a standard Borel space.
+We then show that the numeraires against a prior attain the rate on the Kullback--Leibler support of the prior (\cref{universal-mixture}).
+This settles a conjecture of \citet{ramdas2025hypothesis}, once the constant in that conjecture, the value $a_1$ of one observation, is replaced by the rate $d_\star$.
+With $a_1$, the conjecture fails (\cref{universal-target}).
+All statements are pointwise in $Q$, unlike the uniform growth over a class of \citet[Section~6]{ram2026optimal}.
+We work in the setting of \cref{sec:setting-time,sec:setting-rate}.
+The null $\cP$ is fixed, and we write $a_n(Q)$ and $d_\star(Q)$ for $a_n(Q, \cP)$ and $d_\star(Q, \cP)$.
+By a class of alternatives, we mean a set $\cQ$ of probability measures on $(\cX, \cA)$.
+
+\begin{definition}[Attaining the rate on a class]\label{universal-attain}
+\lean{ProbabilityTheory.AttainsBipolarRate}
+An e-process $E$ for the i.i.d.\ null of $\cP$, in the filtration of the observations, \emph{attains the rate
+on} $\cQ$ if for all $Q \in \cQ$,
+\[
+  \frac1n \log E_n \longrightarrow d_\star(Q, \cP) \qquad Q^{\otimes \N}\text{-almost surely}.
+\]
+\end{definition}
+
+\citet[Section~7]{ram2026power} call the lower bound $\liminf_n \frac1n \log E_n \ge d_\star(Q, \cP)$ pointwise pathwise REGROW.
+Our definition is pointwise, in the sense that the time after which $\frac1n \log E_n$ stays close to $d_\star(Q, \cP)$ may depend on $Q$.
+We do not require anything of $\inf_{Q \in \cQ} \E_Q[\log E_n]$.
+
+By \cref{rate-as-upper}, an e-process attains the rate on $\cQ$ as soon as $\liminf_n \frac1n \log E_n \ge d_\star(Q)$ almost surely for all $Q \in \cQ$.
+If $d_\star(Q) < \infty$, such an e-process satisfies $\liminf_n \frac1n (\log E_n - \log W_n) \ge 0$ almost surely for any e-process $W$.
+That is, it is almost surely log-optimal at $Q$ in the sense of \citet[Definition~2.1]{waudbysmith2025instance}.
+
+\subsection{The classes on which the rate is attained}\label{sec:universal-classes}
+
+Finding one e-process that attains the rate on a class is equivalent to finding a countable family of block e-variables that determines the rate on the class.
+
+\begin{proposition}[{The classes on which the rate is attained; see also \citealt[Theorem~3.23]{ramdas2026complete}}]\label{universal-countable}
+\lean{ProbabilityTheory.exists_attainsBipolarRate_tfae, ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup, ProbabilityTheory.exists_isEProcess_tendsto_hittingAfter_div_log_of_le_iSup}
+Let $\cQ$ be a class of alternatives on a measurable space $(\cX, \cA)$. The following are equivalent:
+\begin{enumerate}
+  \item Some e-process for the i.i.d.\ null of $\cP$, in the filtration of the observations, attains the rate
+  on $\cQ$.
+  \item There exist e-variables $M_n$ of $\cP^{\otimes n}$, $n \ge 1$, such that
+  $\liminf_n \frac1n \log M_n(X_1, \dots, X_n) \ge d_\star(Q)$ $Q^{\otimes \N}$-almost surely for all $Q \in \cQ$.
+  \item There exist integers $m_i \ge 1$ and e-variables $F_i$ of $\cP^{\otimes m_i}$ with bounded logarithm,
+  $i \ge 1$, such that $\sup_i \frac{1}{m_i} \E_{Q^{\otimes m_i}}[\log F_i] = d_\star(Q)$ for all $Q \in \cQ$.
+\end{enumerate}
+Under these conditions, the e-processes of \cref{universal-eprocess,universal-tests} below, built from the family of statement 3, have at all $Q \in \cQ$ the properties that those theorems state for the dominated alternatives.
+\end{proposition}
+
+The countable family must determine $d_\star$, and a separating family of events is not enough (\cref{universal-borel}).
+The statement is \citet[Theorem~3.23 and Proposition~3.24]{ramdas2026complete}, which also gives the convergence in expectation and a converse for tests.
+Statement 2 is its almost sure form, by \cref{rate-as-upper}.
+We omit the proof, but we note that the e-process of the Lean proof is the time-mixture of \citet[Section~7.9]{ramdas2025hypothesis}.
+Let $\Pi^i_k$ be the product of $F_i$ over the first $k$ blocks of $m_i$ observations.
+That e-process is
+\[
+  E_n = \sum_{j = 1}^n \frac{1}{j (j + 1)} \sum_{i \ge 1} 2^{-i} \, \Pi^i_{\lfloor j / m_i \rfloor} ,
+\]
+where the sum over $i$ is an e-variable of the first $j$ observations.
+Each term enters the sum at time $j$ and then stays in it, so that $E$ is nondecreasing.
+
+\subsection{One e-process for a dominated class}\label{sec:universal-dominated}
+
+If the space is countably generated and the class is dominated, we obtain the family of statement 3 of \cref{universal-countable}.
+That family is a countable list of block e-variables, which replaces the block e-variable of \cref{rate-tests} (chosen for one alternative) and works for all the dominated alternatives.
+
+\begin{lemma}[{A countable family that determines the rate; see also \citealt[Proposition~3.25]{ramdas2026complete}}]\label{universal-family}
+\lean{ProbabilityTheory.exists_iSup_integral_div_eq_bipolarRate}
+Let $(\cX, \cA)$ be countably generated and let $\rho$ be a $\sigma$-finite measure on it. There exist integers
+$m_i \ge 1$ and e-variables $F_i$ of $\cP^{\otimes m_i}$ with bounded logarithm, $i \ge 1$, such that for all
+probability measures $Q \ll \rho$,
+\[
+  \sup_{i \ge 1} \frac{1}{m_i} \E_{Q^{\otimes m_i}}[\log F_i] = d_\star(Q).
+\]
+\end{lemma}
+
+We use domination only in this lemma, and only for the alternatives.
+\citet[Proposition~3.25(a)]{ramdas2026complete} obtains the family for any class of alternatives that is separable in total variation, on any measurable space.
+We compare the two conditions in the next remark.
+
+\begin{remark}[Domination and separability in total variation]\label{universal-dominated-separable}
+\lean{MeasureTheory.IsTVSeparable.exists_isProbabilityMeasure_absolutelyContinuous, MeasureTheory.isTVSeparable_setOf_absolutelyContinuous}
+We write $\mathrm{TV}(Q, R) = \sup_A \lvert Q(A) - R(A) \rvert$.
+On any measurable space, a class of probability measures that is separable for $\mathrm{TV}$ is dominated by a probability measure, namely $\sum_k 2^{-k} Q_k$ for a dense sequence $(Q_k)$ of the class.
+On a countably generated space, the converse holds: the probability measures dominated by a $\sigma$-finite $\rho$ form a separable set.
+Indeed, their densities with respect to $\rho$ lie in $L^1(\rho)$, which is separable, and $\mathrm{TV}$ is half the $L^1(\rho)$ distance between the densities.
+As a consequence, on a countably generated space, a class is separable for $\mathrm{TV}$ if and only if it is dominated by one $\sigma$-finite measure.
+Thus \cref{universal-family} and \citet[Proposition~3.25(a)]{ramdas2026complete} apply to the same classes on such a space.
+
+On other spaces, separability is the stronger condition, and domination alone does not give the conclusion of \cref{universal-eprocess} (\cref{universal-bits}).
+\end{remark}
+
+\begin{theorem}[One e-process at the rate for every dominated alternative]\label{universal-eprocess}
+\lean{ProbabilityTheory.exists_isEProcess_ae_tendsto_log_div_bipolarRate}
+Let $(\cX, \cA)$ be countably generated and let $\rho$ be a $\sigma$-finite measure on it. There exists an e-process $E$
+for the i.i.d.\ null of $\cP$, in the filtration of the observations, such that $n \mapsto E_n$ is nondecreasing on
+all paths and such that for all probability measures $Q \ll \rho$,
+\[
+  \frac1n \log E_n \longrightarrow d_\star(Q, \cP) \qquad Q^{\otimes \N}\text{-almost surely},
+\]
+including when $d_\star(Q, \cP) = \infty$.
+That is, $E$ attains the rate on the class of the probability measures dominated by $\rho$.
+\end{theorem}
+
+The theorem applies to any countable class $\{Q_1, Q_2, \dots\}$, with $\rho = \sum_j 2^{-j} Q_j$, to the laws that have a density with respect to a given $\sigma$-finite measure, and to all the laws on a countable space.
+It does not apply to all the laws on an uncountable space.
+We make no assumption on the null.
+In particular, the null need not have a dominating measure or be convex or compact, and we do not assume any semicontinuity.
+\citet[Theorem~7.2]{ram2026power} proved a similar result under another hypothesis.
+On a Polish space, suppose that $R \mapsto \KLinf(R, \cP)$ is weakly lower semicontinuous at each point of a class, which need not be dominated.
+Then they build one nondecreasing e-process such that $\liminf_n \frac1n \log E_n \ge \KLinf(Q, \cP)$ almost surely for all $Q$ in the class.
+Under that hypothesis, $\KLinf = d_\star$ on the class by \cref{rate-and-entropy-semicontinuity}, hence that e-process attains the rate.
+Neither of the two hypotheses implies the other.
+Without semicontinuity, the rate can be smaller than $\KLinf$, even for a convex null, and no e-process can then grow at the rate $\KLinf$.
+The next counterexample is such a case.
+
+\begin{counterexample}[A convex null with rate zero and infinite relative entropy]\label{universal-convex}
+\lean{ProbabilityTheory.klInf_finitelySupported_mixtures, ProbabilityTheory.maxLogGrowth_finitelySupported_mixtures_eq_zero, ProbabilityTheory.bipolarRate_finitelySupported_mixtures_eq_zero, ProbabilityTheory.exists_isEProcess_ae_tendsto_log_div_bipolarRate}
+Let $\cP$ be the set of the finitely supported probability measures on $[0, \frac12]$, which is a convex set, and let $Q$ be the uniform law on $[0, \frac12]$.
+Then $\KLinf(Q, \cP) = \infty$, since $Q$ is not absolutely continuous with respect to any finitely supported law.
+On the other hand, $a_n(Q) = 0$ for all $n$, hence $d_\star(Q) = 0$.
+With $\rho$ the Lebesgue measure, the e-process of \cref{universal-eprocess} satisfies $\frac1n \log E_n \to 0$ under $Q$.
+\end{counterexample}
+
+With the same family of block e-variables, we also obtain tests for which the expected number of observations is optimal to first order at all dominated alternatives.
+
+\begin{theorem}[{Tests at the rate for every dominated alternative; see also \citealt[Proposition~3.24]{ramdas2026complete}}]\label{universal-tests}
+\lean{ProbabilityTheory.exists_iSup_integral_div_eq_bipolarRate, ProbabilityTheory.exists_isEProcess_attainsBipolarRate_of_le_iSup, ProbabilityTheory.exists_isEProcess_tendsto_hittingAfter_div_log, ProbabilityTheory.IsEProcess.isLevelStoppingTime_hittingAfter}
+Under the hypotheses of \cref{universal-eprocess}, there exists an e-process $E$ with the properties stated there
+and such that:
+\begin{enumerate}
+\item $E_\infty = \lim_n E_n$ satisfies $\E_P[E_\infty] \le 1$ for all $P \in \cP$, hence
+  $\E_P[E_\tau] \le 1$ for any stopping time $\tau$ with values in $\N \cup \{\infty\}$;
+\item for all probability measures $Q \ll \rho$, $\frac1n \E_Q[\log E_n] \to d_\star(Q, \cP)$;
+\item the stopping times $\tau_\alpha = \inf\{n : E_n \ge 1/\alpha\}$ are sequential tests of level $\alpha$,
+  and for all probability measures $Q \ll \rho$ such that $0 < d_\star(Q, \cP) < \infty$, as $\alpha \to 0$,
+  \[
+    \frac{\tau_\alpha}{\log(1/\alpha)} \to \frac{1}{d_\star(Q, \cP)} \quad Q^{\otimes \N}\text{-almost surely},
+    \qquad \frac{\E_Q[\tau_\alpha]}{\log(1/\alpha)} \to \frac{1}{d_\star(Q, \cP)}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+The tests $\tau_\alpha$ do not depend on $Q$, and by \cref{rate-stopping}, they are optimal to first order in expectation at all dominated alternatives.
+
+\subsection{Classes that are not dominated}\label{sec:universal-undominated}
+
+In \cref{universal-eprocess,universal-tests}, we use domination only to obtain the countable family of statement 3 of \cref{universal-countable}.
+Any countable class also satisfies statement 3.
+Indeed, for one alternative $Q$, e-variables with bounded logarithm approach each $a_n(Q)/n$, by truncation, and a countable union of such families is again such a family.
+Without domination, the family may not exist, even on a standard Borel space.
+\citet[Example~3.29]{ramdas2026complete} gives a Borel null and a Borel class on a compact Polish space, such that the rate equals the smallest relative entropy at all alternatives, and on which any e-process falls short of the rate by a fixed amount at uncountably many alternatives.
+In the version of that example without its Bernoulli coordinate, each alternative can be tested alone, but no test of level $\alpha < 1$ has power one against the class.
+As a consequence, a positive rate at all alternatives, which such a test requires \citep[Section~6.3]{ram2026optimal}, is not enough.
+With a Borel null, the class can even be compact: we give such a class in \cref{app:borel} (\cref{universal-borel}).
+
+A countable family exists without domination if the smallest relative entropy is lower semicontinuous at each point of the class, for a topology given by countably many test functions.
+On a Polish space with the weak topology, this follows by \cref{universal-countable} from the theorem of \citet{ram2026power} quoted above \citep[see also][Proposition~3.25(b)]{ramdas2026complete}.
+We prove it in \cref{design-testfunctions} for several arms and any countable set of integrable test functions.
+
+\subsection{Numeraires against a prior}
+
+The second way to proceed without knowing the alternative is to put a prior on it.
+Let $\cM$ be the set of the probability measures on $(\cX, \cA)$, with the $\sigma$-algebra generated by the maps $Q' \mapsto Q'(A)$ for $A \in \cA$.
+
+\begin{definition}[Numeraire against a prior]\label{universal-prior-numeraire}
+\lean{ProbabilityTheory.numeraire}
+Let $\nu$ be a probability measure on $\cM$, which we call the \emph{prior}. For $n \ge 1$, let
+\[
+  \bar Q_n = \int Q'^{\otimes n} \, \nu(\dd Q')
+\]
+be the mixture of the i.i.d.\ alternatives.
+Let $E^\nu_n$ be the numeraire of $\cP^{\otimes n}$ against $\bar Q_n$ (\cref{defs-numeraire}).
+We call it the \emph{numeraire against the prior}.
+\end{definition}
+
+The numeraire $E^\nu_n$ is the e-variable of $n$ observations that is log-optimal on average over the prior.
+For $\nu = \delta_Q$, it is the numeraire $E^\star_n$ of \cref{rate-as-numeraire}.
+For a null with one law $P$, it is the mixture likelihood ratio $\dd \bar Q_n / \dd P^{\otimes n}$ if $\bar Q_n \ll P^{\otimes n}$.
+\citet[Section~6.5, paragraph ``Composite alternatives'']{ramdas2025hypothesis} call e-variables $E_n$ of $\cP^{\otimes n}$ \emph{asymptotically log-optimal} at $Q$ if
+\[
+  \frac1n \E_{Q^{\otimes n}}[\log E_n] \longrightarrow \KL(Q, \mu^\star),
+\]
+where $\mu^\star$ is the reverse information projection of $Q$ on $\cP$, for one observation.
+They describe the constant $\KL(Q, \mu^\star)$ as the growth rate of an oracle that knows $Q$.
+They conjecture that the numeraires against a prior are asymptotically log-optimal ``under weak assumptions''.
+By the duality stated after \cref{defs-numeraire}, $\KL(Q, \mu^\star) = a_1(Q)$, which is the max--min value of one observation.
+However, the oracle grows at the bipolar rate $d_\star(Q) = \lim_n a_n(Q)/n$ (\cref{rate-superadditive}), which can be larger.
+We show that with $d_\star(Q)$ in place of $a_1(Q)$, the conjecture holds on the Kullback--Leibler support of the prior (\cref{universal-mixture,universal-mixture-mean}).
+With $a_1(Q)$, it fails (\cref{universal-target}).
+
+Let $E^\star_n$ be the numeraire of $\cP^{\otimes n}$ against $Q^{\otimes n}$, so that $a_n(Q) = \E_{Q^{\otimes n}}[\log E^\star_n]$.
+
+\begin{theorem}[The regret of the numeraire against a prior]\label{universal-regret}
+\lean{ProbabilityTheory.maxLogGrowth_le_eintegral_log_numeraire_bind_add}
+Let $Q$ be a probability measure such that $a_n(Q) < \infty$, and suppose that $Q' \mapsto \KL(Q, Q')$ is measurable.
+For any measurable set $B$ of alternatives such that $\nu(B) > 0$, writing $\nu_B = \nu(\, \cdot \mid B)$,
+\[
+  a_n(Q) - \E_{Q^{\otimes n}}[\log E^\nu_n] \le \log \frac{1}{\nu(B)} + n \int \KL(Q, Q') \, \nu_B(\dd Q').
+\]
+In particular, if $\nu$ has an atom at $Q$, the regret is at most $\log(1/\nu\{Q\})$ for all $n$.
+\end{theorem}
+
+\begin{theorem}[The numeraires against a prior grow at the rate on its Kullback--Leibler support]\label{universal-mixture}
+\lean{ProbabilityTheory.ae_tendsto_log_numeraire_bind_div_bipolarRate, ProbabilityTheory.ae_eventually_log_le_log_numeraire_bind_add}
+Let $Q$ be a probability measure such that $\nu\{Q' : \KL(Q, Q') \le \varepsilon\} > 0$ for all
+$\varepsilon > 0$, where $\nu$ of a set that is not measurable means its outer measure. Then
+$Q^{\otimes \N}$-almost surely,
+\[
+  \frac1n \log E^\nu_n(X_1, \dots, X_n) \longrightarrow d_\star(Q, \cP),
+\]
+including when $d_\star(Q, \cP) = \infty$.
+More precisely, for any sequence of e-variables $G_n$ of $\cP^{\otimes n}$ and any $\varepsilon > 0$, almost surely, $\log G_n \le \log E^\nu_n + n \varepsilon$ for all $n$ large enough.
+Nothing is assumed on the measurable space $(\cX, \cA)$.
+\end{theorem}
+
+The hypothesis on the prior is the Kullback--Leibler support condition that appears in the posterior consistency theorems of \citet{schwartz1965bayes} and \citet{barron1988exponential}.
+
+\begin{corollary}[Growth in expectation]\label{universal-mixture-mean}
+\lean{ProbabilityTheory.tendsto_eintegral_log_numeraire_bind_div_bipolarRate}
+In the setting of \cref{universal-regret}, suppose that $\nu\{Q' : \KL(Q, Q') \le \varepsilon\} > 0$ for all
+$\varepsilon > 0$ and that $d_\star(Q, \cP) < \infty$. Then $\frac1n \E_{Q^{\otimes n}}[\log E^\nu_n] \to d_\star(Q, \cP)$.
+\end{corollary}
+
+The e-variables $E^\nu_n$, one for each $n$, need not form an e-process.
+For example, for $\nu = \delta_Q$ they are the numeraires $E^\star_n$, which do not form an e-process for two coins.
+The time-mixture $M_n = \sum_{j \le n} E^\nu_j(X_1, \dots, X_j) / (j (j + 1))$ of \citet[Section~7.9]{ramdas2025hypothesis} is an e-process: it is nondecreasing and $\E_P[\sup_n M_n] \le 1$ for $P \in \cP$.
+It also satisfies $\log M_n \ge \log E^\nu_n - \log(n (n + 1))$.
+By \cref{universal-mixture,rate-as-upper}, $M$ attains the rate on the Kullback--Leibler support of $\nu$.
+For a countable class and $\nu = \sum_j 2^{-j} \delta_{Q_j}$, all the $Q_j$ are atoms of the prior, and $M$ attains the rate on the class on any measurable space, countably generated or not.
+
+With the constant $a_1(Q)$ of \citet{ramdas2025hypothesis}, the conjecture already fails on two points, where $a_1(Q) = 0$ and the numeraires against the prior grow at a positive rate (\cref{universal-target}).
+We cannot weaken the support condition to the topological one, since there is a prior that charges every weak neighborhood of $Q$ and for which the numeraires miss the rate (\cref{universal-support}).

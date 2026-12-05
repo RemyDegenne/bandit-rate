@@ -20,6 +20,7 @@ project:
     - "Remy Degenne"
   license: "Apache-2.0"
   repository: "https://github.com/RemyDegenne/bandit-rate"
+  blueprint: "https://RemyDegenne.github.io/bandit-rate/blueprint/"
 
 repository:
   role: "substantive-development"
@@ -29,13 +30,17 @@ sources:
     authors:
       - "Rémy Degenne"
       - "Gaëtan Serré"
-    type: "article"
+    id: "arXiv:2612.05673v1, whose numbering the citations use"
+    type: "preprint"
     location: "All the numbered results of the paper; see alignment.statements"
     relationship: "formalizes"
+    license: ""
     author_endorsement: "participated"
     note: >-
-      The numbers of the results are those of the version of 2026-12-02 of the paper. Its
-      appendix lists the Lean declarations of each statement and how they differ from it.
+      The numbers of the results are those of arXiv:2612.05673v1, whose sources are in source/.
+      Its Appendix C lists the Lean declarations of each statement, and the blueprint, a
+      derived artifact of this project, is generated from those sources. The formalizer is an
+      author of the paper. Errors found in the paper are in notes/paper-errata.md.
 
 related_formalizations: []
 
@@ -51,7 +56,8 @@ status:
     The paper has 58 numbered results besides its definitions and open questions. 56 of
     them are formalized, through 168 Lean declarations, with no sorry: 16 declarations are
     proved in this repository, in BanditRate/, and the others in LMLExplore, Statlib and LML at
-    the versions that LMLExplore e2b4c53fb446 pins. Counterexamples A.4 and A.5 are not
+    the versions that LMLExplore e2b4c53fb446 pins; BanditRate/Upstream.lean imports their
+    modules. Counterexamples A.4 and A.5 are not
     formalized. The declarations of this repository were extracted on 2026-12-02 from the
     authors' working repository, without the declarations that the paper does not cite or
     use. The axioms are those of every declaration that the paper cites, checked with

@@ -1,0 +1,164 @@
+\section{Introduction}\label{sec:intro}
+
+Sequential tests let the statistician choose the number of observations from the data, while keeping the probability of a false rejection below a prescribed level.
+Their theory goes back to the sequential probability ratio test of \citet{wald1945sequential} for simple hypotheses, and to the tests of power one and the confidence sequences of Robbins, Darling, Siegmund and Lai \citep{darling1967confidence,darling1968some,robbins1970statistical,robbins1974expected,lai1977power}, whose validity rests on the maximal inequality of \citet{ville1939etude} for nonnegative supermartingales.
+In recent years, these tools have been recast in terms of e-values, test martingales and e-processes, which measure the evidence against a null and remain valid under optional stopping and optional continuation \citep{shafer2011test,vovk2021evalues,shafer2021testing,howard2021timeuniform,ruf2023composite,grunwald2024safe}.
+That point of view led to general constructions, such as testing by betting \citep{shafer2021testing,waudbysmith2024estimating} and universal inference \citep{wasserman2020universal}, and to notions of optimality, such as admissibility \citep{ramdas2020admissible} and the growth-rate optimality of \citet{grunwald2024safe}.
+The latter measures the power of an e-variable by its expected logarithm under the alternative, as in the betting criterion of \citet{kelly1956new}.
+For a composite null, the optimal e-variable is then the numeraire, or reverse information projection \citep{lardy2024reverse,larsson2025numeraire}.
+We refer to the survey of \citet{ramdas2023game}, to the book of \citet{ramdas2025hypothesis} and to the game-theoretic foundations of \citet{shafer2019game} for an introduction to the field.
+
+Let $X_1, X_2, \dots$ be independent observations with law $Q$, and let $\cP$ be a set of laws (the null).
+A sequential test of $\cP$ that is valid at all data-dependent times is built from an e-process.
+An e-process is a nonnegative process whose value at any stopping time is an e-variable, in the sense that its expectation is at most one under all the laws of the null \citep{ramdas2023game,ramdas2025hypothesis}.
+If we reject the null the first time the e-process exceeds $1/\alpha$, we obtain a test of level $\alpha$.
+We are interested in the quantitative question of how fast the evidence can grow under $Q$, or equivalently of how many observations a test of level $\alpha$ needs.
+For a null with a single law $P$, the answer is the relative entropy $\KL(Q, P)$.
+Indeed, the likelihood ratio grows at that rate, and no test needs fewer than about $\log(1/\alpha)/\KL(Q, P)$ observations.
+For a composite null, the natural candidate is the smallest relative entropy
+\[
+  \KLinf(Q, \cP) = \inf_{P \in \cP} \KL(Q, P),
+\]
+which is the constant that the literature on bandits uses throughout.
+It appears in the lower bound of \citet{lai1985asymptotically} and \citet{burnetas1996optimal} on the regret, in the algorithms of \citet{honda2010asymptotically}, and in the characteristic time $T^\star$ of best-arm identification \citep{garivier2016optimal}.
+
+\paragraph{A game with two values.}
+We consider the game in which a statistician chooses a positive function $X$ of $n$ observations and Nature chooses a law $P \in \cP$.
+The payoff is $\E_{Q^{\otimes n}}[\log X] - \log \E_{P^{\otimes n}}[X]$.
+If Nature moves first, the statistician can adapt $X$ to the chosen law, and the value of the game is $n \KLinf(Q, \cP)$.
+If the statistician moves first, then $X$ has to work against all the laws of the null at once.
+The value is then $a_n(Q, \cP)$, the best expected logarithm of an e-variable for the null of $n$ i.i.d.\ observations (\cref{rate-and-entropy-game}).
+The \emph{bipolar rate} is the limit of the normalized max--min values,
+\[
+  d_\star(Q, \cP) = \lim_{n \to \infty} \frac{a_n(Q, \cP)}{n} = \sup_{n \ge 1} \frac{a_n(Q, \cP)}{n},
+\]
+which was introduced by \citet{ram2026optimal} as the optimal growth rate of e-processes.
+We always have $a_1 \le d_\star \le \KLinf$ (\cref{rate-chain}).
+The two values differ because Nature commits to its choice: the null law is chosen once and generates all the observations, while $X$ is chosen once and must work against all of them.
+
+\paragraph{The thesis of the paper.}
+\citet{ram2026optimal} showed that the best growth rate of e-processes is the max--min value $d_\star$ instead of the min--max value $\KLinf$.
+We show that the max--min value is also the constant of sequential statistics beyond that growth rate.
+For one stream of observations, it is the constant of the stopping times, of the almost sure growth and of the error exponents.
+It is also the constant of identification when the statistician chooses which source to observe, as in bandit identification.
+We summarize the two settings in \cref{tab:thesis}.
+In each setting, we prove a Wald inequality that bounds any procedure by the max--min constant, and we show that an algorithm or a test attains it.
+The two constants are equal under conditions that cover the classical models, and we give explicit models in which they differ.
+When they differ, no procedure attains the bounds written with $\KLinf$.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.4cm}%
+  >{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{4.1cm}%
+  >{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+Setting & True constant & Classical & Equal when & Gap \\
+\midrule
+One stream & $d_\star$ \newline (\cref{sec:one-stream}) & $\KLinf$
+  & finite alphabets; lower semicontinuity; constraint nulls under an integrability condition, where the game has a value at $n = 1$
+    (\cref{sec:value})
+  & a closed null on $\N$ with $d_\star = \log 2$, $\KLinf = \infty$ (\cref{rate-and-entropy-gap}) \\
+Design & $D^\star$ \newline (\cref{sec:design}) & $1/T^\star$
+  & finite alphabets; best arm in a one-parameter exponential family
+  & $D^\star = \log 2$, $1/T^\star = \infty$ (\cref{design-vacuous}); $D^\star \approx 0.169 < \log(5/4)$
+    (\cref{design-two-arms}) \\
+\bottomrule
+\end{tabular}
+\caption{The two settings of the paper.
+The second column is the constant that we prove to be the right one, and the third column is the classical constant.
+For one stream, \citet{ram2026optimal} proved that $d_\star$ is the best growth rate in expectation at fixed times.
+In \cref{sec:one-stream}, we add stopping times, almost sure growth, Stein's lemma and the slope of p-values.}
+\label{tab:thesis}
+\end{table}
+
+\paragraph{Results for one stream.}
+In \cref{sec:one-stream}, we show that any e-process $W$ for the i.i.d.\ null and any stopping time $\tau$ with $\E_Q[\tau] < \infty$ satisfy the Wald inequality $\E_Q[\log W_\tau] \le d_\star(Q, \cP) \, \E_Q[\tau]$ (\cref{rate-wald}).
+As a consequence, a test of level $\alpha$ needs $\log(1/\alpha)/d_\star$ observations in expectation, and some tests attain that number to first order (\cref{rate-stopping,rate-tests}).
+The rate $d_\star$ is also the almost sure growth rate of the numeraires, the exponent of Stein's lemma for a composite null and the best slope of p-values (\cref{rate-as-numeraire,rate-stein,rate-slope}).
+In \cref{sec:value}, we show that $d_\star = \KLinf$ in three cases: under a lower semicontinuity of $\KLinf(\cdot, \cP)$ that needs no topology on the sample space, on any finite alphabet, and for nulls defined by finitely many constraints, under an integrability condition (\cref{rate-and-entropy-semicontinuity,rate-and-entropy-finite,betting-rate}).
+For those nulls, one observation already attains the rate, with no constraint qualification.
+We also give a closed null on $\N$ with $d_\star = \log 2$ and $\KLinf = \infty$ (\cref{rate-and-entropy-gap}).
+In \cref{sec:universal}, we show that the numeraires against a prior grow at rate $d_\star$ on the Kullback--Leibler support of the prior (\cref{universal-mixture}), which settles a conjecture of \citet{ramdas2025hypothesis} with $d_\star$ in place of its constant $a_1$.
+
+\paragraph{Results with a design.}
+In \cref{sec:design}, an algorithm chooses which of $K$ arms to observe.
+We show that any e-variable at a stopping time with finite mean satisfies a Wald inequality with the constant $D^\star$, which is the best rate per observation of the designs that sample the arms in fixed blocks (\cref{design-wald}).
+This means that adaptive sampling does not beat the best fixed design.
+That inequality contains both the one-stream inequality and the transportation lemma of \citet{kaufmann2016complexity}, and it gives the lower bound $\E_\mu[\tau] \ge \kl(\delta, 1 - \delta)/D^\star$ for identification, where $D^\star \le 1/T^\star(\mu)$ (\cref{design-identification}).
+The constant $D^\star$ is exact for testing, and also for identification with countably many answers at all dominated instances, through an algorithm that learns the design (\cref{design-testing,design-learning-dominated}).
+It equals $1/T^\star$ on finite alphabets and for the best arm in exponential families, and it is smaller in two models on countable alphabets (\cref{design-countable,design-expfam,design-vacuous,design-two-arms}).
+
+\paragraph{Related work.}
+\citet{ram2026optimal} introduced the bipolar rate $d_\star$, proved its superadditivity and the theorem that it is the best growth rate in expectation at fixed times, and showed that products of block e-variables grow almost surely at a rate within $\varepsilon$ of $d_\star$.
+They also characterized the nulls and alternatives that admit a test of power one by the condition $d_\star > 0$.
+They proved that $d_\star = \KLinf$ under weak lower semicontinuity on a Polish space, and that $a_1 = \KLinf$ for weakly compact convex nulls.
+Their paper also contains the bounded-function formula for $a_1$, the best uniform growth rate over a class of alternatives, and examples of the gap between $d_\star$ and $\KLinf$.
+Tests of power one against the complement of a weakly compact null are due to \citet{ram2026power}.
+\citet{ramdas2026complete} characterized the classes of alternatives against which some e-process tends to infinity.
+The second version of that paper, which is concurrent with this one, also characterizes the classes on which a single e-process attains the rate, gives a sufficient condition for it, and proves that the smallest expected number of observations of a test of level $\alpha$ is $(1 + o(1)) \log(1/\alpha)/d_\star$.
+That version writes $\Gamma(Q)$ for $d_\star(Q, \cP)$.
+\Cref{universal-countable,universal-family,rate-stopping,rate-tests} are our versions of these results.
+The numeraire and the reverse information projection, on which all the optimal e-variables of the paper rest, are due to \citet{larsson2025numeraire} in the generality that we use, building on \citet{li1999estimation}, \citet{grunwald2024safe} and \citet{lardy2024reverse}.
+The strong duality that we use for the rate on a general space is due to \citet{ram2026strong}, and the growth-rate optimality criterion is due to \citet{grunwald2024safe}.
+Dual formulas for $\KLinf$ under constraints go back to \citet{honda2010asymptotically}.
+They appear in \citet{agrawal2020optimal}, \citet{agrawal2025stopping}, \citet{shekhar2026dual} and \citet{wang2026certification}, under compactness assumptions or constraint qualifications that we do not need in \cref{betting-dual}.
+The max--min game between experiments and alternatives that underlies $T^\star$ goes back to \citet{chernoff1959sequential}.
+The characteristic time, its lower bound and Track-and-Stop are those of \citet{garivier2016optimal}, and the transportation lemma is that of \citet{kaufmann2016complexity}.
+
+\paragraph{Lean libraries.}
+All the numbered statements of \cref{sec:setting,sec:one-stream,sec:value,sec:universal,sec:design} have been implemented in the Lean theorem prover \citep{demoura2021lean4}, and thus all proofs are checked by Lean.
+Our formalization relies on five libraries.
+Mathlib \citep{mathlib2020lean} is the community library of formalized mathematics. For our needs, it notably provides measure theory and probability theory \citep{ying2023formalization,degenne2025markov}.
+Statlib\footnote{\url{https://github.com/stat-lib/statlib}} is a community library of mathematical statistics.
+In the process of preparing this work, we added to it the e-variables, the numeraire and its proof of existence, and the reverse information projection of \citet{larsson2025numeraire}.
+Lean Machine Learning (LML)\footnote{\url{https://leanmachinelearning.org}} is a library of machine learning theory with two repositories: one for core definitions that are checked by humans, and one for AI developments.
+Tau Ceti\footnote{\url{https://github.com/TauCetiProject/TauCeti}} is a library of formal mathematics written by AI agents, under roadmaps written and reviewed by people.
+LMLExplore\footnote{\url{https://github.com/LeanMachineLearning/LMLExplore}} is the AI-generated part of Lean Machine Learning, built on the four others.
+It is written in the same way as Tau Ceti: people write its roadmaps, AI agents write its code, and AI reviewers judge each change against fixed rubrics.
+Most of the results of this paper are proved in LMLExplore, using definitions from Statlib and LML.
+The other results, mainly the examples, are proved in the repository of the paper\footnote{\url{https://github.com/RemyDegenne/bandit-rate}, at the commit \texttt{\leanrepocommitshort}.}, on top of LMLExplore.
+Each statement ends with a link \textsf{Lean} to its row in \cref{app:lean}, which gives the names of the Lean declarations that define or prove it.
+The names of the declarations of Statlib, LML and LMLExplore are themselves links to their pages on the website of the LML library, and the names of the declarations of the repository of the paper are links to their source at that commit.
+
+\paragraph{Use of AI and of Lean.}
+
+The proofs of the results that are new in this paper were found and written with the help of AI models (Claude Opus 5.5 and Fable 5.2).
+The core Lean definitions of e-variables, the numeraire and the reverse information projection were formalized by the authors, manually. Further Lean developments in LMLExplore and the paper's repository were written by AI agents.
+
+The authors know the literature about the topic of this paper and they chose the questions, interpreted the AI results, and reacted to them by guiding the agents towards new directions.
+For example, after seeing the importance of the value $d_\star$ in the e-process setting, they decided to investigate whether it also plays a role in bandit identification, leading to the main question of \cref{sec:design}.
+However, once that question was formulated, the AI agents found the proofs of the main results.
+The authors checked that the Lean code matches the definitions and the statements of the paper.
+The Lean code was also used to let the agents have a global view of the literature and find reformulations and generalizations of the results.
+
+\paragraph{Writing a paper about AI-assisted mathematics.} AI agents enable researchers to quickly produce proofs of new results, and to easily give several examples and counterexamples for every statement. 
+All of that makes for a large amount of material that could overwhelm the reader and more generally the scientific community if it were presented in a single gigantic paper or in a series of smaller papers.
+We intend however to write for humans, which means that we have to select what to present and how to present it.
+
+First, the content of this paper is a selection of new results that we found interesting and that make for a coherent narrative, not all the facts that we proved in Lean. The LMLExplore repository contains many more new theorems about e-variables and e-processes, which we do not discuss here.
+
+Second, we leverage the fact that Lean checks the proofs of the statements, by omitting the proofs of most theorems.
+We only include proofs when the argument is of interest, that is, when the proof does not follow standard arguments. In those cases, the main paper contains proof ideas and the full proofs are in \cref{app:proofs}.
+In traditional papers, many proofs are included only to convince the reader that the statements are true, not because the argument is interesting. Lean lets us omit those.
+Each definition and theorem is linked to its Lean form in \cref{app:lean}.
+\Cref{app:hypotheses} lists, for each main theorem, what shows that each hypothesis is needed.
+
+\paragraph{Notation and reminders on measure theory.}
+We denote by $(\cX, \cA)$ a measurable space (a set together with a $\sigma$-algebra of subsets).
+For two measures, $Q \ll \rho$ means that $\rho(A) = 0$ implies $Q(A) = 0$.
+A set of probability measures is \emph{dominated} if there exists a $\sigma$-finite measure $\rho$ such that $Q \ll \rho$ for all its members $Q$, which then have densities with respect to $\rho$.
+Countable sets of laws, exponential families and all the laws on a countable space are dominated.
+The set of all the laws on $[0, 1]$, which is the model of bounded bandits, is not dominated since it contains all the point masses.
+We write $\mathrm{TV}(Q, R) = \sup_{A \in \cA} \lvert Q(A) - R(A) \rvert$.
+
+We say that a measurable space is \emph{countably generated} if its $\sigma$-algebra is generated by a countable family of sets.
+Unless we state otherwise, $\cX$ is an arbitrary measurable space, and a few results require it to be countably generated.
+A \emph{Polish space} is a separable topological space whose topology is given by a complete metric.
+A \emph{standard Borel space} is a measurable space that is isomorphic to a Borel subset of a Polish space (equivalently, of $[0, 1]$).
+Any standard Borel space is countably generated.
+The spaces of observations used in practice are almost always standard Borel: countable sets, $\R^d$, separable Banach spaces, spaces of continuous or càdlàg functions, and countable products of these.
+Examples that are not countably generated are uncountable products such as $\{0, 1\}^{\R}$, and $\R$ with the Lebesgue measurable sets.
+On a Polish space, $P_n$ converges \emph{weakly} to $P$ if $\int f \, \dd P_n \to \int f \, \dd P$ for all bounded continuous functions $f$.

@@ -7,3 +7,4 @@ import BanditRate.DominatedSeparable
 import BanditRate.Envelopes
 import BanditRate.UniversalExamples
 import BanditRate.UniversalExamplesAux
+import BanditRate.Upstream

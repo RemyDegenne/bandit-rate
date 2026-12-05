@@ -1,0 +1,23 @@
+% The content of the blueprint, for both the web and the print version. The chapters are generated
+% by scripts/blueprint-from-source.py from the arXiv sources of the paper in source/
+% (arXiv:2612.05673v1), one per section with numbered statements: each statement is copied
+% verbatim, with the Lean declarations that the paper lists in its Appendix C, and the \uses of its
+% proof are the statements that the paper's proof cites. The chapters have the numbers of the
+% paper's sections, so that the statements keep their numbers. Section 7 (open questions) has no
+% statement to formalize.
+
+This blueprint lists the numbered statements of \cite{DS26}, with the Lean declarations that
+prove them. Most of them are in LMLExplore, and through it in Statlib and LML; the examples and
+counterexamples that these libraries do not have are proved in this repository, in the library
+\texttt{BanditRate}. Counterexamples A.4 and A.5 are not formalized. The proofs are those of the
+paper; the dependencies of a statement are the statements that its proof in the paper cites.
+
+\input{chapters/setting}
+\input{chapters/one-stream}
+\input{chapters/value}
+\input{chapters/universal}
+\input{chapters/design}
+
+\appendix
+
+\input{chapters/counterexamples}

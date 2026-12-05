@@ -1,0 +1,12 @@
+# Jekyll configuration of the home page, built by the docgen action.
+title: bandit-rate
+description: by Remy Degenne
+baseurl: ""
+url: "https://RemyDegenne.github.io/bandit-rate"
+github_username: RemyDegenne
+repository: RemyDegenne/bandit-rate
+
+remote_theme: pages-themes/cayman@v0.2.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-github-metadata

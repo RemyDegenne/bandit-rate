@@ -1,0 +1,125 @@
+\section{The hypotheses of the main theorems}\label{app:hypotheses}
+
+For each main result, we list its hypotheses beyond the setting of its section, and we mark each of them with one of four keywords.
+\emph{Needed}: the conclusion can fail without the hypothesis, and we give an example.
+\emph{Not needed}: the conclusion holds without it.
+\emph{Needed for the statement}: without it, the conclusion is not defined.
+\emph{Open}: the proof uses it, and we do not know whether the conclusion holds without it.
+When a needed hypothesis can be replaced by another one, we say so.
+The theorems that are not listed have no hypothesis beyond the setting of their section, except \cref{rate-and-entropy-coset}, which is about a specific null, and \cref{design-transportation}, which we quote from the literature.
+
+\paragraph{\Cref{rate-wald}}
+\begin{itemize}
+\item $\E_Q[\tau] < \infty$: \emph{not needed}. The Lean statement assumes only $\tau < \infty$ $Q$-almost surely, with $0 \cdot \infty = 0$. That weaker hypothesis is needed for $W_\tau$ to be defined.
+\item $\cP$ nonempty, as in the definition of a null: \emph{needed}. For the empty null, any process is an e-process and $d_\star = \infty$. At $\tau = 0$, the right side is $0 \cdot \infty = 0$, while $W_0 = 2$ is allowed.
+\end{itemize}
+
+\paragraph{\Cref{rate-tests}}
+\begin{itemize}
+\item $d' < d_\star(Q, \cP)$: \emph{needed}. For $d' > d_\star$, the conclusion contradicts \cref{rate-stopping}.
+\item $d' > 0$: \emph{needed for the statement}. The bound is $1/d'$.
+\end{itemize}
+
+\paragraph{\Cref{rate-stein}}
+\begin{itemize}
+\item $\beta > 0$: \emph{needed}. For $\beta = 0$, the empty set has power at least $\beta$ and size $0$, hence the exponent is $\infty$, while $d_\star$ can be finite.
+\item $\beta < 1$: \emph{needed}. For $\cX = \{0, 1\}$, $Q = \Ber(1/2)$ and $\cP = \{\Ber(1/4)\}$, a set of power one contains all the strings, hence the exponent is $0 < d_\star$.
+\end{itemize}
+
+\paragraph{\Cref{rate-and-entropy-semicontinuity}}
+\begin{itemize}
+\item $\KLinf(\cdot, \cP)$ lower semicontinuous at $Q$ in the neighborhood sense: \emph{needed}. In \cref{rate-and-entropy-finite-support}, $d_\star = 0 < \KLinf$ (see also \citealt[Proposition~5.4]{ram2026optimal}). The conclusion can also hold without it (\cref{rate-and-entropy-coset}).
+\end{itemize}
+
+\paragraph{\Cref{rate-and-entropy-finite}}
+\begin{itemize}
+\item finitely many measurable sets: \emph{needed}. In \cref{rate-and-entropy-gap}, a null on $\N$, $d_\star = \log 2 < \KLinf = \infty$.
+\end{itemize}
+
+\paragraph{\Cref{betting-dual}}
+\begin{itemize}
+\item $\E_Q[\log^+|g_i|] < \infty$ for every $i$: \emph{needed}. In item 2 of \cref{betting-limits}, $\KLinf(Q, \cP_g) = \infty$, while all the e-variables are at most $1$.
+\item finitely many constraints: \emph{open}. The proof uses compact sets of weights and a theorem of the alternative.
+\end{itemize}
+
+\paragraph{\Cref{betting-rate}}
+\begin{itemize}
+\item $\E_Q[\log^+|g_i|] < \infty$ for every $i$: \emph{needed}. In item 2 of \cref{betting-limits}, $a_1 = d_\star = 0 < \KLinf = \infty$.
+\end{itemize}
+
+\paragraph{\Cref{rate-and-entropy-countable}}
+\begin{itemize}
+\item a countable alphabet, with the $\sigma$-algebra of all its subsets: \emph{open}. For general spaces, this is \cref{rate-and-entropy-open-single-letter}. \cref{rate-and-entropy-general} gives a formula on any space.
+\end{itemize}
+
+\paragraph{\Cref{universal-eprocess}}
+\begin{itemize}
+\item $(\cX, \cA)$ countably generated: \emph{needed}. \cref{universal-bits} gives a class dominated by a probability measure on $\{0, 1\}^I$, with $I$ uncountable, on which no e-process attains the rate. Both hypotheses can be replaced by the separability of the class of alternatives in total variation, which holds for the countable classes \citep[Proposition~3.25(a)]{ramdas2026complete}.
+\item the alternatives dominated by one $\sigma$-finite measure $\rho$: \emph{needed}. \cref{universal-borel} gives a Borel null and a compact class of alternatives on which no e-process attains the rate. \cref{universal-countable} characterizes the classes on which an e-process attains the rate.
+\end{itemize}
+
+\paragraph{\Cref{universal-tests}}
+\begin{itemize}
+\item $(\cX, \cA)$ countably generated: \emph{needed}. In \cref{universal-bits}, no test of level $\alpha < 1$ has power one against all the alternatives of a dominated class. Both hypotheses can be replaced by the separability of the class of alternatives in total variation \citep[Propositions~3.24 and~3.25(a)]{ramdas2026complete}.
+\item the alternatives dominated by one $\sigma$-finite measure $\rho$: \emph{needed}. The conclusion contains that of \cref{universal-eprocess}, which fails in \cref{universal-borel}.
+\item $0 < d_\star(Q, \cP) < \infty$, in item 3: \emph{needed for the statement}. The limits are $1/d_\star(Q, \cP)$. If $d_\star(Q, \cP) = 0$, any test of level $\alpha < 1$ has infinite expected time (\cref{rate-stopping}).
+\end{itemize}
+
+\paragraph{\Cref{universal-regret}}
+\begin{itemize}
+\item $a_n(Q) < \infty$: \emph{needed for the statement}. Otherwise, the left side is $\infty - \infty$. The Lean form, which does not take the difference, does not need it.
+\item $Q' \mapsto \KL(Q, Q')$ measurable: \emph{not needed}. The Lean statement uses a lower integral.
+\end{itemize}
+
+\paragraph{\Cref{universal-mixture}}
+\begin{itemize}
+\item $\nu\{Q' : \KL(Q, Q') \le \varepsilon\} > 0$ for every $\varepsilon > 0$: \emph{needed}. It cannot be weakened to the condition that $\nu$ charges every weak neighborhood of $Q$. In \cref{universal-support}, $\nu$ charges every weak neighborhood of $Q$ but no Kullback--Leibler neighborhood, and the numeraires grow at most at the rate $\KL(Q, P) - \log 2 < d_\star$.
+\end{itemize}
+
+\paragraph{\Cref{design-wald}}
+\begin{itemize}
+\item $\E_\mu[\tau] < \infty$, for the first bound: \emph{needed for the statement}. $\bar D$ is defined on $[0, \infty)^K$.
+\item $\E_\mu[\tau] < \infty$, for the second bound: \emph{not needed}. The bound holds when $\tau < \infty$ $\mu$-almost surely (\cref{design-infinite-mean}), and that weaker hypothesis is needed (\cref{design-never-stops}).
+\item $\Lambda$ nonempty: \emph{needed}. For $\Lambda = \emptyset$, all the variables are e-variables and $D^\star = \infty$. At $\tau = 0$, both bounds are $0$, while $Y = 2$ is allowed.
+\end{itemize}
+
+\paragraph{\Cref{design-identification}}
+\begin{itemize}
+\item $\delta \le 1/2$: \emph{needed}. For $\delta > 1/2$, in a model with two answers, stopping at $\tau = 0$ with a recommendation drawn from a fair coin is $\delta$-correct (text after \cref{design-identification}).
+\item $\Prob_\mu(\tau < \infty) = 1$: \emph{not needed}. Without it, $\E_\mu[\tau] = \infty$, the first bound is trivial and the second one does not apply.
+\item $\Alt(\mu)$ nonempty: \emph{needed}. If $\Alt(\mu)$ is empty, all the instances of the model have the answer $i^\star(\mu)$, and stopping at $\tau = 0$ with that answer is $0$-correct. The second bound then fails for $\delta < 1/2$, since $\bar D(0) = 0$.
+\end{itemize}
+
+\paragraph{\Cref{design-testing}}
+\begin{itemize}
+\item $0 < D^\star < \infty$: \emph{not needed}. The Lean statement assumes nothing on $D^\star$, with $1/0 = \infty$ and $1/\infty = 0$. If $D^\star = 0$, any test of level $\delta < 1$ has $\E_\mu[\tau] = \infty$.
+\end{itemize}
+
+\paragraph{\Cref{design-learning}}
+\begin{itemize}
+\item the sequence of experts determines $D^\star$ at $\mu$: \emph{needed}. By \cref{design-experts-iff}, a single algorithm attains $D^\star$ at all the instances of a class only if some sequence of experts determines $D^\star$ on that class.
+\item countably many answers: \emph{open}. We do not know the result for uncountably many answers.
+\item $D^\star > 0$: \emph{not needed}. The limit of $\E_\mu[\tau_\delta]/\log(1/\delta)$ also holds when $D^\star = 0$ (text after \cref{design-learning-dominated}).
+\end{itemize}
+
+\paragraph{\Cref{design-experts}}
+\begin{itemize}
+\item $\cX$ countably generated, and $\mu_a \ll \nu_a$ for every arm, with $\nu_a$ $\sigma$-finite: \emph{needed}. Without domination, no sequence of experts determines $D^\star$ at all the instances of \cref{design-no-uniform}. Without countable generation, \cref{universal-bits} with one arm gives dominated instances at which no sequence of experts determines $D^\star$. The hypotheses can be replaced by the separability of the instances in total variation (\cref{design-experts-separable}), or by the conditions of \cref{design-testfunctions} and \cref{design-weak}.
+\end{itemize}
+
+\paragraph{\Cref{design-countable}}
+\begin{itemize}
+\item $\cX$ countable, with the $\sigma$-algebra of all its subsets: \emph{open}. With one arm, the formula is that of \cref{rate-and-entropy-countable}, whose extension to general spaces is \cref{rate-and-entropy-open-single-letter}.
+\item $\cX$ finite, for the last sentence: \emph{needed}. In \cref{design-vacuous}, on a countable alphabet, $D^\star = \log 2$, while $v(\mu, \Lambda) = 1/T^\star(\mu) = \infty$.
+\end{itemize}
+
+\paragraph{\Cref{design-experts-iff}}
+\begin{itemize}
+\item countably many answers: \emph{open}. We do not know the result for uncountably many answers.
+\end{itemize}
+
+\paragraph{\Cref{design-testfunctions}}
+\begin{itemize}
+\item the sets $\cG_a$ countable, in item 2: \emph{needed}. In \cref{universal-bits}, with one arm, the indicators of the events $\{x_i = 1\}$, for $i \in I$, give $\Psi^{\cG} = \Psi$ at each $Q_i$, while a sequence of experts determines $D^\star$ at only countably many $Q_i$.
+\item the test functions integrable under the instances concerned: \emph{open}. The proof uses it so that the average of the marginals of a block lies in the box.
+\end{itemize}

@@ -1,0 +1,420 @@
+\begin{thebibliography}{60}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agrawal et~al.(2020)Agrawal, Juneja, and Glynn]{agrawal2020optimal}
+Shubhada Agrawal, Sandeep Juneja, and Peter Glynn.
+\newblock {Optimal $\delta$-correct best-arm selection for heavy-tailed
+  distributions}.
+\newblock In \emph{Proceedings of the 31st International Conference on
+  Algorithmic Learning Theory, PMLR 117}, 2020.
+
+\bibitem[Agrawal et~al.(2025)Agrawal, Ram, and Ramdas]{agrawal2025stopping}
+Shubhada Agrawal, Ashwin Ram, and Aaditya Ramdas.
+\newblock {On Stopping Times of Power-one Sequential Tests: Tight Lower and
+  Upper Bounds}.
+\newblock arXiv:2504.19952, 2025.
+
+\bibitem[Algoet and Cover(1988)]{algoet1988asymptotic}
+Paul~H. Algoet and Thomas~M. Cover.
+\newblock {Asymptotic optimality and asymptotic equipartition properties of
+  log-optimum investment}.
+\newblock \emph{The Annals of Probability}, 16\penalty0 (2):\penalty0 876--898,
+  1988.
+\newblock \doi{10.1214/aop/1176991793}.
+
+\bibitem[Barron(1988)]{barron1988exponential}
+Andrew~R. Barron.
+\newblock {The exponential convergence of posterior probabilities with
+  implications for Bayes estimators of density functions}.
+\newblock Technical Report~7, Department of Statistics, University of Illinois,
+  1988.
+
+\bibitem[Berta et~al.(2021)Berta, Brandão, and Hirche]{berta2021composite}
+Mario Berta, Fernando G. S.~L. Brandão, and Christoph Hirche.
+\newblock {On Composite Quantum Hypothesis Testing}.
+\newblock \emph{Communications in Mathematical Physics}, 385\penalty0
+  (1):\penalty0 55--77, 2021.
+\newblock \doi{10.1007/s00220-021-04133-8}.
+
+\bibitem[Brandão et~al.(2020)Brandão, Harrow, Lee, and
+  Peres]{brandao2020adversarial}
+Fernando G. S.~L. Brandão, Aram~W. Harrow, James~R. Lee, and Yuval Peres.
+\newblock {Adversarial Hypothesis Testing and a Quantum Stein's Lemma for
+  Restricted Measurements}.
+\newblock \emph{IEEE Transactions on Information Theory}, 66\penalty0
+  (8):\penalty0 5037--5054, 2020.
+\newblock \doi{10.1109/tit.2020.2979704}.
+
+\bibitem[Brannath and Schachermayer(1999)]{brannath1999bipolar}
+Werner Brannath and Walter Schachermayer.
+\newblock {A bipolar theorem for $L^0_+(\Omega, \mathcal{F}, \mathbb{P})$}.
+\newblock In \emph{Séminaire de Probabilités XXXIII, Lecture Notes in
+  Mathematics 1709}, pages 349--354. Springer, 1999.
+\newblock \doi{10.1007/bfb0096525}.
+
+\bibitem[Burnetas and Katehakis(1996)]{burnetas1996optimal}
+Apostolos~N. Burnetas and Michael~N. Katehakis.
+\newblock {Optimal adaptive policies for sequential allocation problems}.
+\newblock \emph{Advances in Applied Mathematics}, 17\penalty0 (2):\penalty0
+  122--142, 1996.
+\newblock \doi{10.1006/aama.1996.0007}.
+
+\bibitem[Chernoff(1959)]{chernoff1959sequential}
+Herman Chernoff.
+\newblock {Sequential design of experiments}.
+\newblock \emph{The Annals of Mathematical Statistics}, 30\penalty0
+  (3):\penalty0 755--770, 1959.
+\newblock \doi{10.1214/aoms/1177706205}.
+
+\bibitem[Corenflos(2026)]{corenflos2026iterated}
+Adrien Corenflos.
+\newblock {An iterated-logarithm price of anytime validity for log-optimal
+  e-processes}.
+\newblock arXiv:2611.11874, 2026.
+
+\bibitem[Csiszár(1984)]{csiszar1984sanov}
+Imre Csiszár.
+\newblock {Sanov property, generalized $I$-projection and a conditional limit
+  theorem}.
+\newblock \emph{The Annals of Probability}, 12\penalty0 (3):\penalty0 768--793,
+  1984.
+\newblock \doi{10.1214/aop/1176993227}.
+
+\bibitem[Darling and Robbins(1967)]{darling1967confidence}
+D.~A. Darling and Herbert Robbins.
+\newblock {Confidence sequences for mean, variance, and median}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 58\penalty0
+  (1):\penalty0 66--68, 1967.
+\newblock \doi{10.1073/pnas.58.1.66}.
+
+\bibitem[Darling and Robbins(1968)]{darling1968some}
+D.~A. Darling and Herbert Robbins.
+\newblock {Some nonparametric sequential tests with power one}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 61\penalty0
+  (3):\penalty0 804--809, 1968.
+\newblock \doi{10.1073/pnas.61.3.804}.
+
+\bibitem[de~Moura and Ullrich(2021)]{demoura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock {The Lean 4 theorem prover and programming language}.
+\newblock In \emph{Automated Deduction -- CADE 28, Lecture Notes in Computer
+  Science 12699}, pages 625--635. Springer, 2021.
+\newblock \doi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem[Degenne(2025)]{degenne2025markov}
+Rémy Degenne.
+\newblock {Markov kernels in Mathlib's probability library}.
+\newblock arXiv:2510.04070, 2025.
+
+\bibitem[Dembo and Zeitouni(1998)]{dembo1998large}
+Amir Dembo and Ofer Zeitouni.
+\newblock \emph{{Large deviations techniques and applications}}.
+\newblock Springer, 1998.
+\newblock \doi{10.1007/978-1-4612-5320-4}.
+
+\bibitem[Garivier and Kaufmann(2016)]{garivier2016optimal}
+Aurélien Garivier and Emilie Kaufmann.
+\newblock {Optimal Best Arm Identification with Fixed Confidence}.
+\newblock In \emph{Conference on Learning Theory (COLT 2016)}, pages 998--1027,
+  2016.
+
+\bibitem[Groeneboom et~al.(1979)Groeneboom, Oosterhoff, and
+  Ruymgaart]{groeneboom1979large}
+Piet Groeneboom, Jan Oosterhoff, and Frits~H. Ruymgaart.
+\newblock {Large deviation theorems for empirical probability measures}.
+\newblock \emph{The Annals of Probability}, 7\penalty0 (4):\penalty0 553--586,
+  1979.
+\newblock \doi{10.1214/aop/1176994984}.
+
+\bibitem[Grünwald et~al.(2024)Grünwald, de~Heide, and
+  Koolen]{grunwald2024safe}
+Peter Grünwald, Rianne de~Heide, and Wouter Koolen.
+\newblock {Safe testing}.
+\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical
+  Methodology}, 86\penalty0 (5):\penalty0 1091--1128, 2024.
+\newblock \doi{10.1093/jrsssb/qkae011}.
+
+\bibitem[Hoeffding(1965)]{hoeffding1965asymptotically}
+Wassily Hoeffding.
+\newblock {Asymptotically optimal tests for multinomial distributions}.
+\newblock \emph{The Annals of Mathematical Statistics}, 36\penalty0
+  (2):\penalty0 369--401, 1965.
+\newblock \doi{10.1214/aoms/1177700150}.
+
+\bibitem[Honda and Takemura(2010)]{honda2010asymptotically}
+Junya Honda and Akimichi Takemura.
+\newblock {An asymptotically optimal bandit algorithm for bounded support
+  models}.
+\newblock In \emph{Proceedings of the 23rd Annual Conference on Learning
+  Theory}, pages 67--79, 2010.
+
+\bibitem[Howard et~al.(2021)Howard, Ramdas, McAuliffe, and
+  Sekhon]{howard2021timeuniform}
+Steven~R. Howard, Aaditya Ramdas, Jon McAuliffe, and Jasjeet Sekhon.
+\newblock {Time-uniform, nonparametric, nonasymptotic confidence sequences}.
+\newblock \emph{The Annals of Statistics}, 49\penalty0 (2):\penalty0
+  1055--1080, 2021.
+\newblock \doi{10.1214/20-aos1991}.
+
+\bibitem[Jourdan et~al.(2022)Jourdan, Degenne, Baudry, de~Heide, and
+  Kaufmann]{jourdan2022top}
+Marc Jourdan, Rémy Degenne, Dorian Baudry, Rianne de~Heide, and Emilie
+  Kaufmann.
+\newblock {Top two algorithms revisited}.
+\newblock In \emph{Advances in Neural Information Processing Systems 35}, 2022.
+
+\bibitem[Kaufmann et~al.(2016)Kaufmann, Cappé, and
+  Garivier]{kaufmann2016complexity}
+Emilie Kaufmann, Olivier Cappé, and Aurélien Garivier.
+\newblock {On the Complexity of Best Arm Identification in Multi-Armed Bandit
+  Models}.
+\newblock \emph{Journal of Machine Learning Research}, 17:\penalty0 1--42,
+  2016.
+
+\bibitem[Kechris(1995)]{kechris1995classical}
+Alexander~S. Kechris.
+\newblock \emph{{Classical descriptive set theory}}.
+\newblock Springer, 1995.
+\newblock \doi{10.1007/978-1-4612-4190-4}.
+
+\bibitem[Kelly(1956)]{kelly1956new}
+John~L. Kelly.
+\newblock {A new interpretation of information rate}.
+\newblock \emph{Bell System Technical Journal}, 35\penalty0 (4):\penalty0
+  917--926, 1956.
+\newblock \doi{10.1002/j.1538-7305.1956.tb03809.x}.
+
+\bibitem[Koolen and Grünwald(2022)]{koolen2022logoptimal}
+Wouter~M. Koolen and Peter Grünwald.
+\newblock {Log-optimal anytime-valid E-values}.
+\newblock \emph{International Journal of Approximate Reasoning}, 141:\penalty0
+  69--82, 2022.
+\newblock \doi{10.1016/j.ijar.2021.09.010}.
+
+\bibitem[Lai and Robbins(1985)]{lai1985asymptotically}
+T.~L. Lai and Herbert Robbins.
+\newblock {Asymptotically efficient adaptive allocation rules}.
+\newblock \emph{Advances in Applied Mathematics}, 6\penalty0 (1):\penalty0
+  4--22, 1985.
+\newblock \doi{10.1016/0196-8858(85)90002-8}.
+
+\bibitem[Lai(1977)]{lai1977power}
+Tze~Leung Lai.
+\newblock {Power-one tests based on sample sums}.
+\newblock \emph{The Annals of Statistics}, 5\penalty0 (5):\penalty0 866--880,
+  1977.
+\newblock \doi{10.1214/aos/1176343943}.
+
+\bibitem[Lardy et~al.(2024)Lardy, Grünwald, and Harremoës]{lardy2024reverse}
+Tyron Lardy, Peter Grünwald, and Peter Harremoës.
+\newblock {Reverse Information Projections and Optimal E-Statistics}.
+\newblock \emph{IEEE Transactions on Information Theory}, 70\penalty0
+  (11):\penalty0 7616--7631, 2024.
+\newblock \doi{10.1109/tit.2024.3444458}.
+
+\bibitem[Larsson et~al.(2025)Larsson, Ramdas, and Ruf]{larsson2025numeraire}
+Martin Larsson, Aaditya Ramdas, and Johannes Ruf.
+\newblock {The numeraire e-variable and reverse information projection}.
+\newblock \emph{The Annals of Statistics}, 53\penalty0 (3):\penalty0
+  1015--1043, 2025.
+\newblock \doi{10.1214/24-aos2487}.
+
+\bibitem[Larsson et~al.(2026{\natexlab{a}})Larsson, Ramdas, and
+  Ruf]{larsson2026testing}
+Martin Larsson, Aaditya Ramdas, and Johannes Ruf.
+\newblock {Testing Hypotheses Generated by Constraints}.
+\newblock \emph{Mathematics of Operations Research}, 2026{\natexlab{a}}.
+\newblock \doi{10.1287/moor.2025.1129}.
+
+\bibitem[Larsson et~al.(2026{\natexlab{b}})Larsson, Ruf, and
+  Ramdas]{larsson2026complete}
+Martin Larsson, Johannes Ruf, and Aaditya Ramdas.
+\newblock {A complete characterization of testable hypotheses}.
+\newblock arXiv:2601.05217, 2026{\natexlab{b}}.
+
+\bibitem[Levitan and Merhav(2002)]{levitan2002competitive}
+Elona Levitan and Neri Merhav.
+\newblock {A competitive Neyman--Pearson approach to universal hypothesis
+  testing with applications}.
+\newblock \emph{IEEE Transactions on Information Theory}, 48\penalty0
+  (8):\penalty0 2215--2229, 2002.
+\newblock \doi{10.1109/tit.2002.800478}.
+
+\bibitem[Li(1999)]{li1999estimation}
+Jonathan~Q. Li.
+\newblock \emph{{Estimation of mixture models}}.
+\newblock PhD thesis, Yale University, 1999.
+
+\bibitem[Mosonyi et~al.(2022)Mosonyi, Szilágyi, and Weiner]{mosonyi2022error}
+Milán Mosonyi, Zsombor Szilágyi, and Mihály Weiner.
+\newblock {On the Error Exponents of Binary State Discrimination With Composite
+  Hypotheses}.
+\newblock \emph{IEEE Transactions on Information Theory}, 68\penalty0
+  (2):\penalty0 1032--1067, 2022.
+\newblock \doi{10.1109/tit.2021.3125683}.
+
+\bibitem[Ram and Ramdas(2026{\natexlab{a}})]{ram2026optimal}
+Ashwin Ram and Aaditya Ramdas.
+\newblock {The optimal betting wealth growth rate}.
+\newblock arXiv:2604.25280, 2026{\natexlab{a}}.
+
+\bibitem[Ram and Ramdas(2026{\natexlab{b}})]{ram2026power}
+Ashwin Ram and Aaditya Ramdas.
+\newblock {Power one sequential tests exist for weakly compact $\mathscr P$
+  against $\mathscr P^c$}.
+\newblock arXiv:2604.03218, 2026{\natexlab{b}}.
+
+\bibitem[Ram et~al.(2026)Ram, Larsson, Ruf, and Ramdas]{ram2026strong}
+Ashwin Ram, Martin Larsson, Johannes Ruf, and Aaditya Ramdas.
+\newblock {Strong duality for the GROW criterion}.
+\newblock arXiv:2606.24768, 2026.
+
+\bibitem[Ramdas(2026)]{ramdas2026complete}
+Aaditya Ramdas.
+\newblock {A complete characterization of sequential testability and change
+  detectability in i.i.d. models}.
+\newblock arXiv:2609.05752, 2026.
+
+\bibitem[Ramdas and Wang(2025)]{ramdas2025hypothesis}
+Aaditya Ramdas and Ruodu Wang.
+\newblock {Hypothesis Testing with E-values}.
+\newblock \emph{Foundations and Trends in Statistics}, 1\penalty0
+  (1-2):\penalty0 1--390, 2025.
+\newblock \doi{10.1561/3600000002}.
+
+\bibitem[Ramdas et~al.(2020)Ramdas, Ruf, Larsson, and
+  Koolen]{ramdas2020admissible}
+Aaditya Ramdas, Johannes Ruf, Martin Larsson, and Wouter Koolen.
+\newblock {Admissible anytime-valid sequential inference must rely on
+  nonnegative martingales}.
+\newblock arXiv:2009.03167, 2020.
+
+\bibitem[Ramdas et~al.(2023)Ramdas, Grünwald, Vovk, and
+  Shafer]{ramdas2023game}
+Aaditya Ramdas, Peter Grünwald, Vladimir Vovk, and Glenn Shafer.
+\newblock {Game-Theoretic Statistics and Safe Anytime-Valid Inference}.
+\newblock \emph{Statistical Science}, 38\penalty0 (4):\penalty0 576--601, 2023.
+\newblock \doi{10.1214/23-sts894}.
+
+\bibitem[Robbins(1970)]{robbins1970statistical}
+Herbert Robbins.
+\newblock {Statistical methods related to the law of the iterated logarithm}.
+\newblock \emph{The Annals of Mathematical Statistics}, 41\penalty0
+  (5):\penalty0 1397--1409, 1970.
+\newblock \doi{10.1214/aoms/1177696786}.
+
+\bibitem[Robbins and Siegmund(1974)]{robbins1974expected}
+Herbert Robbins and David Siegmund.
+\newblock {The expected sample size of some tests of power one}.
+\newblock \emph{The Annals of Statistics}, 2\penalty0 (3):\penalty0 415--436,
+  1974.
+\newblock \doi{10.1214/aos/1176342704}.
+
+\bibitem[Ruf et~al.(2023)Ruf, Larsson, Koolen, and Ramdas]{ruf2023composite}
+Johannes Ruf, Martin Larsson, Wouter~M. Koolen, and Aaditya Ramdas.
+\newblock {A composite generalization of Ville's martingale theorem using
+  e-processes}.
+\newblock \emph{Electronic Journal of Probability}, 28:\penalty0 1--21, 2023.
+\newblock \doi{10.1214/23-ejp1019}.
+
+\bibitem[Schwartz(1965)]{schwartz1965bayes}
+Lorraine Schwartz.
+\newblock {On Bayes procedures}.
+\newblock \emph{Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte
+  Gebiete}, 4\penalty0 (1):\penalty0 10--26, 1965.
+\newblock \doi{10.1007/bf00535479}.
+
+\bibitem[Shafer(2021)]{shafer2021testing}
+Glenn Shafer.
+\newblock {Testing by betting: A strategy for statistical and scientific
+  communication}.
+\newblock \emph{Journal of the Royal Statistical Society Series A: Statistics
+  in Society}, 184\penalty0 (2):\penalty0 407--431, 2021.
+\newblock \doi{10.1111/rssa.12647}.
+
+\bibitem[Shafer and Vovk(2019)]{shafer2019game}
+Glenn Shafer and Vladimir Vovk.
+\newblock \emph{{Game-Theoretic Foundations for Probability and Finance}}.
+\newblock Wiley, 2019.
+\newblock \doi{10.1002/9781118548035}.
+
+\bibitem[Shafer et~al.(2011)Shafer, Shen, Vereshchagin, and
+  Vovk]{shafer2011test}
+Glenn Shafer, Alexander Shen, Nikolai Vereshchagin, and Vladimir Vovk.
+\newblock {Test martingales, Bayes factors and p-values}.
+\newblock \emph{Statistical Science}, 26\penalty0 (1):\penalty0 84--101, 2011.
+\newblock \doi{10.1214/10-STS347}.
+
+\bibitem[Shekhar and Agrawal(2026)]{shekhar2026dual}
+Shubhanshu Shekhar and Shubhada Agrawal.
+\newblock {Dual Representation of Minimum Divergence Under Integral
+  Constraints}.
+\newblock arXiv:2603.21027, 2026.
+
+\bibitem[{The mathlib Community}(2020)]{mathlib2020lean}
+{The mathlib Community}.
+\newblock {The Lean mathematical library}.
+\newblock In \emph{Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+\newblock \doi{10.1145/3372885.3373824}.
+
+\bibitem[Ville(1939)]{ville1939etude}
+Jean Ville.
+\newblock \emph{{Étude critique de la notion de collectif}}.
+\newblock Gauthier-Villars, Paris, 1939.
+
+\bibitem[Vovk and Wang(2021)]{vovk2021evalues}
+Vladimir Vovk and Ruodu Wang.
+\newblock {E-values: Calibration, combination and applications}.
+\newblock \emph{The Annals of Statistics}, 49\penalty0 (3):\penalty0
+  1736--1754, 2021.
+\newblock \doi{10.1214/20-aos2020}.
+
+\bibitem[Wald(1945)]{wald1945sequential}
+Abraham Wald.
+\newblock {Sequential tests of statistical hypotheses}.
+\newblock \emph{The Annals of Mathematical Statistics}, 16\penalty0
+  (2):\penalty0 117--186, 1945.
+\newblock \doi{10.1214/aoms/1177731118}.
+
+\bibitem[Wang(2026)]{wang2026certification}
+Rui Wang.
+\newblock {The Certification Exponent: Instance-Optimal Sequential
+  Certification of Policy Improvement from History Dependent Logs}.
+\newblock arXiv:2610.24345, 2026.
+
+\bibitem[Wasserman et~al.(2020)Wasserman, Ramdas, and
+  Balakrishnan]{wasserman2020universal}
+Larry Wasserman, Aaditya Ramdas, and Sivaraman Balakrishnan.
+\newblock {Universal inference}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 117\penalty0
+  (29):\penalty0 16880--16890, 2020.
+\newblock \doi{10.1073/pnas.1922664117}.
+
+\bibitem[Waudby-Smith and Ramdas(2024)]{waudbysmith2024estimating}
+Ian Waudby-Smith and Aaditya Ramdas.
+\newblock {Estimating means of bounded random variables by betting}.
+\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical
+  Methodology}, 86\penalty0 (1):\penalty0 1--27, 2024.
+\newblock \doi{10.1093/jrsssb/qkad009}.
+
+\bibitem[Waudby-Smith et~al.(2025)Waudby-Smith, Sandoval, and
+  Jordan]{waudbysmith2025instance}
+Ian Waudby-Smith, Ricardo~J. Sandoval, and Michael~I. Jordan.
+\newblock {Instance-Log-Optimality of Portfolio-Based E-Processes and their
+  Sequential Hypothesis Tests}.
+\newblock arXiv:2504.02818, 2025.
+
+\bibitem[Ying and Degenne(2023)]{ying2023formalization}
+Kexing Ying and Rémy Degenne.
+\newblock {A Formalization of Doob's Martingale Convergence Theorems in
+  mathlib}.
+\newblock In \emph{Proceedings of the 12th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2023)}, pages 334--347. ACM, 2023.
+\newblock \doi{10.1145/3573105.3575675}.
+
+\end{thebibliography}

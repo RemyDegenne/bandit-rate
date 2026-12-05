@@ -1,0 +1,38 @@
+\section{Open questions}\label{sec:open}
+
+The results of the paper are first-order results, and the results about the algorithms that attain the rates are existential.
+We list below a few questions that the paper leaves open in each of its settings.
+
+\begin{question}[Second order]\label{rate-second-order}
+The smallest expected number of observations of a test of level $\alpha$ is $(1 + o(1)) \log(1/\alpha)/d_\star$ (\cref{rate-stopping,rate-tests}).
+For a composite null, the next term is not known.
+No central limit theorem is known for $\log E^\star_n - n d_\star$ either, and the order of $n d_\star - a_n$ is also open.
+That difference is always $o(n)$, and it is zero when the numeraires are products.
+The same question is open with a design, in the form of a bound on $\E_\mu[\tau_\delta] - \log(1/\delta)/D^\star$ for the algorithm of \cref{design-learning}.
+\end{question}
+
+\begin{question}[A formula for the rate]\label{rate-and-entropy-open-single-letter}
+On a countable alphabet, the rate is the smallest divergence from $Q$ to a closure of the null (\cref{rate-and-entropy-countable}).
+On a general space, only the block formula of \cref{rate-and-entropy-general} is known.
+It is an open question whether the single-letter formula $d_\star(Q, \cP) = \inf_{S \in \bar\cS} \KL(Q, S)$, with the saturation $\bar\cS$ of \cref{rate-and-entropy-saturation}, holds on all measurable spaces, and no counterexample is known.
+The inequality $\le$ always holds, by the inequality of Donsker and Varadhan, since $\E_{S^{\otimes n}}[E] \le 1$ for all $S \in \bar\cS$ and all e-variables $E$ of $\cP^{\otimes n}$.
+A condition for $d_\star = \KLinf$ that is both necessary and sufficient is not known either.
+Lower semicontinuity in the neighborhood sense is sufficient (\cref{rate-and-entropy-semicontinuity}), lower semicontinuity in the sequential sense is necessary, and neither is both (\cref{rate-and-entropy-no-envelope}).
+With a design, we have a formula for $\bar D$ only on finite alphabets and under the lower semicontinuity of \cref{design-testfunctions}, which covers the exponential families and the laws on $[0, 1]$ (\cref{design-countable,design-expfam,design-weak}).
+\end{question}
+
+\begin{question}[Explicit algorithms]\label{design-open-explicit}
+The e-process of \cref{universal-eprocess} and the identification algorithm of \cref{design-learning-dominated} are built from countable families of e-variables, which are given by a separability argument.
+For a general dominated class, an e-process that attains the rate and can be computed is not known, and neither is an explicit identification algorithm that attains $D^\star$.
+In exponential families, the experts of \cref{design-expfam} are explicit, and so is the algorithm of \cref{design-learning} that uses them.
+For classes that are not dominated, a single e-process or a single algorithm attains the rate at all the members of the class exactly when a countable family of block e-variables determines the rate there (\cref{universal-countable,design-experts-iff}, and also \citealt[Theorem~3.23]{ramdas2026complete} for one stream).
+That condition fails for a Borel null and a compact class (\cref{universal-borel}).
+Separability of the class in total variation is sufficient \citep[Proposition~3.25]{ramdas2026complete}.
+However, a condition on the null and the class that can be checked, and that is necessary as well as sufficient, is not known.
+\end{question}
+
+\begin{question}[Beyond the models of the paper]\label{design-open-answers}
+The lower bounds with $D^\star$ assume that there is a single correct answer at each instance (\cref{design-identification}), and no version is known for several correct answers.
+For observations that are not independent, such as Markov or ergodic nulls, even the rate itself is not known.
+Finally, for a null defined by infinitely many constraints, such as the one-sided sub-$\psi$ null, it is an open question whether the dual formula of \cref{betting-dual} holds without compactness or domination.
+\end{question}

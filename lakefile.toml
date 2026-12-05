@@ -10,6 +10,8 @@ pp.unicode.fun = true
 autoImplicit = false
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
+# LMLExplore's settings. The two long-file options must agree, or the linter asks for a `set_option`
+# in every short file.
 weak.linter.style.header = true
 weak.linter.style.longFile = 1500
 weak.linter.style.longFileDefValue = 1500
@@ -19,14 +21,18 @@ name = "LMLExplore"
 git = "https://github.com/LeanMachineLearning/LMLExplore"
 rev = "main"
 
+[[require]]
+name = "checkdecls"
+git = "https://github.com/PatrickMassot/checkdecls.git"
+
 [[lean_lib]]
 name = "BanditRate"
 
 # Comparator (https://github.com/leanprover/comparator) challenge and solution modules for the
-# results of formalization.yaml that this repository proves; see comparator/README.md. The
-# challenge modules redeclare project and LMLExplore names, so they are globs of a library with a
-# stub root, never imported by a library root. One "Challenge_<name>" entry per line of
-# comparator/targets.txt.
+# results of formalization.yaml that this repository proves; see comparator/README.md. One library
+# with a stub root: tools that import every library root (checkdecls) must not load the challenge
+# modules, which redeclare project and LMLExplore names, so those are globs, not roots. One
+# "Challenge_<name>" entry per line of comparator/targets.txt.
 [[lean_lib]]
 name = "Comparator"
 srcDir = "comparator"

@@ -1,7 +1,7 @@
 # Comparator setup
 
-Machine-checkable verification, with [leanprover/comparator](https://github.com/leanprover/comparator),
-that this repository proves the results of the paper that it states, without having to read or
+Machine-checkable verification, with comparator (Lean's `lake comparator`, formerly
+[leanprover/comparator](https://github.com/leanprover/comparator)), that this repository proves the results of the paper that it states, without having to read or
 trust the Lean development in `BanditRate/`.
 
 The challenges are the sixteen declarations of `BanditRate` that the paper cites, listed in

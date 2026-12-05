@@ -1,0 +1,27 @@
+% The web version of the blueprint, with the AMS packages and the blueprint package.
+
+\documentclass{report}
+
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+\usepackage[showmore, dep_graph,
+  thms=definition+lemma+proposition+theorem+corollary+example+counterexample+remark]{blueprint}
+\usepackage[capitalize, nameinlink]{cleveref}
+
+\input{macros/common}
+\input{macros/web}
+
+\home{https://RemyDegenne.github.io/bandit-rate}
+\github{https://github.com/RemyDegenne/bandit-rate}
+\dochome{https://RemyDegenne.github.io/bandit-rate/docs}
+
+\title{The optimal rates of sequential testing and bandit identification}
+\author{Rémy Degenne and Gaëtan Serré}
+
+\begin{document}
+\maketitle
+\input{content}
+
+\bibliographystyle{amsalpha}
+\bibliography{bib}
+\end{document}

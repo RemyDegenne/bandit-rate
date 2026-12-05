@@ -1,0 +1,11 @@
+In sequential testing with independent observations from an alternative $Q$ and a composite null $\mathcal{P}$, the classical constant is the smallest relative entropy $\mathrm{KL}_{\inf}(Q, \mathcal{P})$.
+The constants of best-arm identification are also built from it.
+That constant is the min-max value of a game between e-variables and null laws.
+Ram and Ramdas (2026) showed that the best growth rate of e-processes is instead the bipolar rate $d_\star(Q, \mathcal{P})$, which is the limit of the normalized max-min values of the same game.
+We show that beyond that growth rate, the max-min constants govern sequential statistics in two settings.
+For one stream of observations, the expected logarithm of any e-process at a stopping time $\tau$ with finite mean is at most $d_\star\,\mathbb{E}_Q[\tau]$, and $d_\star$ is the exponent of Stein's lemma for a composite null.
+When the statistician chooses which of $K$ sources to observe (bandit identification), the constant is the best rate $D^\star$ over designs that sample in fixed blocks.
+No adaptive sampling rule can beat that rate, which can be smaller than the constant $1/T^\star$ of bandit theory.
+A single algorithm attains it at all the instances of any dominated model on a countably generated space.
+In each setting, we give conditions under which the two constants are equal, and explicit models in which they differ.
+All the results of the main text are proved in Lean.

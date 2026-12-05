@@ -1,0 +1,46 @@
+\pdfoutput=1
+\documentclass[twoside,11pt]{article}
+\input{preamble}
+
+\ShortHeadings{The optimal rates of sequential testing and bandit identification}{Degenne and Serr\'e}
+
+\begin{document}
+
+\title{The optimal rates of sequential testing and bandit identification}
+\author{\name R\'emy Degenne \email remy.degenne@inria.fr \\
+       \name Ga\"etan Serr\'e \email gaetan.serre@inria.fr \\
+       \addr Univ. Lille, Inria, CNRS, Centrale Lille, UMR 9189-CRIStAL \\
+       Lille, France}
+\date{December 2026}
+\maketitle
+\thispagestyle{firstpage}
+
+\begin{abstract}%
+\input{sections/00-abstract}
+\end{abstract}
+
+\begin{keywords}
+  e-values, sequential testing, growth rate, best-arm identification, Lean
+\end{keywords}
+
+\tableofcontents
+
+\input{sections/01-introduction}
+\input{sections/02-setting}
+\input{sections/03-one-stream}
+\input{sections/04-value}
+\input{sections/05-universal}
+\input{sections/06-design}
+\input{sections/08-open}
+
+\appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{subappendix}
+\input{sections/09-borel-models}
+\input{sections/10-proofs}
+\input{appendix/A-lean}
+\input{appendix/B-hypotheses}
+
+\bibliography{references}
+
+\end{document}

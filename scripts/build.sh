@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Build the paper project, reusing Mathlib's and Tau Ceti's prebuilt files instead of compiling them.
 #
-# Usage: scripts/build.sh [lake build arguments]      e.g. scripts/build.sh BanditRate
+# Usage: scripts/build.sh [lake build arguments]      e.g. scripts/build.sh BanditRate --wfail
 #
-# Run it anywhere inside the repository: it acts on the Git checkout of the current directory.
+# Run it anywhere inside the repository; CI runs the copy of lml-paper-template from the project's
+# root, so the script acts on the Git checkout of the current directory, not on its own folder.
 # Adapted from LMLExplore's scripts/build.sh. Mathlib's files come from `lake exe cache get`. Tau
 # Ceti publishes its build outputs in a public Lake artifact cache; the script fetches the index
 # for the pinned Tau Ceti revision, and Lake downloads the modules the build needs. They match only

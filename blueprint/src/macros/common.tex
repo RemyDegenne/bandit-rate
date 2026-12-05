@@ -1,0 +1,48 @@
+% Macros and settings for both the pdf and the web version.
+
+% The theorem-like environments that appear in the dependency graph. They share the theorem
+% counter, numbered within chapters: each chapter of the blueprint has the number of its section of
+% the paper, so that the statements have the paper's numbers.
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{counterexample}[theorem]{Counterexample}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Notation: the macros of the paper's preamble that its statements use.
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\ba}{\mathrm{ba}}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\KLinf}{KL_{\inf}}
+\DeclareMathOperator{\kl}{kl}
+\DeclareMathOperator{\eff}{eff}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ber}{Ber}
+\DeclareMathOperator{\Alt}{Alt}

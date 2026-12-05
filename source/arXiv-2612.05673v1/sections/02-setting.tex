@@ -1,0 +1,230 @@
+\section{Setting and prior work}\label{sec:setting}
+
+In this section, we describe the setting and we recall the objects that we use from prior work.
+These are the e-variables and the numeraire, as in \citet{larsson2025numeraire} (\cref{sec:setting-evariables}), e-processes and sequential tests (\cref{sec:setting-time}), the bipolar rate $d_\star$ of \citet{ram2026optimal}, which is the first of the two constants of the thesis (\cref{sec:setting-rate}), and the model of adaptive sampling in which the characteristic time $T^\star$ of \citet{garivier2016optimal} is defined (\cref{sec:setting-design}).
+The objects that are new in this paper are defined in the sections that use them.
+As for all the statements of the paper, each definition has a link to its corresponding Lean declaration.
+
+\subsection{E-variables}\label{sec:setting-evariables}
+
+A \emph{null} $\cP$ is a nonempty set of probability measures on the measurable space $(\cX, \cA)$, and an \emph{alternative} is a probability measure $Q$.
+Some of our statements allow the members of a null to be finite measures, and those statements say so explicitly.
+
+\paragraph{Conventions.} E-variables take values in $[0, \infty]$.
+Arithmetic in $[0, \infty]$ follows the conventions $0 \cdot \infty = 0$, $x / \infty = 0$ for all $x$, $x / 0 = \infty$ for $x > 0$ and $0 / 0 = 0$.
+We set $\log 0 = -\infty$ and $\log \infty = \infty$.
+For a measurable $E \ge 0$, the expectation $\E_Q[\log E]$ is the integral of the positive part of $\log E$ minus the integral of its negative part, and it is equal to $-\infty$ when both integrals are infinite.
+The rates $d_\star$ and $\KLinf$ defined below can be infinite, and a bound such as $\E_Q[\log E_\tau] \le d_\star \, \E_Q[\tau]$ is read with the convention $0 \cdot \infty = 0$.
+These conventions are those of the Lean libraries, which work in $[0, \infty]$ and in the extended reals.
+
+\begin{definition}[E-variables]\label{defs-evariable}
+\lean{ProbabilityTheory.IsEVar}
+An \emph{e-variable} of $\cP$ is a measurable function $E : \cX \to [0, \infty]$ such that $\int E \, \dd P \le 1$ for all $P \in \cP$.
+We denote by $\cE(\cP)$ the set of the e-variables of $\cP$.
+\end{definition}
+
+A large value of an e-variable is evidence against the null.
+Indeed, by Markov's inequality, $P(E \ge 1/\alpha) \le \alpha$ for all $P \in \cP$.
+The definition of e-variables involves the null only through the integrals under its members.
+
+\begin{definition}[Effective null]\label{defs-effective}
+\lean{ProbabilityTheory.effectiveSet}
+The \emph{effective null} $\eff(\cP)$ is the set of the measures $\mu$ on $(\cX, \cA)$ such that $\int E \, \dd \mu \le 1$ for all $E \in \cE(\cP)$.
+\end{definition}
+
+The effective null contains $\cP$, its members have mass at most one, and it has the same e-variables as $\cP$ \citep{larsson2025numeraire}.
+It can contain measures with mass less than one, and the closures of \cref{sec:value} are made of such measures.
+
+\begin{definition}[Divergences]\label{defs-divergence}
+\lean{ProbabilityTheory.klIntegral, ProbabilityTheory.klInf}
+For finite measures $\mu$ and $\nu$ on $(\cX, \cA)$, the relative entropy is $\KL(\mu, \nu) = \int \log(\dd \mu / \dd \nu) \, \dd \mu$ if $\mu \ll \nu$, and $\infty$ otherwise.
+The negative part of the integrand is integrable, hence $\KL(\mu, \nu) \in (-\infty, \infty]$.
+The \emph{smallest relative entropy} from a probability measure $Q$ to $\cP$ is
+
+\[
+  \KLinf(Q, \cP) = \inf_{P \in \cP} \KL(Q, P) \in [0, \infty].
+\]
+For $p, q \in [0, 1]$, we write $\kl(p, q) = p \log(p / q) + (1 - p) \log((1 - p) / (1 - q))$ for the relative entropy between Bernoulli laws.
+\end{definition}
+
+For probability measures, $\KL$ is the usual relative entropy.
+For a probability measure $Q$, we have $\KL(Q, \nu) \ge \log(1/\nu(\cX)) \ge 0$ when $\nu$ has mass at most one, while $\KL(Q, \nu)$ can be negative when $\nu$ has mass above one.
+We use the relative entropy with a second argument of mass below one in several places: in the reverse information projection below, and in the closures of the null in \cref{sec:value}.
+
+The smallest relative entropy $\KLinf$ is the classical constant of the thesis.
+Against a single law $P$, the likelihood ratio is the best e-variable, and its expected logarithm is $\KL(Q, P)$.
+The lower bounds of the literature on composite nulls and on bandits are also written with $\KLinf$.
+For a composite null, the best e-variable is the numeraire.
+
+\begin{definition}[Numeraire]\label{defs-numeraire}
+\lean{ProbabilityTheory.IsNumeraire, ProbabilityTheory.numeraire, ProbabilityTheory.ripr}
+A \emph{numeraire} of $\cP$ against $Q$ is an e-variable $E^\star \in \cE(\cP)$ such that
+\[
+  \int \frac{F}{E^\star} \, \dd Q \le Q\{0 < E^\star < \infty\} \qquad \text{for every } F \in \cE(\cP).
+\]
+The \emph{reverse information projection} of $Q$ on $\cP$ is the measure $\mu^\star = Q / E^\star$, which has density $1 / E^\star$ with respect to $Q$.
+\end{definition}
+
+The definition of \citet{larsson2025numeraire} might look different: they have 1 at the r.h.s.\ of the inequality instead of $Q\{0 < E^\star < \infty\}$.
+The difference is only due to different conventions about the value of $\infty/\infty$.
+\citet{larsson2025numeraire} showed that a numeraire exists for all nulls and alternatives, that it is unique $Q$-almost surely, that it maximizes $\E_Q[\log E]$ over $E \in \cE(\cP)$, and that $\mu^\star$ belongs to $\eff(\cP)$.
+As a consequence, the best expected logarithm of an e-variable is attained, and it is equal to $\KL(Q, \mu^\star) = \min_{\mu \in \eff(\cP)} \KL(Q, \mu)$.
+These results are formalized in Statlib.
+
+\subsection{Sequential tests}\label{sec:setting-time}
+
+\begin{definition}[Stopping times and e-processes]\label{defs-eprocess}
+\lean{ProbabilityTheory.IsEProcess, ProbabilityTheory.IsTestSupermartingale}
+Let $(\Omega, \cF)$ be a measurable space and $(\cF_n)_{n \ge 0}$ a filtration, that is, an increasing sequence of sub-$\sigma$-algebras of $\cF$.
+We say that a process $(E_n)_{n \ge 0}$ is \emph{adapted} if $E_n$ is $\cF_n$-measurable for all $n$.
+A \emph{stopping time} is a map $\tau : \Omega \to \N \cup \{\infty\}$ such that $\{\tau \le n\} \in \cF_n$ for all $n \ge 0$.
+An \emph{e-process} for a set $\cP$ of probability measures on $(\Omega, \cF)$ is an adapted process $(E_n)_{n \ge 0}$ with values in $[0, \infty]$ such that $\E_P[E_\tau] \le 1$ for all $P \in \cP$ and all finite stopping times $\tau$.
+A \emph{test supermartingale} for $\cP$ is an adapted process with values in $[0, \infty]$ which, under any $P \in \cP$, is a supermartingale with $\E_P[E_0] \le 1$.
+\end{definition}
+
+The Lean definition of an e-process requires the inequality for bounded stopping times.
+The inequality for finite stopping times then follows by Fatou's lemma (\leanitem{ProbabilityTheory.IsEProcess.isEVar_stoppedValue}).
+By optional stopping, any test supermartingale is an e-process, but the converse is false.
+An e-process is an e-variable at any data-dependent time, and this is what makes it a sequential test.
+Indeed, stopping the first time $E_n \ge 1/\alpha$ gives a test of level $\alpha$.
+
+The Lean formalization uses the following remark several times.
+Equip $\N \times \Omega$ with the optional $\sigma$-algebra, whose measurable sets are the sets $B$ such that $\{\omega : (n, \omega) \in B\} \in \cF_n$ for all $n$.
+For $P \in \cP$ and a finite stopping time $\tau$, let $P^\tau$ be the image of $P$ by $\omega \mapsto (\tau(\omega), \omega)$.
+Then $E$ is an e-process for $\cP$ if and only if $(n, \omega) \mapsto E_n(\omega)$ is an e-variable for the null $\{P^\tau : P \in \cP,\ \tau \text{ a finite stopping time}\}$ (\citealt[Section~3]{koolen2022logoptimal}; \citealt[Sections~3 and S2.1]{corenflos2026iterated}).
+Indeed, the measurable functions for that $\sigma$-algebra are the adapted processes, and $\int E \, \dd P^\tau = \E_P[E_\tau]$.
+For example, the existence of an e-process that maximizes $\E_Q[\log E_\sigma]$, for a given $Q$ and a given finite stopping time $\sigma$, follows from the existence of a numeraire of that null against $Q^\sigma$.
+
+\begin{definition}[Samples and i.i.d.\ nulls]\label{defs-iid}
+\lean{ProbabilityTheory.sampleNull, ProbabilityTheory.iidNull}
+For a probability measure $P$, we denote by $P^{\otimes n}$ the law on $\cX^n$ of $n$ independent observations from $P$, and by $P^{\otimes \N}$ the law on $\cX^{\N}$ of an infinite i.i.d.\ sequence.
+The null of an i.i.d.\ sample of size $n$ is $\cP^{\otimes n} = \{P^{\otimes n} : P \in \cP\}$, and the \emph{i.i.d.\ null} of $\cP$ is $\{P^{\otimes \N} : P \in \cP\}$, a null on $\cX^{\N}$ with the filtration of the observations.
+\end{definition}
+
+The null $\cP^{\otimes n}$ is not the set of all products of members of $\cP$, and it is not convex.
+Under that null, Nature chooses one law at time zero and then keeps it.
+The fact that Nature keeps the same law is the reason why the rate of \cref{sec:setting-rate} can differ from the relative entropy.
+
+In \cref{sec:one-stream,sec:value,sec:universal}, the observations $X_1, X_2, \dots$ are the coordinates of $\cX^{\N}$ and $\cF_n = \sigma(X_1, \dots, X_n)$.
+The null of the sequence is the i.i.d.\ null of $\cP$, and the expectations $\E_Q$ are under $Q^{\otimes \N}$.
+
+\begin{definition}[Sequential test]\label{power-one-test}
+\lean{ProbabilityTheory.IsLevelStoppingTime}
+A \emph{sequential test} is a stopping time $\tau$ of $(\cF_n)$.
+The test rejects the null when it stops, and it has \emph{level} $\alpha$ if $\sup_{P \in \cP} P^{\otimes \N}(\tau < \infty) \le \alpha$.
+\end{definition}
+
+\begin{definition}[P-variable]\label{calibration-pvariable}
+\lean{ProbabilityTheory.IsPVar}
+A \emph{p-variable} of $\cP$ is a measurable function $p : \cX \to [0, \infty]$ such that $P(p \le u) \le u$ for all $P \in \cP$ and all $u \in [0, \infty]$.
+\end{definition}
+
+For a null of probability measures, only the levels $u \in (0, 1)$ matter in that definition.
+By Markov's inequality, the inverse $1/E$ of an e-variable is a p-variable.
+
+\subsection{The bipolar rate}\label{sec:setting-rate}
+
+We now ask how fast the evidence against the i.i.d.\ null can grow under $Q$.
+With a number $n$ of observations fixed in advance, the best that an e-variable can achieve is the following value.
+\citet{ram2026optimal} took its growth per observation as the optimal growth rate of e-processes.
+
+\begin{definition}[The value of $n$ observations]\label{rate-an}
+\lean{ProbabilityTheory.maxLogGrowth}
+For $n \ge 0$,
+\[
+  a_n(Q, \cP) = \sup\bigl\{\E_{Q^{\otimes n}}[\log E] : E \in \cE(\cP^{\otimes n})\bigr\} \in [0, \infty].
+\]
+\end{definition}
+
+Since the constant $1$ is an e-variable, we have $a_n \ge 0$.
+A larger null has fewer e-variables, hence $a_n$ decreases when $\cP$ grows.
+By the results quoted after \cref{defs-numeraire}, the supremum is attained by the numeraire $E^\star_n$ of $\cP^{\otimes n}$ against $Q^{\otimes n}$, and $a_n$ is the smallest value of $\KL(Q^{\otimes n}, \mu)$ over the effective null of $\cP^{\otimes n}$.
+That effective null contains the mixtures $\int P^{\otimes n} \, \pi(\dd P)$, which are not product laws.
+This is why $a_n$ is not equal to $n \, a_1$ in general.
+
+\begin{remark}[{Superadditivity; \citealt[Lemma~3.2]{ram2026optimal}}]\label{rate-superadditive}
+\lean{ProbabilityTheory.maxLogGrowth_add_le, ProbabilityTheory.tendsto_maxLogGrowth_div_bipolarRate}
+For all $m, n \ge 0$, $a_{m+n}(Q, \cP) \ge a_m(Q, \cP) + a_n(Q, \cP)$.
+Indeed, if $E \in \cE(\cP^{\otimes m})$ and $F \in \cE(\cP^{\otimes n})$, then $(x, y) \mapsto E(x) F(y)$ is an e-variable of $\cP^{\otimes(m+n)}$, since the two blocks are independent under $P^{\otimes(m+n)}$.
+Its expected logarithm under $Q^{\otimes(m+n)}$ is the sum of the two expected logarithms.
+By Fekete's lemma (which holds in $[0, \infty]$), the sequence $a_n(Q, \cP)/n$ converges to its supremum over $n \ge 1$.
+\end{remark}
+
+\begin{definition}[{The bipolar rate; \citealt[Section~3]{ram2026optimal}}]\label{rate-d}
+\lean{ProbabilityTheory.bipolarRate}
+The \emph{bipolar rate} of $Q$ against $\cP$ is
+\[
+  d_\star(Q, \cP) = \sup_{n \ge 1} \frac{a_n(Q, \cP)}{n} \in [0, \infty].
+\]
+\end{definition}
+
+The name and the notation are those of \citet{ram2026optimal}.
+They denote by $(\cP^{\otimes n})^{\circ\circ}$ (the bipolar) the set of the probability measures in the effective null of $\cP^{\otimes n}$.
+We also say \emph{the rate} for short.
+The supremum in the definition is a limit, and $a_1 \le d_\star \le \KLinf$ (\cref{rate-superadditive,rate-chain}).
+\citet{ram2026optimal} showed that the best growth rate of e-processes is $d_\star$, rather than $\KLinf$.
+We show in \cref{sec:one-stream} that it is also the constant of several other quantitative questions about the stream.
+In \cref{sec:value}, we interpret $d_\star$ and $\KLinf$ as the max--min and min--max values of a single game.
+
+\subsection{Sampling by design and identification}\label{sec:setting-design}
+
+In \cref{sec:design}, the statistician chooses at each time which of $K$ sources to observe, as in a bandit problem.
+
+\begin{definition}[Instances, tables and algorithms]\label{design-setting}
+\lean{Bandits.ArrayModel.arrayMeasure, ProbabilityTheory.arrayLaw, Bandits.ArrayModel.IsStoppedVar}
+There are $K \ge 1$ \emph{arms} $a \in \{1, \dots, K\}$, and the observations of all the arms take values in a measurable space $\cX$.
+An \emph{instance} is a family $\lambda = (\lambda_a)_{a \le K}$ of probability measures on $\cX$.
+
+\emph{Tables.} The sample space carries random variables $X_{a,i}$ with values in $\cX$, for all arms $a$ and all $i \ge 1$, and \emph{seeds} $U_1, U_2, \dots$ with values in a measurable space $\cU$.
+Under the law $\Prob_\lambda$ of the instance $\lambda$, all these variables are independent, $X_{a,i}$ has law $\lambda_a$, and all the seeds have the same law, which does not depend on $\lambda$.
+For $n \in \N^K$, we write $\lvert n \rvert = \sum_a n_a$.
+The \emph{table of size $n$} is the family of the $X_{a,i}$ with $i \le n_a$, and $\cT_n$ is the $\sigma$-algebra that it generates.
+
+\emph{Algorithms.} For $t \ge 0$, an algorithm chooses the arm $A_{t+1}$ as a measurable function of the seed $U_1$ and of the history $(A_1, Z_1, \dots, A_t, Z_t)$.
+Here $N_a(t)$ is the number of $s \le t$ such that $A_s = a$, and $Z_t = X_{A_t, N_{A_t}(t)}$.
+That is, the observation at time $t$ is the first entry of the row of $A_t$ that has not yet been read.
+We denote by $\cH_t$ the $\sigma$-algebra generated by $U_1$ and the history up to time $t$.
+In this setting, a \emph{stopping time} is a stopping time $\tau$ of $(\cH_t)_{t \ge 0}$, and $N(\tau) = (N_a(\tau))_a$ is the vector of the numbers of pulls, which sums to $\tau$ when $\tau$ is finite.
+\end{definition}
+
+We do not assume any structure on a set of instances.
+In particular, products of arm models and models with constraints between the arms are both covered.
+The law of the history is that of the usual sequential description of a bandit, in which an observation with law $\lambda_{A_t}$ is drawn at time $t$.
+The table adds two features that we use in the proofs.
+First, at any time, the entries read so far form the table of size $N(t)$, which consists of an initial segment of each row.
+Second, the seeds $U_2, U_3, \dots$ are not seen by the algorithm, and we use them to run it again.
+
+For a nonempty set $\Lambda$ of instances and an algorithm with a stopping time $\tau$, an \emph{e-variable at $\tau$ for $\Lambda$} is an $\cH_\tau$-measurable random variable $Y$ with values in $[0, \infty]$ such that $\E_\lambda[Y\,\ind\{\tau < \infty\}] \le 1$ for every $\lambda \in \Lambda$.
+The set $\Lambda$ plays the role of the null, and an instance $\mu$ plays the role of the alternative.
+
+An algorithm identifies the instance up to an answer.
+The classical constant of identification is the characteristic time.
+
+\begin{definition}[Models, $\delta$-correct algorithms, the entropy constant]\label{design-correct}
+\lean{LMLExplore.Identification.IdentTask.alt, LMLExplore.Identification.IdentTask.answerValue, LMLExplore.Identification.IdentTask.charTime, LMLExplore.Identification.IdentTask.IsDeltaCorrectOnStop}
+A \emph{model} is a set $\cM$ of instances, together with a countable set $\cI$ of answers (all its subsets being measurable) and a map $i^\star : \cM \to \cI$ that gives the correct answer of each instance.
+For $j \in \cI$ and $\mu \in \cM$, the alternatives are
+\[
+  \Alt_j = \{\lambda \in \cM : i^\star(\lambda) \ne j\}, \qquad \Alt(\mu) = \Alt_{i^\star(\mu)}.
+\]
+Consider an algorithm with a stopping time $\tau$ and an $\cH_\tau$-measurable \emph{recommendation} $\hat\imath$ with values in $\cI$.
+That algorithm is \emph{$\delta$-correct} on $\cM$ if
+\[
+  \Prob_\lambda\bigl(\tau < \infty,\ \hat\imath \ne i^\star(\lambda)\bigr) \le \delta
+  \qquad \text{for every } \lambda \in \cM.
+\]
+Let $\Delta_K$ be the set of the probability vectors on the arms.
+With the convention $0 \cdot \infty = 0$, the \emph{entropy constant} of an instance $\mu$ and a set $\Lambda$ of instances, and the characteristic time $T^\star(\mu) \in [0, \infty]$ of $\mu \in \cM$, are defined by
+\[
+  v(\mu, \Lambda) = \sup_{w \in \Delta_K}\ \inf_{\lambda \in \Lambda}\ \sum_a w_a\,\KL(\mu_a, \lambda_a)
+  \in [0, \infty], \qquad
+  \frac{1}{T^\star(\mu)} = v\bigl(\mu, \Alt(\mu)\bigr).
+\]
+\end{definition}
+
+The max--min game behind $T^\star(\mu)$, between the experiments and the alternatives, appears in \citet{chernoff1959sequential}, for finitely many states of nature.
+The characteristic time and its lower bound for bandits are those of \citet[Section~2.1]{garivier2016optimal}, in one-parameter exponential families.
+Our notion of correctness does not require the algorithm to stop.
+In contrast, the $\delta$-PAC strategies of \citet{garivier2016optimal} also stop almost surely on every instance of the model.
+For each allocation $w$, the infimum in $v(\mu, \Lambda)$ is the growth of the best e-variable, computed for one alternative at a time.
+The entropy constant $v$ is thus a min--max value, like $\KLinf$, and in \cref{sec:design} we replace it by a max--min value.

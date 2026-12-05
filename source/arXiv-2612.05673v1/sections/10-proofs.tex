@@ -1,0 +1,1019 @@
+\section{Proofs}\label{app:proofs}
+
+In this appendix, we give complete proofs of the theorems that have a proof idea in the main text.
+All these theorems are also proved in Lean (\cref{app:lean}), and the proofs below have the same structure as the Lean proofs.
+
+\subsection{One stream of observations}
+
+We use the notation of \cref{sec:setting-time,sec:setting-rate}, and we write $d_\star$ for $d_\star(Q, \cP)$.
+For $P \in \cP \cup \{Q\}$, we write $\E_P$ for the expectation under $P^{\otimes \N}$, and, unless stated otherwise, ``almost surely'' means $Q^{\otimes \N}$-almost surely.
+We denote by $\theta$ the shift of $\cX^{\N}$, that is, $\theta(x_1, x_2, \dots) = (x_2, x_3, \dots)$, and by $\theta^t$ its $t$-th iterate.
+Under $P^{\otimes \N}$ and for $t \ge 0$, the sequence $\theta^t X$ is independent of $(X_1, \dots, X_t)$ and has law $P^{\otimes \N}$.
+In particular, the shift preserves $Q^{\otimes \N}$.
+We use several times that $a_N \le N d_\star$ for all $N \ge 1$, by the definition of $d_\star$ as a supremum (\cref{rate-d}).
+
+To prove the Wald inequality, we stop the e-process at a bounded time, and we restart that round on the observations that it has not read.
+We then compare the result with the e-variables of a fixed number of observations.
+
+\begin{proof}[Proof of \cref{rate-wald}]
+Let $B = d_\star \, \E_Q[\tau]$, with the convention $0 \cdot \infty = 0$.
+If $B = \infty$, there is nothing to prove, and we assume that $B < \infty$.
+Since $\E_Q[\tau] < \infty$, the time $\tau$ is finite almost surely.
+In Steps 1 to 4, we bound the expected logarithm of an e-variable at the bounded stopping time $\tau \wedge k$, and in Step 5 we let $k \to \infty$.
+
+\emph{Step 1: a bounded round.}
+We fix $k \ge 1$, $\delta \in (0, 1)$ and $c \in \R$, and we let
+\[
+  \sigma = \tau \wedge k, \qquad V = (1 - \delta) \, W_\tau \ind\{\tau \le k\} + \delta.
+\]
+The variable $V$ is $\cF_\sigma$-measurable, that is, $V \ind\{\sigma = t\}$ is a function of $X_1, \dots, X_t$ for all $t \le k$.
+Since $W_\tau \ind\{\tau \le k\} \le W_\sigma$ and $\sigma$ is a bounded stopping time, we have $\E_P[V] \le (1 - \delta) \E_P[W_\sigma] + \delta \le 1$ for all $P \in \cP$.
+Furthermore, $V \ge \delta$, hence $(\log V) \wedge c$ takes values in $[-C, C]$, where $C = \max(\lvert \log \delta \rvert, \lvert c \rvert)$.
+We write $x = \E_Q[\sigma]$, which is at most $\E_Q[\tau]$, and $\ell = \E_Q[(\log V) \wedge c]$.
+We show in Steps 2 to 4 that $\ell \le d_\star x$.
+
+\emph{Step 2: restarted rounds.}
+We restart the round on the observations that the earlier rounds have not read.
+Let $T_0 = 0$ and, for $j \ge 0$,
+\[
+  \sigma_j = \sigma(\theta^{T_j} X), \qquad V_j = V(\theta^{T_j} X), \qquad T_{j+1} = T_j + \sigma_j.
+\]
+By induction on $j$, the time $T_j$ is a stopping time such that $T_j \le j k$, and the variables $\sigma_i$ and $V_i$ for $i < j$ are $\cF_{T_j}$-measurable.
+We use the strong Markov property of the i.i.d.\ sequence in the following form.
+Let $T$ be a bounded stopping time, let $A \ge 0$ be an $\cF_T$-measurable variable, and let $g \ge 0$ be a measurable function on $\cX^{\N}$.
+For $P \in \cP \cup \{Q\}$ and for all $t$, the variable $A \ind\{T = t\}$ is a function of $X_1, \dots, X_t$, hence it is independent of $\theta^t X$ under $P^{\otimes \N}$, and
+\[
+  \E_P\bigl[A \, g(\theta^T X)\bigr]
+  = \sum_{t} \E_P\bigl[A \ind\{T = t\} \, g(\theta^t X)\bigr]
+  = \E_P[A] \, \E_P[g(X)].
+\]
+We apply that identity with $T = T_j$, $A = \prod_{i < j} V_i$ and $g = V$.
+By induction on $m$, we obtain $\E_P\bigl[\prod_{i < m} V_i\bigr] \le 1$ for all $P \in \cP$ and all $m \ge 0$.
+Under $Q$, we apply it with $A$ a bounded nonnegative function of $(\sigma_i, V_i)_{i < j}$ and $g$ a bounded nonnegative function of $(\sigma, V)$.
+We obtain that the pairs $(\sigma_j, V_j)$ for $j \ge 0$ are independent, and that they all have the law of $(\sigma, V)$ under $Q^{\otimes \N}$.
+
+\emph{Step 3: an e-variable of $N$ observations.}
+For $m \ge 1$ and $N \ge 0$, let
+\[
+  Z = \frac12 + \frac12 \ind\{T_m \le N\} \prod_{i < m} V_i.
+\]
+Since the product is $\cF_{T_m}$-measurable, the variable $Z$ is $\cF_N$-measurable.
+Hence $Z = Z_N(X_1, \dots, X_N)$ for a measurable function $Z_N$ on $\cX^N$.
+By Step 2, $\E_{P^{\otimes N}}[Z_N] = \E_P[Z] \le 1$ for all $P \in \cP$.
+Hence $Z_N$ is an e-variable of $\cP^{\otimes N}$, and $\E_Q[\log Z] \le a_N$.
+On the other hand, we have $Z \ge \frac12 \prod_{i < m} V_i$ on the event $\{T_m \le N\}$, and $Z = \frac12$ elsewhere.
+Since $(\log V_i) \wedge c$ is at most $\log V_i$ and at most $C$, we obtain
+\[
+  \log Z \ge -\log 2 + \sum_{i < m} (\log V_i) \wedge c - m C \ind\{T_m > N\}.
+\]
+We take expectations under $Q$, and Step 2 gives
+\[
+  a_N \ge m \ell - \log 2 - m C \, Q^{\otimes \N}(T_m > N).
+\]
+
+\emph{Step 4: Chebyshev's inequality.}
+We fix $\varepsilon > 0$.
+If $x = 0$, then $\sigma = 0$ almost surely, and we let $N_m = 0$.
+Otherwise, we let $N_m = \lceil m (x + \varepsilon) \rceil$.
+The time $T_m$ is the sum of the $m$ independent copies $\sigma_0, \dots, \sigma_{m-1}$ of $\sigma$, which takes values in $[0, k]$.
+Hence $\E_Q[T_m] = m x$ and $\Var_Q(T_m) = m \Var_Q(\sigma) \le m k^2$.
+If $x > 0$, Chebyshev's inequality gives
+\[
+  Q^{\otimes \N}(T_m > N_m) \le Q^{\otimes \N}(T_m - m x > m \varepsilon) \le \frac{k^2}{m \varepsilon^2}.
+\]
+If $x = 0$, then $T_m = 0$ almost surely, and $Q^{\otimes \N}(T_m > N_m) = 0$.
+With Step 3, we obtain in both cases that $m \ell - \log 2 - C k^2 / \varepsilon^2 \le a_{N_m}$.
+If $x = 0$, then $a_{N_m} = a_0 = 0$, since the e-variables of $\cP^{\otimes 0}$ are the constants at most $1$.
+If $x > 0$, then $a_{N_m} \le N_m d_\star \le (m (x + \varepsilon) + 1) d_\star$.
+We divide by $m$ and let $m \to \infty$.
+We obtain $\ell \le 0$ if $x = 0$, and $\ell \le (x + \varepsilon) d_\star$ if $x > 0$.
+Letting $\varepsilon \to 0$, we obtain $\ell \le d_\star x$ in both cases, and thus $\ell \le B$.
+
+\emph{Step 5: the limits in $k$, $\delta$ and $c$.}
+We now write $V^{(k)}$ for the variable $V$ of Step 1, and we have shown that $\E_Q[(\log V^{(k)}) \wedge c] \le B$ for all $k \ge 1$.
+Since $\tau$ is finite almost surely, we have $V^{(k)} = (1 - \delta) W_\tau + \delta$ for all $k \ge \tau$.
+The variables $(\log V^{(k)}) \wedge c$ take values in $[-C, C]$, and the dominated convergence theorem gives
+\[
+  \E_Q\bigl[(\log((1 - \delta) W_\tau + \delta)) \wedge c\bigr] \le B.
+\]
+Since $(1 - \delta) W_\tau + \delta \ge (1 - \delta) W_\tau$ and $\log(1 - \delta) < 0$, we have
+\[
+  (\log W_\tau) \wedge c \le \bigl(\log((1 - \delta) W_\tau + \delta)\bigr) \wedge c - \log(1 - \delta).
+\]
+The variable $(\log W_\tau) \wedge c$ is at most $c$, hence its expectation is defined in $[-\infty, c]$, and we obtain $\E_Q[(\log W_\tau) \wedge c] \le B - \log(1 - \delta)$.
+We let $\delta \to 0$, and we obtain $\E_Q[(\log W_\tau) \wedge c] \le B$ for all $c \in \R$.
+If the negative part of $\log W_\tau$ is not integrable, then $\E_Q[\log W_\tau] = -\infty$ and the inequality holds.
+Otherwise, as $c \to \infty$, the variables $(\log W_\tau) \wedge c$ increase to $\log W_\tau$, and they are bounded from below by $-(\log W_\tau)^-$ for $c \ge 0$.
+By monotone convergence, $\E_Q[\log W_\tau] \le B = d_\star \, \E_Q[\tau]$.
+The argument uses the hypothesis $\E_Q[\tau] < \infty$ only through the fact that $\tau$ is finite almost surely.
+\end{proof}
+
+We first prove \cref{rate-as-upper}, with a covering argument and the ergodicity of the shift.
+We then deduce \cref{rate-as-numeraire} from it, and we compare the numeraires with products over blocks for the lower bound.
+
+\begin{proof}[Proof of \cref{rate-as-upper}]
+If $d_\star = \infty$, there is nothing to prove, and we assume that $d_\star < \infty$.
+
+\emph{Step 1: the covering argument.}
+We first prove the following claim.
+For all $n \ge 1$, let $G_n$ be an e-variable of $\cP^{\otimes n}$, and let $L'$ be a real number such that, almost surely, $G_n(X_1, \dots, X_n) \ge e^{n L'}$ for infinitely many $n$.
+Then $L' \le d_\star$.
+
+Since $d_\star \ge 0$, we can assume that $L' > 0$.
+We fix $\varepsilon \in (0, L']$ and an integer $k_0 \ge 1$ such that $\log(k(k+1)) \le \varepsilon k$ for all $k \ge k_0$.
+For $k \ge 1$, let $w_k = 1/(k(k+1))$, which satisfy $\sum_{k \ge 1} w_k = 1$.
+We define functions $V_N$ on $\cX^N$ by $V_0 = 1$ and, for $N \ge 1$,
+\[
+  V_N(x_1, \dots, x_N) = \frac12 V_{N-1}(x_2, \dots, x_N) + \frac12 \sum_{k=1}^{N} w_k \, G_k(x_1, \dots, x_k) \, V_{N-k}(x_{k+1}, \dots, x_N).
+\]
+At the first position, $V_N$ mixes skipping one observation and taking a block of length $k$, and it continues on the remaining observations.
+By induction on $N$, $V_N$ is an e-variable of $\cP^{\otimes N}$.
+Indeed, under $P^{\otimes N}$, the first $k$ observations are independent of the others, and the induction hypothesis gives $\E_{P^{\otimes N}}[V_N] \le \frac12 + \frac12 \sum_{k \ge 1} w_k = 1$.
+As a consequence, $\E_{Q^{\otimes N}}[\log V_N] \le a_N \le N d_\star$ for all $N \ge 1$.
+Since $V_N \ge \frac12 V_{N-1}(x_2, \dots, x_N)$, we also have $V_N \ge 2^{-N}$ by induction.
+
+We now bound $V_N$ from below along the sample.
+For $K \ge k_0$, let $\Gamma_K$ be the set of the sequences $x \in \cX^{\N}$ such that $G_k(x_1, \dots, x_k) \ge e^{k L'}$ for some $k$ with $k_0 \le k \le K$.
+For $x \in \cX^{\N}$, let $S_N(x)$ be the number of $s < N$ such that $\theta^s x \notin \Gamma_K$.
+We show by induction on $N$ that, for all $x \in \cX^{\N}$,
+\[
+  \log V_N(x_1, \dots, x_N) \ge (L' - \varepsilon)\bigl(N - K - S_N(x)\bigr) - \Bigl(\frac{N}{k_0} + K + S_N(x)\Bigr) \log 2.
+\]
+If $N \le K$, the right-hand side is at most $-K \log 2 \le -N \log 2$, and the bound follows from $V_N \ge 2^{-N}$.
+Let $N > K$.
+If $x \in \Gamma_K$, we take $k$ as in the definition of $\Gamma_K$, and we note that $k \le K < N$.
+Since $\log w_k \ge -\varepsilon k$ and $G_k(x_1, \dots, x_k) \ge e^{k L'}$, the term of the block of length $k$ in the definition of $V_N$ gives
+\[
+  \log V_N(x_1, \dots, x_N) \ge -\log 2 + k (L' - \varepsilon) + \log V_{N-k}(x_{k+1}, \dots, x_N).
+\]
+The bound then follows from the induction hypothesis at $\theta^k x$, since $S_{N-k}(\theta^k x) \le S_N(x)$, $L' - \varepsilon \ge 0$ and $k / k_0 \ge 1$.
+If $x \notin \Gamma_K$, the first term in the definition of $V_N$ gives $\log V_N(x_1, \dots, x_N) \ge -\log 2 + \log V_{N-1}(x_2, \dots, x_N)$.
+The bound then follows from the induction hypothesis at $\theta x$, since $S_N(x) = S_{N-1}(\theta x) + 1$.
+
+We now take expectations.
+Since the shift preserves $Q^{\otimes \N}$, we have $\E_Q[S_N(X)] = N q_K$, where $q_K = Q^{\otimes \N}(X \notin \Gamma_K)$.
+We integrate the last bound under $Q$, and we use $\E_{Q^{\otimes N}}[\log V_N] \le N d_\star$.
+We obtain
+\[
+  N d_\star \ge (L' - \varepsilon)(N - K - N q_K) - \Bigl(\frac{N}{k_0} + K + N q_K\Bigr) \log 2.
+\]
+We divide by $N$ and let $N \to \infty$, which gives $d_\star \ge (L' - \varepsilon)(1 - q_K) - (1/k_0 + q_K) \log 2$.
+As $K \to \infty$, the events $\{X \notin \Gamma_K\}$ decrease to the event that $G_k(X_1, \dots, X_k) < e^{k L'}$ for all $k \ge k_0$.
+That event has probability zero by assumption, hence $q_K \to 0$, and $d_\star \ge L' - \varepsilon - (\log 2)/k_0$.
+Since $k_0$ can be taken arbitrarily large and then $\varepsilon$ arbitrarily small, we obtain $L' \le d_\star$, which proves the claim.
+
+\emph{Step 2: the zero-one law.}
+Let $L > d_\star$ be real.
+Let $B$ be the event that $M_n(X_1, \dots, X_n) \ge e^{n L}$ for infinitely many $n$.
+We show that $Q^{\otimes \N}(B) = 0$.
+Let $U = \bigcup_{s \ge 0} \theta^{-s}(B)$ be the event that $\theta^s X \in B$ for some $s \ge 0$.
+Then $\theta^{-1}(U) \subseteq U$, and the two events have the same probability since the shift preserves $Q^{\otimes \N}$.
+Hence they are equal up to a null set.
+The shift is ergodic under the i.i.d.\ law $Q^{\otimes \N}$, hence $Q^{\otimes \N}(U) \in \{0, 1\}$.
+If $Q^{\otimes \N}(U) = 0$, then $Q^{\otimes \N}(B) = 0$ since $B \subseteq U$.
+We suppose that $Q^{\otimes \N}(U) = 1$, and we derive a contradiction.
+Let $L' = (d_\star + L)/2$, and for $n \ge 1$, let
+\[
+  G_n(x_1, \dots, x_n) = \sum_{s < n} 2^{-(s+1)} M_{n-s}(x_{s+1}, \dots, x_n)
+\]
+be the mixture over $s$ of the e-variables $M_{n-s}$ read on the observations after the first $s$.
+Since $\sum_{s \ge 0} 2^{-(s+1)} = 1$, the function $G_n$ is an e-variable of $\cP^{\otimes n}$.
+Let $s \ge 0$.
+On the event $\theta^{-s}(B)$, we have $M_m(X_{s+1}, \dots, X_{s+m}) \ge e^{m L}$ for infinitely many $m$, and for such $m$,
+\[
+  G_{s+m}(X_1, \dots, X_{s+m}) \ge 2^{-(s+1)} e^{m L}.
+\]
+Since $L > L'$, the right-hand side is at least $e^{(s+m) L'}$ for all large $m$.
+Hence, almost surely, $G_n(X_1, \dots, X_n) \ge e^{n L'}$ for infinitely many $n$, and Step 1 gives $L' \le d_\star$.
+This contradicts $L' > d_\star$, and we obtain $Q^{\otimes \N}(B) = 0$.
+As a consequence, almost surely, $\frac1n \log M_n(X_1, \dots, X_n) < L$ for all large $n$.
+Taking $L$ in a sequence that decreases to $d_\star$, we obtain the theorem.
+
+\emph{Step 3: e-processes.}
+For an e-process $W$ for the i.i.d.\ null, $W_n$ is $\cF_n$-measurable, hence $W_n = M_n(X_1, \dots, X_n)$ for a measurable function $M_n$ on $\cX^n$.
+Since $\E_{P^{\otimes n}}[M_n] = \E_P[W_n] \le 1$ for all $P \in \cP$, the function $M_n$ is an e-variable of $\cP^{\otimes n}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{rate-as-numeraire}]
+For $n \ge 1$, let $\Lambda_n = \log E^\star_n(X_1, \dots, X_n)$.
+Since $E^\star_n$ is an e-variable of $\cP^{\otimes n}$, \cref{rate-as-upper} gives $\limsup_n \Lambda_n / n \le d_\star$ almost surely.
+It remains to show that $\liminf_n \Lambda_n / n \ge d_\star$ almost surely.
+
+\emph{Step 1: comparison with the numeraire.}
+For all $n \ge 1$, let $G_n$ be an e-variable of $\cP^{\otimes n}$, and let $\varepsilon > 0$.
+We show that, almost surely, $\log G_n(X_1, \dots, X_n) \le \Lambda_n + n \varepsilon$ for all large $n$.
+By the definition of the numeraire (\cref{defs-numeraire}), $\E_{Q^{\otimes n}}[G_n / E^\star_n] \le 1$.
+By Markov's inequality, $Q^{\otimes n}(G_n / E^\star_n \ge e^{n \varepsilon}) \le e^{-n \varepsilon}$, which is summable in $n$.
+By the Borel--Cantelli lemma, almost surely, $G_n / E^\star_n < e^{n \varepsilon}$ at $(X_1, \dots, X_n)$ for all large $n$.
+At such an $n$, the claimed inequality is clear if $E^\star_n = \infty$, and it follows from $G_n < e^{n \varepsilon} E^\star_n$ if $0 < E^\star_n < \infty$.
+If $E^\star_n = 0$, then $G_n = 0$ by the convention $x / 0 = \infty$ for $x > 0$, and $\log G_n = -\infty$.
+This is the argument of \citet[Theorem~5]{algoet1988asymptotic}.
+
+\emph{Step 2: products over blocks.}
+Let $L' < d_\star$ be real.
+By the definition of $d_\star$, there exists $m \ge 1$ such that $a_m > m L'$.
+The numeraire $E^\star_m$ attains the supremum in the definition of $a_m$, by the results quoted after \cref{defs-numeraire}, hence $\E_{Q^{\otimes m}}[\log E^\star_m] > m L'$.
+In particular, the negative part of $\log E^\star_m$ is $Q^{\otimes m}$-integrable, and $E^\star_m > 0$ holds $Q^{\otimes m}$-almost surely.
+By monotone convergence, there exists $c \in \R$ such that $\E_{Q^{\otimes m}}[(\log E^\star_m) \wedge c] > m L'$.
+Let $G_n(x_1, \dots, x_n) = \prod_{j < \lfloor n/m \rfloor} E^\star_m(x_{jm+1}, \dots, x_{jm+m})$ be the product of $E^\star_m$ over the complete blocks of length $m$.
+The blocks are independent under $P^{\otimes n}$, hence $G_n$ is an e-variable of $\cP^{\otimes n}$.
+Under $Q^{\otimes \N}$, the variables $Y_j = (\log E^\star_m(X_{jm+1}, \dots, X_{jm+m})) \wedge c$ for $j \ge 0$ are independent and integrable, with the law of $(\log E^\star_m) \wedge c$ under $Q^{\otimes m}$.
+Almost surely, all the factors of $G_n$ are positive, hence $\log G_n(X_1, \dots, X_n) \ge \sum_{j < \lfloor n/m \rfloor} Y_j$.
+By the strong law of large numbers, $\frac1n \sum_{j < \lfloor n/m \rfloor} Y_j$ tends almost surely to $\frac1m \E_{Q^{\otimes m}}[(\log E^\star_m) \wedge c] > L'$.
+As a consequence, almost surely, $\log G_n(X_1, \dots, X_n) \ge n L'$ for all large $n$.
+
+\emph{Step 3: conclusion.}
+Let $L < L' < d_\star$ be real numbers, and let $G_n$ be the e-variables of Step 2 for $L'$.
+By Step 1 with $\varepsilon = L' - L$, almost surely, $\Lambda_n \ge \log G_n(X_1, \dots, X_n) - n (L' - L) \ge n L$ for all large $n$.
+Hence $\liminf_n \Lambda_n / n \ge L$ almost surely.
+Taking $L$ in a sequence that increases to $d_\star$, we obtain $\liminf_n \Lambda_n / n \ge d_\star$ almost surely, also when $d_\star = \infty$.
+Together with the upper bound, this proves that $\Lambda_n / n \to d_\star$ almost surely.
+\end{proof}
+
+We deduce Stein's lemma from the two almost sure statements, which we apply to the numeraires and to the indicators of tests.
+
+\begin{proof}[Proof of \cref{rate-stein}]
+We fix $\beta \in (0, 1)$, and we write $\alpha^\star_n = \alpha^\star_n(\beta)$.
+
+\emph{Achievability.}
+Let $r < d_\star$ be real, and let $C_n = \{E^\star_n \ge e^{nr}\} \subseteq \cX^n$.
+For all $P \in \cP$, Markov's inequality gives $P^{\otimes n}(C_n) \le e^{-nr} \E_{P^{\otimes n}}[E^\star_n] \le e^{-nr}$.
+Since $r < d_\star$, \cref{rate-as-numeraire} shows that, almost surely, $(X_1, \dots, X_n) \in C_n$ for all large $n$, hence $Q^{\otimes n}(C_n) \to 1$ by dominated convergence.
+Since $\beta < 1$, we have $Q^{\otimes n}(C_n) \ge \beta$ for all large $n$, and then $\alpha^\star_n \le e^{-nr}$, that is, $-\frac1n \log \alpha^\star_n \ge r$.
+Hence $\liminf_n -\frac1n \log \alpha^\star_n \ge r$ for all real $r < d_\star$, and this liminf is at least $d_\star$.
+This proves the theorem when $d_\star = \infty$.
+
+\emph{The strong converse.}
+We assume $d_\star < \infty$, and we let $r > d_\star$ be real.
+For all $n \ge 1$, if there exists a measurable set $C \subseteq \cX^n$ such that $Q^{\otimes n}(C) \ge \beta$ and $\sup_{P \in \cP} P^{\otimes n}(C) \le e^{-nr}$, we let $C_n$ be such a set, and otherwise we let $C_n = \emptyset$.
+In both cases, $M_n = e^{nr} \ind_{C_n}$ is an e-variable of $\cP^{\otimes n}$.
+On the event $\{(X_1, \dots, X_n) \in C_n\}$, we have $\frac1n \log M_n(X_1, \dots, X_n) = r > d_\star$.
+By \cref{rate-as-upper}, almost surely, this event occurs only for finitely many $n$, hence $Q^{\otimes n}(C_n) \to 0$ by dominated convergence.
+Since $\beta > 0$, we have $Q^{\otimes n}(C_n) < \beta$ for all large $n$, and then no set of power at least $\beta$ has size at most $e^{-nr}$.
+For those $n$, we obtain $\alpha^\star_n \ge e^{-nr}$, that is, $-\frac1n \log \alpha^\star_n \le r$.
+Hence $\limsup_n -\frac1n \log \alpha^\star_n \le r$ for all real $r > d_\star$, which concludes the proof.
+This part of the proof uses only $\beta > 0$, and the first part only $\beta < 1$.
+\end{proof}
+
+\subsection{When the game has a value}
+
+The proof of the variational formula is a Sanov-type argument for one observation, which we then apply to blocks of observations.
+We use the formula of Donsker and Varadhan in the following form.
+For a probability measure $S$ and a finite measure $M$ on a measurable space $\cY$,
+\[
+  \KL(S, M) = \sup_f \Bigl\{\int f\,\dd S - \log \int e^f\,\dd M\Bigr\} = \sup_f \Bigl\{\int f\,\dd S - \int e^f\,\dd M + 1\Bigr\},
+\]
+where the suprema are over the bounded measurable functions $f$, and the equalities hold also when $\KL(S, M) = \infty$.
+For a probability measure $M$, the first equality is the formula of Donsker and Varadhan.
+For a finite measure $M \ne 0$, both sides of the first equality increase by $\log M(\cY)$ when we replace $M$ by $M / M(\cY)$, and for $M = 0$, all the expressions are infinite.
+The second equality holds since, for a bounded measurable $f$, the supremum over $c \in \R$ of $\int (f + c)\,\dd S - \int e^{f + c}\,\dd M + 1$ is $\int f\,\dd S - \log \int e^f\,\dd M$.
+We also use the inequality of Donsker and Varadhan, $\E_S[\log E] \le \KL(S, M)$ for a measurable $E \ge 0$ such that $\int E\,\dd M \le 1$.
+It follows from the first form applied to the truncations of $\log E$ to $[-N, N]$, by monotone convergence as $N \to \infty$.
+
+\begin{proof}[Proof of \cref{rate-and-entropy-variational}]
+We first deduce two properties of the relative entropy from the formula of Donsker and Varadhan.
+First, $\KL(\,\cdot\,, M)$ is convex, as a supremum of affine functions.
+Second, the relative entropy to a product law is superadditive over the coordinates.
+That is, if $R$ is a law on $\cY^m$ with marginals $R_1, \dots, R_m$ and $M$ is a law on $\cY$, then $\KL(R, M^{\otimes m}) \ge \sum_{j \le m} \KL(R_j, M)$.
+Indeed, for bounded measurable functions $f_1, \dots, f_m$ on $\cY$, we apply the formula to $F(y) = \sum_{j} f_j(y_j)$, for which $\log \int e^F\,\dd M^{\otimes m} = \sum_{j} \log \int e^{f_j}\,\dd M$.
+We then take the supremum over each $f_j$ separately.
+
+We prove the first two inequalities of item 3 for any null and any alternative, and we then apply them to blocks of $n$ observations.
+
+\emph{The inequality $a_1 \le \Phi_1^\tau(Q)$.}
+For $X \in \cB_1$, let $c(X) = \sup_{P \in \cP} \E_P[X] \in (0, \infty)$.
+Then $X / c(X)$ is an e-variable of $\cP$ with values in a compact subinterval of $(0, \infty)$.
+Its expected logarithm under $Q$ is $\inf_{P \in \cP} v_1(X, P)$.
+By the first equality of \cref{rate-and-entropy-game}, $a_1$ is thus the supremum of $\E_Q[\log E]$ over the e-variables $E$ of $\cP$ with values in a compact subinterval of $(0, \infty)$.
+Let $E$ be such an e-variable and let $\varepsilon > 0$.
+The function $f = \log E$ is bounded and measurable, hence $U = \{R : \lvert \int f\,\dd R - \E_Q[f] \rvert \le \varepsilon\}$ is a basic neighborhood of $Q$.
+For $R \in U$ and $P \in \cP$, the formula of Donsker and Varadhan gives
+\[
+  \E_Q[\log E] - \varepsilon \le \int f\,\dd R \le \KL(R, P) + \log \int E\,\dd P \le \KL(R, P),
+\]
+since $\int E\,\dd P \le 1$.
+We take the infimum over $P \in \cP$ and $R \in U$, which gives $\Phi_1^\tau(Q) \ge \inf_{R \in U} \Phi_1(R) \ge \E_Q[\log E] - \varepsilon$.
+We conclude by letting $\varepsilon \to 0$ and by taking the supremum over $E$.
+
+\emph{The inequality $\Phi_1^\tau(Q) \le d_\star$.}
+Since any neighborhood of $Q$ contains a basic neighborhood, it suffices to show that $r \le d_\star$, where $r = \inf_{R \in U} \KLinf(R, \cP)$ and $U$ is any basic neighborhood of $Q$.
+Let $f_1, \dots, f_k$ and $\varepsilon > 0$ be the bounded measurable functions and the tolerance that define $U$.
+Since $d_\star \ge 0$, we may assume that $r > 0$.
+Let $c$ be a real number such that $0 < c < r$, and let $m \ge 1$.
+We consider the event that the empirical law of $m$ observations lies in $U$,
+\[
+  A = \Bigl\{x \in \cX^m : \Bigl\lvert \frac1m \sum_{j \le m} f_i(x_j) - \int f_i\,\dd Q \Bigr\rvert \le \varepsilon \text{ for } i = 1, \dots, k\Bigr\}.
+\]
+Let $P \in \cP$.
+We first show that $p = P^{\otimes m}(A) \le e^{-mc}$, and we may assume that $p > 0$.
+Let $\tilde P$ be the law $P^{\otimes m}$ conditioned on $A$, let $\tilde P_j$ be its marginal on the coordinate $j$, and let $\bar R = \frac1m \sum_{j \le m} \tilde P_j$.
+For all $i$, we have $\int f_i\,\dd\bar R = \int \frac1m \sum_{j} f_i(x_j)\,\tilde P(\dd x)$.
+The integrand is within $\varepsilon$ of $\int f_i\,\dd Q$ on $A$, which carries $\tilde P$, hence $\bar R \in U$ and $\KL(\bar R, P) \ge \KLinf(\bar R, \cP) \ge r > c$.
+The density of $\tilde P$ with respect to $P^{\otimes m}$ is $\ind_A / p$.
+By superadditivity and then convexity, we obtain
+\[
+  \log\frac1p = \KL(\tilde P, P^{\otimes m}) \ge \sum_{j \le m} \KL(\tilde P_j, P) \ge m\,\KL(\bar R, P) \ge m\,c.
+\]
+That bound holds for all $P \in \cP$, hence $E = \frac12 + \frac12 e^{mc}\,\ind_A$ is an e-variable of $\cP^{\otimes m}$.
+Its logarithm is at least $mc - \log 2$ on $A$ and at least $-\log 2$ elsewhere, hence $a_m \ge \E_{Q^{\otimes m}}[\log E] \ge mc\,Q^{\otimes m}(A) - \log 2$.
+We now bound $Q^{\otimes m}(A)$ from below.
+Under $Q^{\otimes m}$, the average $\frac1m \sum_{j} f_i(x_j)$ has mean $\int f_i\,\dd Q$ and variance $\Var_Q(f_i)/m$, where $\Var_Q(f_i)$ is the variance of $f_i$ under $Q$.
+By Chebyshev's inequality and a union bound over $i$, we obtain $Q^{\otimes m}(\cX^m \setminus A) \le D/m$, with $D = \sum_{i \le k} \Var_Q(f_i)/\varepsilon^2$.
+Since $d_\star \ge a_m/m$ by definition, we obtain
+\[
+  d_\star \ge \frac{a_m}{m} \ge c\,\Bigl(1 - \frac{D}{m}\Bigr) - \frac{\log 2}{m}.
+\]
+We let $m \to \infty$, which gives $c \le d_\star$.
+Taking the supremum over the real numbers $c$ such that $0 < c < r$, we obtain $r \le d_\star$, also when $r = \infty$.
+
+\emph{Item 1, by blocks.}
+Let $n \ge 1$.
+We apply the two previous inequalities to the observations in $\cX^n$, with the null $\cP^{\otimes n}$ and the alternative $Q^{\otimes n}$.
+By definition, $a_1(Q^{\otimes n}, \cP^{\otimes n}) = a_n$.
+The neighborhood envelope of that problem at $Q^{\otimes n}$ is $\Phi_n^\tau(Q^{\otimes n})$, since $\KLinf(S, \cP^{\otimes n}) = \Phi_n(S)$ for all laws $S$ on $\cX^n$.
+We obtain $a_n \le \Phi_n^\tau(Q^{\otimes n}) \le d_\star(Q^{\otimes n}, \cP^{\otimes n})$.
+For $m \ge 1$, we identify $(\cX^n)^m$ with $\cX^{nm}$, so that $(P^{\otimes n})^{\otimes m} = P^{\otimes nm}$ for all $P$ and $(Q^{\otimes n})^{\otimes m} = Q^{\otimes nm}$.
+Hence $a_m(Q^{\otimes n}, \cP^{\otimes n}) = a_{nm}(Q, \cP) \le nm\,d_\star$ for all $m \ge 1$, and $d_\star(Q^{\otimes n}, \cP^{\otimes n}) \le n\,d_\star$.
+This proves item 1.
+
+\emph{Items 2 and 3.}
+By item 1, $a_n / n \le \Phi_n^\tau(Q^{\otimes n}) / n \le d_\star$ for all $n \ge 1$.
+Since $a_n / n$ converges to $d_\star = \sup_{n \ge 1} a_n / n$ (\cref{rate-superadditive}), the sequence $\Phi_n^\tau(Q^{\otimes n}) / n$ converges to $d_\star$, and its supremum is $d_\star$.
+This is item 2.
+The first two inequalities of item 3 are those of the first two steps, and the last one is part of \cref{rate-chain}.
+\end{proof}
+
+On a finite alphabet, we check the hypothesis of \cref{rate-and-entropy-semicontinuity}.
+In the proof, $h(\delta) = -\delta\log\delta - (1 - \delta)\log(1 - \delta)$ is the binary entropy, for $\delta \in (0, 1)$.
+
+\begin{proof}[Proof of \cref{rate-and-entropy-finite}]
+\emph{A domination inequality.}
+Let $Q$, $R$ and $P$ be probability measures on any measurable space and let $\delta \in (0, 1)$ be such that $(1 - \delta)\,Q(A) \le R(A)$ for all measurable $A$.
+We show that
+\[
+  \KL(R, P) \ge (1 - \delta)\,\KL(Q, P) - h(\delta).
+\]
+We use the second form of the formula of Donsker and Varadhan.
+Let $f$ be a bounded measurable function, and let $g = \log(\delta + (1 - \delta)\,e^f)$, which is also bounded and measurable.
+Since $e^g - 1 = (1 - \delta)(e^f - 1)$ and $P$ has mass one, we have $\int e^g\,\dd P - 1 = (1 - \delta)\bigl(\int e^f\,\dd P - 1\bigr)$.
+Furthermore, $g \ge \log\delta$ and $g \ge \log(1 - \delta) + f$ pointwise.
+The function $g - \log\delta$ is nonnegative and $(1 - \delta)\,Q \le R$, hence
+\[
+  \int (g - \log\delta)\,\dd R \ge (1 - \delta) \int (g - \log\delta)\,\dd Q \ge (1 - \delta) \Bigl(\log\frac{1 - \delta}{\delta} + \int f\,\dd Q\Bigr).
+\]
+Rearranging, we obtain $\int g\,\dd R \ge (1 - \delta) \int f\,\dd Q - h(\delta)$.
+We test the formula for $\KL(R, P)$ at $g$, which gives
+\[
+  \KL(R, P) \ge \int g\,\dd R - \int e^g\,\dd P + 1 \ge (1 - \delta) \Bigl(\int f\,\dd Q - \int e^f\,\dd P + 1\Bigr) - h(\delta).
+\]
+We take the supremum over $f$, and the formula for $\KL(Q, P)$ gives the inequality, also when $\KL(Q, P) = \infty$.
+
+\emph{The hypothesis of \cref{rate-and-entropy-semicontinuity}.}
+Let $c < \KLinf(Q, \cP)$ be a real number.
+If $c \le 0$, the hypothesis holds with any test functions and any tolerance, since $\KLinf(R, \cP) \ge 0$ for all probability measures $R$.
+Otherwise, let $b$ be real with $c < b < \KLinf(Q, \cP)$.
+Since $h(\delta) \to 0$ as $\delta \to 0$, there exists $\delta \in (0, 1)$ such that $(1 - \delta)\,b - h(\delta) > c$.
+We take as test functions the functions $\ind_A / Q(A)$ for the finitely many $A \in \cA$ such that $Q(A) > 0$, and we take $\varepsilon = \delta$.
+Let $R$ be a probability measure such that $\lvert R(A) - Q(A) \rvert \le \delta\,Q(A)$ for all $A \in \cA$ with $Q(A) > 0$.
+For these sets, $R(A) \ge (1 - \delta)\,Q(A)$, and that inequality is trivial when $Q(A) = 0$.
+By the domination inequality, for all $P \in \cP$,
+\[
+  \KL(R, P) \ge (1 - \delta)\,\KL(Q, P) - h(\delta) \ge (1 - \delta)\,b - h(\delta) > c,
+\]
+also when $\KL(Q, P) = \infty$.
+Taking the infimum over $P \in \cP$, we obtain $\KLinf(R, \cP) \ge c$.
+This is the hypothesis of \cref{rate-and-entropy-semicontinuity}, and that theorem gives $d_\star(Q, \cP) = \KLinf(Q, \cP)$.
+\end{proof}
+
+We first build the set $Y$, and we prove a theorem of the alternative for functions that admit no arbitrage on it.
+We then build members of $\cP_g$ whose relative entropy from $Q$ is close to $a_1$, and we finally show that the supremum is finite and attained.
+
+\begin{proof}[Proof of \cref{betting-dual}]
+We write $g(x) = (g_1(x), \dots, g_d(x)) \in \R^d$, and $e_1, \dots, e_d$ for the standard basis of $\R^d$.
+Let $h = \sum_i \log(1 + |g_i|)$, which satisfies $\E_Q[h] < \infty$ by the hypothesis, because $\log(1 + |y|) \le \log 2 + \log^+|y|$ for all $y \in \R$.
+
+\emph{Step 1: an integrable bound.}
+For $c, y, y_1, \dots, y_d \ge 0$, we have $\log(1 + c y) \le \log(1 + c) + \log(1 + y)$ and $\log(1 + \sum_i y_i) \le \sum_i \log(1 + y_i)$, as we see by expanding the products $(1 + c)(1 + y)$ and $\prod_i (1 + y_i)$.
+For $\pi \in \R_+^d$, we have $E_\pi \le 1 + (\sum_i \pi_i) \sum_j |g_j|$, and these two inequalities give $(\log E_\pi)^+ \le \log(1 + \sum_i \pi_i) + h$.
+As a consequence, $(\log E_\pi)^+$ is $Q$-integrable, and $\E_Q[\log E_\pi] < \infty$ for all $\pi \in \R_+^d$.
+
+\emph{Step 2: the case $Q \not\ll \cP_g$.}
+In that case, \cref{betting-bets-suffice} shows that the supremum and $\KLinf(Q, \cP_g)$ are both equal to $+\infty$.
+By Step 1, no $\pi \in \Pi$ satisfies $\E_Q[\log E_\pi] = +\infty$, hence the supremum is not attained.
+In the rest of the proof, we assume that $Q \ll \cP_g$.
+
+\emph{Step 3: a set that carries the null and $Q$.}
+We construct a measurable set $Y$ such that $\mu(\cX \setminus Y) = 0$ for all $\mu \in \cP_g$, $Q(\cX \setminus Y) = 0$, and $g_1, \dots, g_d$ admit no arbitrage on $Y$.
+We start from $Y = \cX$, which has the first two properties.
+Suppose that $Y$ has the first two properties, and that some $\lambda \in \R_+^d$ satisfies $\lambda \cdot g \ge 0$ on $Y$ and $\lambda \cdot g(x_0) > 0$ for some $x_0 \in Y$.
+We consider the measurable set $D = Y \cap \{\lambda \cdot g > 0\}$.
+For $\mu \in \cP_g$, the function $\lambda \cdot g$ is $\mu$-integrable and $\mu$-almost surely nonnegative, with $\int \lambda \cdot g \,\dd\mu \le 0$, hence $\mu(D) = 0$.
+The set $D$ is thus polar, and $Q(D) = 0$ since $Q \ll \cP_g$.
+We replace $Y$ by $Y \setminus D$, which still has the first two properties.
+The linear span of the vectors $g(x)$ for $x \in Y \setminus D$ lies in the hyperplane orthogonal to $\lambda$, which does not contain $g(x_0)$.
+Its dimension is thus smaller than the dimension of the span of the vectors $g(x)$ for $x \in Y$.
+As a consequence, the procedure stops after at most $d$ steps, at a set $Y$ with the three properties, which is nonempty because $Q(Y) = 1$.
+
+\emph{Step 4: a theorem of the alternative.}
+In this step, $u_1, \dots, u_d$ are real functions on $\cX$ that admit no arbitrage on the set $Y$ of Step 3, and we write $u = (u_1, \dots, u_d)$.
+We say that $\pi \in \R_+^d$ is \emph{non-redundant} if the only $\lambda \in \R_+^d$ such that $\supp(\lambda) \subseteq \supp(\pi)$ and $\lambda \cdot u = 0$ on $Y$ is $\lambda = 0$, and that $\pi$ is \emph{redundant} otherwise.
+This is the notion of \citet{larsson2026testing}, with ``on $Y$'' in place of ``quasi-surely''.
+We denote by $N$ the set of the non-redundant weights, and we prove three facts.
+
+\emph{(a)} For all $\pi \in \R_+^d$, there exists $\pi' \in N$ such that $\pi' \cdot u = \pi \cdot u$ on $Y$, as in \citet[Lemma 3.2]{larsson2026testing}.
+Indeed, let $\pi$ be redundant, and let $\lambda \ne 0$ be as in the definition.
+With $t = \min\{\pi_i / \lambda_i : \lambda_i > 0\}$, the weights $\pi - t\lambda$ belong to $\R_+^d$, their support is strictly smaller than that of $\pi$, and $(\pi - t\lambda) \cdot u = \pi \cdot u$ on $Y$.
+We conclude by induction on the size of the support.
+
+\emph{(b)} There exist a finite set $F_0 \subseteq Y$ and $\eta > 0$ such that $\eta \sum_i \pi_i \le c$ for all $\pi \in N$ and $c \ge 0$ with $\pi \cdot u \ge -c$ on $F_0$, as in the proof of \citet[Lemma 7.2]{larsson2026testing}.
+Indeed, $N$ is a cone.
+It is closed, since $\pi \in \R_+^d$ belongs to $N$ if and only if, for all nonzero $\lambda \in \R_+^d$ such that $\lambda \cdot u = 0$ on $Y$, some $i$ with $\lambda_i > 0$ satisfies $\pi_i = 0$.
+The set $S$ of the $\theta \in N$ such that $\sum_i \theta_i = 1$ is thus compact.
+If $S$ is empty, then $N = \{0\}$, and any $F_0$ and $\eta$ are suitable.
+Otherwise, let $\theta \in S$.
+If $\theta \cdot u \ge 0$ on $Y$, then the absence of arbitrage gives $\theta \cdot u = 0$ on $Y$, and the definition of $N$ with $\lambda = \theta$ gives $\theta = 0$, which is absurd.
+Hence the open sets $\{\theta \in \R^d : \theta \cdot u(x) < 0\}$, for $x \in Y$, cover $S$.
+By compactness, there exists a finite set $F_0 \subseteq Y$ such that the sets with $x \in F_0$ cover $S$.
+The continuous function $\theta \mapsto \min_{x \in F_0} \theta \cdot u(x)$ is then negative on the compact set $S$, and it is at most $-\eta$ on $S$ for some $\eta > 0$.
+Let now $\pi \in N \setminus \{0\}$ and $c \ge 0$ be such that $\pi \cdot u \ge -c$ on $F_0$.
+Since $\pi / \sum_i \pi_i$ belongs to $S$, some $x \in F_0$ satisfies $-c \le \pi \cdot u(x) \le -\eta \sum_i \pi_i$.
+
+\emph{(c)} For all $x_0 \in Y$, there exist $x_1, \dots, x_n \in Y$ and $w_0, \dots, w_n \ge 0$ such that $w_0 > 0$, $\sum_k w_k = 1$ and $\sum_k w_k u_i(x_k) \le 0$ for all $i$.
+That is, some finitely supported law on $Y$ charges $x_0$, and the functions $u_1, \dots, u_d$ have nonpositive means under it.
+Let $x_1, \dots, x_n$ be the points of $F_0$, and let $C$ be the convex cone generated by the vectors $u(x_0), \dots, u(x_n)$ and $e_1, \dots, e_d$.
+That cone is finitely generated, hence it is closed.
+If $-u(x_0) \in C$, then there exist $v_0, \dots, v_n \ge 0$ and $z \in \R_+^d$ such that $u(x_0) + \sum_k v_k u(x_k) = -z$.
+In that case, with $s = 1 + \sum_k v_k$, the weights $w_0 = (1 + v_0)/s$ and $w_k = v_k / s$ for $k \ge 1$ are suitable.
+Suppose by contradiction that $-u(x_0) \notin C$.
+Since $C$ is closed and convex, the separating hyperplane theorem gives $\pi \in \R^d$ and $t \in \R$ such that $-\pi \cdot u(x_0) < t \le \pi \cdot y$ for all $y \in C$.
+Since $C$ is a cone that contains $0$, we have $t \le 0$ and $\pi \cdot y \ge 0$ for all $y \in C$, as otherwise $\pi \cdot (r y)$ would tend to $-\infty$ as $r \to \infty$.
+The choices $y = e_i$ and $y = u(x_k)$ give $\pi \in \R_+^d$ and $\pi \cdot u \ge 0$ on $F_0$, and we have $\pi \cdot u(x_0) > -t \ge 0$.
+Let $\pi' \in N$ be given by (a).
+Then $\pi' \cdot u = \pi \cdot u \ge 0$ on $F_0$, and (b) with $c = 0$ gives $\pi' = 0$.
+Hence $\pi \cdot u(x_0) = \pi' \cdot u(x_0) = 0$, which is a contradiction.
+
+We now apply (c) to $u = g$, which admits no arbitrage on $Y$ by Step 3.
+For $x_0 \in Y$, the law $\nu = \sum_k w_k \delta_{x_k}$ given by (c) integrates the constraints, with $\int g_i \,\dd\nu \le 0$ for all $i$, hence $\nu \in \cP_g$.
+A measurable set that contains $x_0$ has $\nu$-measure at least $w_0 > 0$, hence it is not polar.
+As a consequence, no polar set meets $Y$.
+Since $\cX \setminus Y$ is polar, a measurable property thus holds quasi-surely if and only if it holds on $Y$.
+In particular, $\Pi$ is the set of the $\pi \in \R_+^d$ such that $1 + \pi \cdot g \ge 0$ on $Y$.
+
+\emph{Step 5: the damped and scaled projection.}
+We now prove that $\KLinf(Q, \cP_g) \le a_1$, where $a_1 = a_1(Q, \cP_g)$.
+If $a_1 = +\infty$, there is nothing to prove, and we thus assume that $a_1$ is finite in Steps 5 to 7.
+Let $E^\star$ be a numeraire of $\cP_g$ against $Q$, which satisfies $\E_Q[\log E^\star] = a_1$ by the results quoted after \cref{defs-numeraire}.
+Since the constant $1$ is an e-variable, we have $a_1 \ge 0$.
+The value $a_1$ is finite, hence the conventions of \cref{sec:setting-evariables} imply that $\log E^\star$ is $Q$-integrable, and $0 < E^\star < \infty$ holds $Q$-almost surely.
+The definition of the numeraire then gives $\int (F / E^\star)\,\dd Q \le 1$ for all $F \in \cE(\cP_g)$.
+Let $\delta, \varepsilon \in (0, 1)$, and let $\mu$ be the measure with density $f = (1 - \varepsilon)/(E^\star(1 + \delta \sum_i |g_i|))$ with respect to $Q$.
+It has the following four properties.
+First, for all $F \in \cE(\cP_g)$, we have $\int F \,\dd\mu \le (1 - \varepsilon) \int (F / E^\star)\,\dd Q \le 1 - \varepsilon$.
+In particular, since the constant $1$ is an e-variable, $\mu(\cX) \le 1 - \varepsilon$ and $\int (1/E^\star)\,\dd Q \le 1$.
+Second, since $\delta |g_i| \le 1 + \delta \sum_j |g_j|$, we have $|g_i| f \le 1/(\delta E^\star)$, and thus $\int |g_i| \,\dd\mu \le 1/\delta$ for all $i$.
+Third, $\mu(\cX \setminus Y) = 0$, since $\mu \ll Q$.
+Fourth, $f$ is positive and finite $Q$-almost surely, hence $Q \ll \mu$ with $\dd Q/\dd\mu = 1/f$, and
+\[
+  \KL(Q, \mu) = \E_Q\Bigl[\log \frac{1}{f}\Bigr] = a_1 + \E_Q\Bigl[\log\Bigl(1 + \delta \sum_i |g_i|\Bigr)\Bigr] + \log\frac{1}{1 - \varepsilon}.
+\]
+The middle term is finite, since $0 \le \log(1 + \delta \sum_i |g_i|) \le h$.
+
+\emph{Step 6: the shifted constraints admit no arbitrage on $Y$.}
+Let $m = 1 - \mu(\cX) \ge \varepsilon$, let $b_i = \int g_i \,\dd\mu$ and $\tilde g_i = g_i + b_i / m$.
+Let $\pi \in \R_+^d$ with $\pi \cdot \tilde g \ge 0$ on $Y$, and let $\sigma = \pi \cdot b / m$.
+Suppose first that $\sigma > 0$.
+Then $1 + (\pi / \sigma) \cdot g = (\pi \cdot \tilde g) / \sigma \ge 0$ on $Y$.
+By Step 4, the weights $\pi / \sigma = m \pi / (\pi \cdot b)$ thus belong to $\Pi$, and $E_{\pi / \sigma}$ is an e-variable of $\cP_g$.
+Since $E_{\pi/\sigma} = 1 + (\pi/\sigma) \cdot g$ on $Y$ and $\mu(\cX \setminus Y) = 0$, we obtain
+\[
+  \int E_{\pi/\sigma} \,\dd\mu = \mu(\cX) + \frac{\pi \cdot b}{\sigma} = \mu(\cX) + m = 1,
+\]
+which contradicts the first property of $\mu$.
+Hence $\sigma \le 0$, and $\pi \cdot g \ge -\sigma \ge 0$ on $Y$.
+The absence of arbitrage for $g_1, \dots, g_d$ on $Y$ then gives $\pi \cdot g = 0$ on $Y$.
+We deduce that $\pi \cdot b = \int \pi \cdot g \,\dd\mu = 0$, hence $\sigma = 0$ and $\pi \cdot \tilde g = 0$ on $Y$.
+
+\emph{Step 7: completion into a member of the null.}
+By Step 6, we can apply (c) of Step 4 to $u = \tilde g$, at any point of $Y$.
+We obtain $x_0, \dots, x_n \in Y$ and $w_0, \dots, w_n \ge 0$ with $\sum_k w_k = 1$ such that $\sum_k w_k \tilde g_i(x_k) \le 0$ for all $i$.
+Let $\rho = \sum_k w_k \delta_{x_k}$, a finitely supported law on $Y$, and let $P = \mu + m \rho$.
+The measure $P$ has mass $\mu(\cX) + m = 1$, and it integrates the constraints by the second property of $\mu$.
+For all $i$, we have
+\[
+  \int g_i \,\dd P = b_i + m \sum_k w_k g_i(x_k) = m \sum_k w_k \tilde g_i(x_k) \le 0,
+\]
+hence $P \in \cP_g$.
+Since $Q \ll \mu \le P$, the chain rule gives $\dd Q/\dd P = (\dd Q/\dd\mu)(\dd\mu/\dd P)$, with $\dd\mu/\dd P \le 1$.
+Hence $\dd Q/\dd P \le \dd Q/\dd\mu$ holds $Q$-almost surely, and
+\[
+  \KLinf(Q, \cP_g) \le \KL(Q, P) \le \KL(Q, \mu) = a_1 + \E_Q\Bigl[\log\Bigl(1 + \delta \sum_i |g_i|\Bigr)\Bigr] + \log\frac{1}{1 - \varepsilon}.
+\]
+As $\delta \to 0$, the integrand of the middle term tends to $0$ pointwise, and it is dominated by the integrable function $h$, hence the middle term tends to $0$ by dominated convergence.
+Letting then $\varepsilon \to 0$, we obtain $\KLinf(Q, \cP_g) \le a_1$.
+By \cref{betting-bets-suffice} and \cref{rate-chain}, the supremum over $\Pi$ is equal to $a_1$, and $a_1 \le \KLinf(Q, \cP_g)$.
+We obtain the equality of the statement, also when $a_1 = +\infty$.
+
+\emph{Step 8: the supremum is finite and attained.}
+Let $N$, $F_0$ and $\eta$ be given by Step 4 for $u = g$, and let $K = N \cap \Pi$.
+By Step 4, $\Pi$ is the set of the $\pi \in \R_+^d$ such that $1 + \pi \cdot g \ge 0$ on $Y$, which is closed.
+For $\pi \in K$, we have $\pi \cdot g \ge -1$ on $F_0 \subseteq Y$, and (b) with $c = 1$ gives $\sum_i \pi_i \le 1/\eta$.
+The set $K$ is thus closed and bounded, hence compact, and it contains $0$.
+For $\pi \in \Pi$, (a) gives $\pi' \in N$ such that $\pi' \cdot g = \pi \cdot g$ on $Y$.
+Then $\pi' \in K$, and $E_{\pi'} = E_\pi$ on $Y$, hence $Q$-almost surely.
+The supremum over $\Pi$ is thus the supremum over $K$.
+Let $(\pi^{(j)})_{j \ge 1}$ be a sequence in $K$ such that $\E_Q[\log E_{\pi^{(j)}}]$ tends to that supremum.
+By compactness, we may assume that $\pi^{(j)}$ converges to some $\pi^\star \in K$.
+The function $t \mapsto \log t^+$ is continuous from $\R$ to $[-\infty, \infty)$, hence $\log E_{\pi^{(j)}} \to \log E_{\pi^\star}$ pointwise.
+Since $\sum_i \pi^{(j)}_i \le 1/\eta$, Step 1 shows that the functions $\log(1 + 1/\eta) + h - \log E_{\pi^{(j)}}$ are nonnegative.
+Fatou's lemma, applied to these functions, gives $\lim_j \E_Q[\log E_{\pi^{(j)}}] \le \E_Q[\log E_{\pi^\star}]$, since $\E_Q[h] < \infty$.
+Hence $\pi^\star \in \Pi$ attains the supremum, which is finite by Step 1, and at least $\E_Q[\log E_0] = 0$.
+With Step 7, this proves that both sides are finite and that the supremum is attained when $Q \ll \cP_g$.
+\end{proof}
+
+On a countable alphabet, we obtain the upper bound on the rate from the inequality of Donsker and Varadhan on the saturation, and the lower bound by merging all but finitely many points.
+The first step of the proof is also used in the proof of \cref{rate-and-entropy-general}.
+
+\begin{proof}[Proof of \cref{rate-and-entropy-countable}]
+\emph{Images of the observations.}
+Let $T : \cX \to \cY$ be a measurable map, and let $T\cP = \{P \circ T^{-1} : P \in \cP\}$.
+For $n \ge 1$, we write $T^{\otimes n}$ for the map that applies $T$ to each coordinate.
+If $E$ is an e-variable of $(T\cP)^{\otimes n}$, then $E \circ T^{\otimes n}$ is an e-variable of $\cP^{\otimes n}$, and its expected logarithm under $Q^{\otimes n}$ is that of $E$ under $(Q \circ T^{-1})^{\otimes n}$.
+Hence $a_n(Q \circ T^{-1}, T\cP) \le a_n(Q, \cP)$ for all $n$, and $d_\star(Q \circ T^{-1}, T\cP) \le d_\star(Q, \cP)$.
+
+\emph{The pointwise closure is contained in the saturation.}
+Let $S \in \cP^{v}$ and $n \ge 1$.
+Since $\cX$ is countable, $[0, 1]^{\cX}$ is metrizable, and there exist $P_k \in \cP$ such that $P_k\{x\} \to S\{x\}$ for all $x \in \cX$.
+Then $P_k^{\otimes n}\{y\} \to S^{\otimes n}\{y\}$ for all $y \in \cX^n$.
+Let $E$ be an e-variable of $\cP^{\otimes n}$.
+If $E(y) = \infty$, then $P_k^{\otimes n}\{y\} = 0$ for all $k$, hence $S^{\otimes n}\{y\} = 0$.
+Fatou's lemma for sums thus gives $\sum_y E(y)\,S^{\otimes n}\{y\} \le \liminf_k \sum_y E(y)\,P_k^{\otimes n}\{y\} \le 1$.
+As a consequence, $S^{\otimes n} \in \eff(\cP^{\otimes n})$ for all $n$, that is, $S \in \bar\cS$.
+
+\emph{The upper bound.}
+Let $S \in \bar\cS$ and $n \ge 1$.
+Since $S^{\otimes n} \in \eff(\cP^{\otimes n})$, all e-variables $E$ of $\cP^{\otimes n}$ satisfy $\int E\,\dd S^{\otimes n} \le 1$.
+By the inequality of Donsker and Varadhan, $\E_{Q^{\otimes n}}[\log E] \le \KL(Q^{\otimes n}, S^{\otimes n}) = n\,\KL(Q, S)$, hence $a_n \le n\,\KL(Q, S)$.
+The last equality holds for any finite measure $S$, since $Q^{\otimes n} \ll S^{\otimes n}$ if and only if $Q \ll S$, and the density is then a product.
+We divide by $n$ and take the supremum over $n$, and with the previous step we obtain $d_\star \le \inf_{S \in \bar\cS} \KL(Q, S) \le \inf_{S \in \cP^{v}} \KL(Q, S)$.
+
+\emph{The lower bound.}
+We show that some $R \in \cP^{v}$ satisfies $\KL(Q, R) \le d_\star$.
+If $d_\star = \infty$, any member of $\cP$ is suitable, and we assume from now on that $d_\star < \infty$.
+For a finite set $F \subseteq \cX$, let $T_F : \cX \to F \cup \{\ast\}$ be the map that is the identity on $F$ and that sends the complement of $F$ to a new point $\ast$.
+For $h : F \to \R$, $s \in \R$ and a measure $S$ on $\cX$ of mass at most one, let
+\[
+  V_{F,h,s}(S) = s + \sum_{x \in F} Q\{x\}\,(h(x) - s) - e^s - \sum_{x \in F} S\{x\}\,(e^{h(x)} - e^s) + 1.
+\]
+That number is a continuous function of the finitely many masses $S\{x\}$ for $x \in F$.
+For $P \in \cP$, let $g$ be the function on $F \cup \{\ast\}$ equal to $h$ on $F$ and to $s$ at $\ast$.
+Since $P$ has mass one, $V_{F,h,s}(P) = \int g\,\dd(Q \circ T_F^{-1}) - \int e^g\,\dd(P \circ T_F^{-1}) + 1$.
+By the formula of Donsker and Varadhan, we obtain $V_{F,h,s}(P) \le \KL(Q \circ T_F^{-1}, P \circ T_F^{-1})$.
+
+For a finite set $F \subseteq \cX$ and $\eta > 0$, let $K(F, \eta)$ be the set of the $S \in \cP^{v}$ such that $V_{F,h,s}(S) \le d_\star + \eta$ for all $h : F \to \R$ and $s \in \R$.
+That set is closed in $\cP^{v}$, as an intersection of closed sets.
+It is also nonempty.
+Indeed, by the first step and by \cref{rate-and-entropy-finite} on the finite alphabet $F \cup \{\ast\}$, we have
+\[
+  \inf_{P \in \cP} \KL(Q \circ T_F^{-1}, P \circ T_F^{-1}) = d_\star(Q \circ T_F^{-1}, T_F\cP) \le d_\star.
+\]
+Some $P \in \cP$ thus satisfies $\KL(Q \circ T_F^{-1}, P \circ T_F^{-1}) < d_\star + \eta$, and that $P$ belongs to $K(F, \eta)$.
+Next, if $F \subseteq G$ and $\eta' \le \eta$, then $K(G, \eta') \subseteq K(F, \eta)$.
+Indeed, $V_{F,h,s} = V_{G,h',s}$, where $h'$ is equal to $h$ on $F$ and to $s$ on $G \setminus F$.
+As a consequence, any finitely many of the sets $K(F, \eta)$ contain $K(G, \eta')$, where $G$ is the union of their finite sets and $\eta'$ is the smallest of their tolerances, hence they have a common point.
+By compactness of $\cP^{v}$, some $R \in \cP^{v}$ belongs to all the sets $K(F, \eta)$, hence $V_{F,h,s}(R) \le d_\star$ for all $F$, $h$ and $s$.
+
+Let $f$ be a bounded function on $\cX$, let $s \in \R$, and let $(F_m)$ be finite sets that increase to $\cX$.
+Since $Q$ and $R$ have mass at most one, the series $\sum_{x} Q\{x\}\,(f(x) - s)$ and $\sum_{x} R\{x\}\,(e^{f(x)} - e^s)$ converge absolutely.
+With $h$ the restriction of $f$ to $F_m$, the number $V_{F_m,h,s}(R)$ thus converges, as $m \to \infty$, to
+\[
+  \int f\,\dd Q - \int e^f\,\dd R - e^s\,(1 - R(\cX)) + 1.
+\]
+That limit is at most $d_\star$ for all $s \in \R$, since $V_{F_m,h,s}(R) \le d_\star$ for all $m$.
+We let $s \to -\infty$, which gives $\int f\,\dd Q - \int e^f\,\dd R + 1 \le d_\star$.
+We take the supremum over $f$, and the formula of Donsker and Varadhan gives $\KL(Q, R) \le d_\star$.
+With the upper bound, we have
+\[
+  d_\star \le \inf_{S \in \bar\cS} \KL(Q, S) \le \inf_{S \in \cP^{v}} \KL(Q, S) \le \KL(Q, R) \le d_\star.
+\]
+All these numbers are thus equal, and the minimum over $\cP^{v}$ is attained at $R$.
+
+\emph{The effective null.}
+Let $n \ge 1$.
+For a probability measure $\nu$ on the Borel sets of the compact metrizable space $\cP^{v}$, let $M_\nu = \int S^{\otimes n}\,\nu(\dd S)$, the measure on $\cX^n$ with $M_\nu\{y\} = \int \prod_{i \le n} S\{y_i\}\,\nu(\dd S)$.
+Let $K$ be the set of the measures $\mu$ on $\cX^n$ such that $\mu \le M_\nu$ for some $\nu$.
+If $\mu \le M_\nu$ and $E$ is an e-variable of $\cP^{\otimes n}$, then $\int E\,\dd\mu \le \int \bigl(\sum_y E(y)\,S^{\otimes n}\{y\}\bigr)\,\nu(\dd S) \le 1$, by Tonelli's theorem and the second step.
+Hence $K \subseteq \eff(\cP^{\otimes n})$.
+For the converse inclusion, let $\lambda$ be a probability measure on $\cX^n$ that charges all points.
+All measures on $\cX^n$ are absolutely continuous with respect to $\lambda$.
+Furthermore, for sequences, the convergence in $\lambda$-probability of their densities with respect to $\lambda$ is the pointwise convergence of the masses of the points.
+We then use \citet[Lemma~4.5]{larsson2025numeraire}, which rests on the bipolar theorem of \citet{brannath1999bipolar}.
+It shows that $\eff(\cP^{\otimes n})$ is the smallest set of measures on $\cX^n$ that contains $\cP^{\otimes n}$, that is convex and solid, and that is closed under pointwise convergence of the masses of the points.
+Here, solid means that the set contains all the measures that are below one of its members.
+It thus suffices to show that $K$ has these properties.
+It contains $P^{\otimes n}$ for all $P \in \cP$, with $\nu$ the Dirac mass at $P$.
+It is solid by definition, and it is convex since $\nu \mapsto M_\nu$ is affine.
+Let $\mu_j \in K$ and $\nu_j$ such that $\mu_j \le M_{\nu_j}$ for all $j$, and suppose that $\mu_j\{y\} \to \mu\{y\}$ for all $y \in \cX^n$.
+By Prokhorov's theorem, the probability measures on the compact metrizable space $\cP^{v}$ form a compact metrizable space for the weak topology.
+A subsequence of $(\nu_j)$ thus converges weakly to a probability measure $\nu$.
+For all $y \in \cX^n$, the function $S \mapsto \prod_{i \le n} S\{y_i\}$ is continuous and bounded on $\cP^{v}$, hence $M_{\nu_j}\{y\} \to M_\nu\{y\}$ along that subsequence.
+We obtain $\mu\{y\} \le M_\nu\{y\}$ for all $y$, hence $\mu \le M_\nu$, since both are measures on a countable set.
+This proves that $K$ is closed, and that $\eff(\cP^{\otimes n}) = K$.
+\end{proof}
+
+On a general space, we first express the rate through finite partitions of blocks, and we then obtain a generalized null law at the rate by compactness, as for the pointwise closure.
+A member $\nu$ of $\cC$ is the limit of a net $(P_\alpha^{\otimes k})_{k \ge 1}$ with $P_\alpha \in \cP$, in the sense that $P_\alpha^{\otimes k}(A) \to \nu_k(A)$ for all $k$ and all measurable $A \subseteq \cX^k$.
+
+\begin{proof}[Proof of \cref{rate-and-entropy-general}]
+Let $L$ be the last expression of the statement.
+We use two properties of $\KL_\pi(R, \nu)$, for a probability measure $R$ and a finitely additive probability $\nu$ on $\cX^k$.
+First, if a partition $\pi'$ refines $\pi$, then $\KL_\pi(R, \nu) \le \KL_{\pi'}(R, \nu)$, by the log-sum inequality.
+Second, $\KL_\pi$ is additive on products.
+That is, let $R'$ and $\nu'$ be of the same kind on $\cX^j$, let $\pi'$ be a partition of $\cX^j$, and let $\nu''$ be a finitely additive probability on $\cX^{k+j}$ such that $\nu''(A \times B) = \nu(A)\,\nu'(B)$ for all $A \in \pi$ and $B \in \pi'$.
+Then $\KL_{\pi \times \pi'}(R \otimes R', \nu'') = \KL_\pi(R, \nu) + \KL_{\pi'}(R', \nu')$, where $\pi \times \pi'$ is the partition into the products of cells.
+
+\emph{The partition formula $d_\star = L$.}
+We first show that $d_\star \le L$.
+Let $k \ge 1$.
+As in the proof of \cref{rate-and-entropy-variational}, the first equality of \cref{rate-and-entropy-game} shows that $a_k$ is the supremum of $\E_{Q^{\otimes k}}[\log E]$ over the e-variables $E$ of $\cP^{\otimes k}$ with values in a compact subinterval of $(0, \infty)$.
+Let $E$ be such an e-variable and let $\eta > 0$.
+We cut the bounded range of $\log E$ into finitely many intervals of length at most $\eta$.
+Their preimages form a finite measurable partition $\pi$ of $\cX^k$, and there exist real numbers $h_A$, for $A \in \pi$, such that $\log E - \eta \le h_A \le \log E$ on $A$.
+For all $P \in \cP$, we have $\sum_{A \in \pi} e^{h_A}\,P^{\otimes k}(A) \le \int E\,\dd P^{\otimes k} \le 1$.
+The inequality of Donsker and Varadhan on the finite set $\pi$, for the images of $Q^{\otimes k}$ and $P^{\otimes k}$, then gives $\sum_{A \in \pi} Q^{\otimes k}(A)\,h_A \le \KL_\pi(Q^{\otimes k}, P^{\otimes k})$.
+As a consequence, $\E_{Q^{\otimes k}}[\log E] - \eta \le \inf_{P \in \cP} \KL_\pi(Q^{\otimes k}, P^{\otimes k}) \le k\,L$.
+We let $\eta \to 0$ and take the supremum over $E$, which gives $a_k \le k\,L$.
+Dividing by $k$ and taking the supremum over $k$, we obtain $d_\star \le L$.
+
+We now show that $L \le d_\star$.
+Let $k \ge 1$ and let $\pi$ be a finite measurable partition of $\cX^k$.
+We take the blocks of $k$ observations as observations, and we have $d_\star(Q^{\otimes k}, \cP^{\otimes k}) \le k\,d_\star$, as in the proof of item 1 of \cref{rate-and-entropy-variational}.
+Let $T_\pi : \cX^k \to \pi$ map a point to its cell.
+We apply the first step of the proof of \cref{rate-and-entropy-countable} to $T_\pi$, and \cref{rate-and-entropy-finite} on the finite alphabet $\pi$.
+We obtain
+\[
+  \inf_{P \in \cP} \KL_\pi(Q^{\otimes k}, P^{\otimes k}) = d_\star\bigl(Q^{\otimes k} \circ T_\pi^{-1}, T_\pi(\cP^{\otimes k})\bigr) \le d_\star(Q^{\otimes k}, \cP^{\otimes k}) \le k\,d_\star.
+\]
+We divide by $k$ and take the supremum over $k$ and $\pi$.
+
+\emph{The rate is at most the divergence rate to a generalized null law.}
+Let $\nu \in \cC$ and $k \ge 1$, and let $(P_\alpha)$ be a net as above.
+We first show that $(\nu_k)_c \in \eff(\cP^{\otimes k})$.
+Let $E$ be an e-variable of $\cP^{\otimes k}$, and let $\varphi = \sum_{j \le J} c_j \ind_{A_j}$ be a simple function such that $\varphi \le E$, with $c_j \ge 0$ and disjoint measurable sets $A_j$.
+Since $(\nu_k)_c \le \nu_k$, we have
+\[
+  \int \varphi\,\dd(\nu_k)_c \le \sum_{j \le J} c_j\,\nu_k(A_j) = \lim_\alpha \sum_{j \le J} c_j\,P_\alpha^{\otimes k}(A_j) = \lim_\alpha \int \varphi\,\dd P_\alpha^{\otimes k} \le 1.
+\]
+The supremum of these integrals over the simple functions $\varphi \le E$ is $\int E\,\dd(\nu_k)_c$, which is thus at most one.
+Hence $(\nu_k)_c \in \eff(\cP^{\otimes k})$, and the duality quoted after \cref{defs-numeraire} gives $a_k \le \KL(Q^{\otimes k}, (\nu_k)_c) = \KL(Q^{\otimes k}, \nu_k)$.
+We divide by $k$ and take the supremum over $k$, which gives $d_\star \le \sup_k \frac1k\,\KL(Q^{\otimes k}, \nu_k)$.
+This bound is also a consequence of the duality of \citet[Corollary 3.6]{ram2026strong}.
+
+\emph{A generalized null law at the rate.}
+We show that some $\nu' \in \cC$ satisfies $\KL(Q^{\otimes k}, \nu'_k) \le k\,d_\star$ for all $k$.
+By Tychonoff's theorem, $\cC$ is compact, as a closed subset of the product of copies of $[0, 1]$ indexed by the pairs $(k, A)$ with $A \subseteq \cX^k$ measurable.
+Indeed, finite additivity passes to limits.
+If $d_\star = \infty$, any member of $\cC$ is suitable.
+Otherwise, for $k \ge 1$, a finite measurable partition $\pi$ of $\cX^k$ and $\varepsilon > 0$, let
+\[
+  \cC_{k, \pi, \varepsilon} = \bigl\{\nu \in \cC : \KL_\pi(Q^{\otimes k}, \nu_k) \le k\,(d_\star + \varepsilon)\bigr\}.
+\]
+That set is closed, since $\KL_\pi(Q^{\otimes k}, \nu_k)$ is a lower semicontinuous function, with values in $[0, \infty]$, of the finitely many masses $\nu_k(A)$ for $A \in \pi$.
+We show that finitely many of these sets, indexed by $(k_i, \pi_i, \varepsilon_i)$ for $i \le N$, have a common point.
+Let $K$ be a common multiple of the $k_i$, let $\pi$ be a common refinement of the partitions $\pi_i^{\otimes K/k_i}$ of $\cX^K$, and let $\varepsilon = \min_i \varepsilon_i$.
+By the partition formula, $\inf_{P \in \cP} \KL_\pi(Q^{\otimes K}, P^{\otimes K}) \le K\,d_\star$, hence some $P \in \cP$ satisfies $\KL_\pi(Q^{\otimes K}, P^{\otimes K}) \le K\,(d_\star + \varepsilon)$.
+By the two properties of $\KL_\pi$ above, for all $i$,
+\[
+  \frac{K}{k_i}\,\KL_{\pi_i}(Q^{\otimes k_i}, P^{\otimes k_i}) = \KL_{\pi_i^{\otimes K/k_i}}(Q^{\otimes K}, P^{\otimes K}) \le \KL_\pi(Q^{\otimes K}, P^{\otimes K}) \le K\,(d_\star + \varepsilon_i).
+\]
+Hence the sequence $(P^{\otimes k})_{k \ge 1}$ belongs to all the sets $\cC_{k_i, \pi_i, \varepsilon_i}$.
+By compactness of $\cC$, some $\nu'$ belongs to all the sets $\cC_{k, \pi, \varepsilon}$.
+Then $\KL(Q^{\otimes k}, \nu'_k) = \sup_\pi \KL_\pi(Q^{\otimes k}, \nu'_k) \le k\,d_\star$ for all $k$.
+
+\emph{Conclusion.}
+By the last two steps, $\sup_k \frac1k\,\KL(Q^{\otimes k}, \nu_k) \ge d_\star$ for all $\nu \in \cC$, with equality at $\nu'$.
+The minimum over $\cC$ is thus $d_\star$, it is attained at $\nu'$, and it is equal to $L$ by the partition formula.
+
+\emph{Superadditivity.}
+Let $\nu \in \cC$ and $k, j \ge 1$.
+We have $\nu_{k+j}(A \times B) = \nu_k(A)\,\nu_j(B)$ for all measurable $A \subseteq \cX^k$ and $B \subseteq \cX^j$, since this holds for the laws $P^{\otimes(k+j)}$ and passes to the limit.
+For partitions $\pi$ of $\cX^k$ and $\pi'$ of $\cX^j$, the additivity on products gives
+\[
+  \KL(Q^{\otimes(k+j)}, \nu_{k+j}) \ge \KL_{\pi \times \pi'}(Q^{\otimes(k+j)}, \nu_{k+j}) = \KL_\pi(Q^{\otimes k}, \nu_k) + \KL_{\pi'}(Q^{\otimes j}, \nu_j).
+\]
+Taking the supremum over $\pi$ and $\pi'$, we see that the sequence $\KL(Q^{\otimes k}, \nu_k)$, with values in $[0, \infty]$, is superadditive.
+By Fekete's lemma, $\frac1k\,\KL(Q^{\otimes k}, \nu_k)$ converges to its supremum over $k$.
+\end{proof}
+
+\subsection{Bandit identification}
+
+We use the setting and the notation of \cref{sec:setting-design,sec:design}.
+The proofs of \cref{design-wald,design-experts-iff} rest on the same construction, in which we run an algorithm several times on disjoint parts of one table.
+In both proofs, we first stop the algorithm at a bounded time, so that each run reads a bounded number of entries of the table.
+
+\begin{proof}[Proof of \cref{design-wald}]
+Let $x = \E_\mu[N(\tau)] \in [0, \infty)^K$.
+Since $\tau < \infty$ $\mu$-almost surely, we have $\sum_a x_a = \E_\mu[\tau]$, and the second inequality is item 3 of \cref{design-blocks}.
+We prove the first inequality.
+We denote by $\rho$ the common law of the seeds.
+We first prove a bound for a run that stops before a fixed time and has a bounded payoff, and we remove these restrictions in the last step.
+
+\emph{Step 1: a bounded run and a bounded payoff.}
+We fix $T \ge 1$, $\eta \in (0, 1)$ and $c \ge 0$, and we let $\sigma = \tau \wedge T$ and
+\[
+  V = \min\bigl\{(1 - \eta)\,Y\,\ind\{\tau \le T\} + \eta,\ e^c\bigr\}.
+\]
+Then $\sigma$ is a stopping time and $V$ is $\cH_\sigma$-measurable, since $Y\,\ind\{\tau \le T\}$ is.
+The variable $V$ takes values in $[b, B]$, where $b = \eta$ and $B = e^c$.
+For $\lambda \in \Lambda$, we have $\E_\lambda[V] \le (1 - \eta)\,\E_\lambda[Y\,\ind\{\tau < \infty\}] + \eta \le 1$.
+Moreover, $N_a(\sigma) \le T$ for all arms $a$.
+Let $x^T = \E_\mu[N(\sigma)]$, which satisfies $x^T \le x$ coordinatewise since $\sigma \le \tau$.
+In Steps 2 to 5, we use only these properties of $\sigma$ and $V$, and we prove that $\E_\mu[\log V] \le \bar D(x^T)$.
+
+\emph{Step 2: a run reads a table.}
+For a seed $u \in \cU$ and a table $\xi = (\xi_{a,i})_{a \le K,\, i \ge 1}$, the \emph{run} with the seed $u$ on the table $\xi$ is the algorithm with $U_1 = u$ and $X = \xi$.
+For a function $f$ of the seed and of the history, such as $N(\sigma)$ or $V$, we write $f(u, \xi)$ for its value along that run.
+The history up to time $t$ involves only the entries of the table of size $N(t)$.
+Since $\{\sigma = t\} \in \cH_t$ and $V\,\ind\{\sigma = t\}$ is $\cH_t$-measurable, we obtain the following property.
+If the run on $\xi$ satisfies $N(\sigma) = s$, then the run on any table that agrees with $\xi$ on the table of size $s$ has the same values of $\sigma$, $N(\sigma)$ and $V$.
+As a consequence, for all $s \in \N^K$, the event $\{N(\sigma) = s\}$ and the value of $V$ on that event are measurable functions of $U_1$ and of the table of size $s$.
+
+\emph{Step 3: runs on disjoint parts of the table.}
+For $s \in \N^K$, let $\theta_s X = (X_{a, s_a + i})_{a \le K,\, i \ge 1}$ be the part of the table beyond the size $s$.
+Let $S^{(0)} = 0$.
+For $j \ge 0$, run $j + 1$ is the run with the seed $U_{j+1}$ on the table $\theta_{S^{(j)}} X$, which consists of the entries that the first $j$ runs have not read.
+We denote by $N^{(j+1)}$ and $V^{(j+1)}$ the values of $N(\sigma)$ and $V$ in run $j + 1$, and we let $S^{(j+1)} = S^{(j)} + N^{(j+1)}$.
+All the runs end, since $\sigma \le T$.
+By induction on $j$ and by Step 2, for all $s \in \N^K$, the event $\{S^{(j)} = s\}$ and the values of the pairs $(N^{(l)}, V^{(l)})$ for $l \le j$ on that event are measurable functions of $U_1, \dots, U_j$ and of the table of size $s$.
+Under any $\Prob_\lambda$, the pair $(U_{j+1}, \theta_s X)$ is independent of these variables and has the law of $(U_1, X)$.
+Indeed, the entries of the table are independent, the law of an entry depends only on its row, and the seeds are i.i.d.\ and independent of the table.
+Let $f \ge 0$ be a measurable function of the pairs $(N^{(l)}, V^{(l)})$ for $l \le j$, and let $g \ge 0$ be a measurable function on $\N^K \times [b, B]$.
+Summing over the values of $S^{(j)}$, we obtain for all instances $\lambda$ that
+\[
+\begin{aligned}
+  \E_\lambda\bigl[f\,g(N^{(j+1)}, V^{(j+1)})\bigr]
+  &= \sum_{s \in \N^K} \E_\lambda\Bigl[f\,\ind\{S^{(j)} = s\}\,
+    g\bigl(N(\sigma), V\bigr)(U_{j+1}, \theta_s X)\Bigr] \\
+  &= \E_\lambda[f]\,\E_\lambda\bigl[g(N(\sigma), V)\bigr].
+\end{aligned}
+\]
+We draw two consequences.
+First, let $W_j = V^{(1)} \cdots V^{(j)}$.
+With $f = W_j$ and $g(s, v) = v$, we obtain by induction on $j$ that $\E_\lambda[W_j] \le 1$ for all $\lambda \in \Lambda$ and $j \ge 0$.
+Second, under $\Prob_\mu$, the pairs $(N^{(j)}, V^{(j)})$ for $j \ge 1$ are independent copies of $(N(\sigma), V)$.
+
+\emph{Step 4: an e-variable on a table of fixed size.}
+We fix $n \in \N^K$ and $m \ge 1$, and we let
+\[
+  Z = \tfrac12 + \tfrac12\,W_m\,\ind\{S^{(m)} \le n\}.
+\]
+The variable $Z$ keeps the product of the payoffs of the first $m$ runs when these runs fit in the table of size $n$.
+It takes values in $[\frac12, \frac12(1 + B^m)]$, and $\E_\lambda[Z] \le 1$ for all $\lambda \in \Lambda$ by Step 3.
+By Step 3 again, $Z$ is a measurable function of $U_1, \dots, U_m$ and of the table of size $n$.
+Let $\tilde Z$ be the integral of $Z$ with respect to $\rho^{\otimes m}$ in the variables $U_1, \dots, U_m$, the table being fixed.
+Since the seeds are independent of the table and have the same law under all instances, $\tilde Z$ is $\cT_n$-measurable and equal to $\E_\lambda[Z \mid \cT_n]$ under $\Prob_\lambda$, for all instances $\lambda$ including $\mu$.
+In particular, $\tilde Z$ takes values in $[\frac12, \frac12(1 + B^m)]$, and $\E_\lambda[\tilde Z] = \E_\lambda[Z] \le 1$ for $\lambda \in \Lambda$.
+Hence $\tilde Z$ is one of the functions in the definition of $a(n)$.
+For each table, Jensen's inequality for the integral over the seeds gives $\log \tilde Z \ge \int \log Z \,\dd\rho^{\otimes m}$, and we obtain $\E_\mu[\log \tilde Z] \ge \E_\mu[\log Z]$.
+Let $C = \max\{\log(1/b), \log B\}$, so that $\lvert \log V \rvert \le C$.
+On the event $\{S^{(m)} \le n\}$, we have $\log Z \ge -\log 2 + \sum_{j \le m} \log V^{(j)}$.
+Elsewhere, $\log Z = -\log 2$, which is at least $-\log 2 + \sum_{j \le m} \log V^{(j)} - mC$.
+We take expectations under $\Prob_\mu$, and Step 3 gives
+\begin{equation*}
+  a(n) \ge \E_\mu[\log \tilde Z] \ge m\,\E_\mu[\log V] - \log 2 - m\,C\,\Prob_\mu\bigl(S^{(m)} \not\le n\bigr). \tag{$\dagger$}
+\end{equation*}
+
+\emph{Step 5: Chebyshev's inequality.}
+Let $\varepsilon > 0$, and let $n \in \N^K$ be such that $n_a \ge m(x^T_a + \varepsilon)$ for all arms $a$ with $x^T_a > 0$.
+If $x^T_a = 0$, then $N_a(\sigma) = 0$ $\mu$-almost surely, hence $S^{(m)}_a = 0 \le n_a$ $\mu$-almost surely.
+If $x^T_a > 0$, then $S^{(m)}_a$ is a sum of $m$ independent copies of $N_a(\sigma)$, which takes values in $[0, T]$ and has mean $x^T_a$.
+The variance of $S^{(m)}_a$ is thus at most $m T^2$, and Chebyshev's inequality gives $\Prob_\mu(S^{(m)}_a > n_a) \le \Prob_\mu(S^{(m)}_a - m x^T_a \ge m\varepsilon) \le T^2/(m \varepsilon^2)$.
+Summing over the arms, we obtain
+\begin{equation*}
+  \Prob_\mu\bigl(S^{(m)} \not\le n\bigr) \le \frac{K T^2}{m\,\varepsilon^2}. \tag{$\ddagger$}
+\end{equation*}
+For $n^{(m)} = \lceil m(x^T + \varepsilon\,\ind_{\supp x^T}) \rceil$, the bounds ($\dagger$) and ($\ddagger$) give $a(n^{(m)}) \ge m\,\E_\mu[\log V] - \log 2 - C K T^2/\varepsilon^2$ for all $m \ge 1$.
+We divide by $m$ and let $m \to \infty$, and we obtain $\liminf_m a(n^{(m)})/m \ge \E_\mu[\log V]$.
+Since this holds for all $\varepsilon > 0$, we obtain $\E_\mu[\log V] \le \bar D(x^T)$.
+
+\emph{Step 6: the limits.}
+If $y \le x$ coordinatewise, then $\supp y \subseteq \supp x$ and $\lceil m(y + \varepsilon\,\ind_{\supp y}) \rceil \le \lceil m(x + \varepsilon\,\ind_{\supp x}) \rceil$.
+Since $a$ is nondecreasing by item 1 of \cref{design-blocks}, the function $\bar D$ is nondecreasing, and Step 5 gives $\E_\mu[\log V] \le \bar D(x^T) \le \bar D(x)$.
+We now let $T \to \infty$.
+Since $\tau < \infty$ $\mu$-almost surely, $V$ is eventually equal to $\min\{(1 - \eta) Y + \eta, e^c\}$, $\mu$-almost surely.
+Since $\log V$ takes values in $[\log \eta, c]$, the dominated convergence theorem gives $\E_\mu[\min\{\log((1 - \eta) Y + \eta), c\}] \le \bar D(x)$.
+We have $\min\{\log Y, c\} + \log(1 - \eta) \le \min\{\log((1 - \eta) Y + \eta), c\}$, hence $\E_\mu[\min\{\log Y, c\}] \le \bar D(x) - \log(1 - \eta)$, and we let $\eta \to 0$.
+If the negative part of $\log Y$ is not $\mu$-integrable, then $\E_\mu[\log Y] = -\infty$ and there is nothing to prove.
+Otherwise, $\min\{\log Y, c\}$ increases to $\log Y$ as $c \to \infty$, and it is bounded from below by $-(\log Y)^-$.
+By monotone convergence, we obtain $\E_\mu[\log Y] \le \bar D(x)$, which is the first inequality.
+\end{proof}
+
+We now describe the algorithm of \cref{design-learning}.
+The rounds of the algorithm occupy windows of time fixed in advance, and the estimate of an expert uses only the blocks that it reads in the current round.
+
+\begin{proof}[Proof of \cref{design-learning}]
+\emph{The algorithm.}
+Let $(j_e, S_e, F_e)_{e \ge 1}$ be the sequence of experts, and let $g_e = \log F_e$.
+For each $e$, let $c_e \ge 0$ be an integer such that $\lvert g_e \rvert \le c_e$.
+We fix weights $w_j > 0$ on the answers such that $\sum_j w_j \le 1$, which exist since $\cI$ is countable, and we fix an arm $a_0$.
+To \emph{read a block} of shape $S$ is to pull each arm $a$ exactly $S_a$ times, in the order of the arms.
+For $t \ge 1$, let $b_t = \lfloor \log_2 t \rfloor$, and let $b_0 = 0$.
+The expert $e$ is \emph{admitted} in round $t$ if $e + \lvert S_e \rvert + c_e \le b_t$.
+An admitted expert satisfies $e \le b_t$, $\lvert S_e \rvert \le b_t$ and $\lvert g_e \rvert \le b_t$, and at most $b_t$ experts are admitted in round $t$.
+The algorithm does not use its seed, and it keeps a product $W^j$, initially equal to $1$, for each answer $j$.
+It proceeds in rounds $t = 0, 1, 2, \dots$, which occupy windows of time fixed in advance.
+Round $t$ consists of an exploration of length $\ell_t = t^2 b_t^2$, followed by an exploitation of length $2^t$.
+It contains the observations number $T_t + 1$ to $T_{t+1}$, where $T_t = \sum_{u < t} (\ell_u + 2^u)$, and its exploration ends at the \emph{decision time} $D_t = T_t + \ell_t$.
+\begin{enumerate}
+  \item \emph{Exploration.} The observations $T_t + 1$ to $D_t$ form $b_t$ slots of length $t^2 b_t$, one for each $e \le b_t$.
+  In its slot, an admitted expert $e$ reads $t^2$ blocks of shape $S_e$, which takes $t^2 \lvert S_e \rvert \le t^2 b_t$ observations.
+  The rest of the slots pulls the arm $a_0$.
+  \item \emph{Decision.} The estimate $\hat v_e(t)$ of an admitted expert $e$ is the mean of the values of $g_e$ on its $t^2$ blocks of round $t$, divided by $\lvert S_e \rvert$.
+  The selected expert $\hat e_t$ is the admitted expert with the largest estimate, with the smallest index among ties.
+  \item \emph{Exploitation.} The selected expert reads $k_t = \lfloor 2^t / \lvert S_{\hat e_t} \rvert \rfloor$ blocks of shape $S_{\hat e_t}$, and at the end of each block, the algorithm multiplies $W^{j_{\hat e_t}}$ by the value of $F_{\hat e_t}$ on that block.
+  The rest of the exploitation pulls the arm $a_0$.
+  If no expert is admitted, the whole exploitation pulls $a_0$.
+\end{enumerate}
+We denote by $W^j_n$ the value of $W^j$ after $n$ observations.
+For $\delta \in (0, 1)$, the stopping time $\tau_\delta$ is the first $n$ such that $W^j_n \ge 1/(\delta w_j)$ for some answer $j$, and $\hat\jmath_\delta$ is that answer.
+That answer is unique, since at most one product changes at each time and $W^j_0 = 1 < 1/(\delta w_j)$.
+The sampling rule does not depend on $\delta$, and we analyze the run that never stops, of which all the $\tau_\delta$ are stopping times.
+We say that a time $n \ge 0$ is \emph{in round} $t$ if $T_t \le n < T_{t+1}$.
+Since $\ell_u \le u^4$, we have $2^t - 1 \le T_t \le (t + 1)^5\,2^t$ for all $t$.
+
+\emph{Fresh blocks.}
+Let $\lambda$ be an instance and $n \ge 0$.
+Under $\Prob_\lambda$, conditionally on $\cH_n$, the observation $Z_{n+1}$ has law $\lambda_{A_{n+1}}$.
+Indeed, on the event $\{N(n) = s,\ A_{n+1} = a\}$, we have $Z_{n+1} = X_{a, s_a + 1}$.
+That entry is independent of $U_1$ and of the table of size $s$, which determine the history up to time $n$ on that event, as in Step 2 of the proof of \cref{design-wald}.
+We apply that fact to the observations of consecutive blocks, one at a time from the last one, and we conclude with the monotone class theorem.
+We obtain the following property.
+Let $T' \ge 0$, let $\phi \ge 0$ be an $\cH_{T'}$-measurable variable, and let $S$ be a shape and $k \ge 1$ such that, on the event $\{\phi \ne 0\}$, the observations $T' + 1$ to $T' + k \lvert S \rvert$ read $k$ consecutive blocks $X^{(1)}, \dots, X^{(k)}$ of shape $S$.
+Then for all measurable functions $G \ge 0$ of $k$ blocks,
+\begin{equation*}
+  \E_\lambda\bigl[\phi\,G(X^{(1)}, \dots, X^{(k)})\bigr] = \E_\lambda[\phi] \int G \,\dd\bigl(\lambda^{(S)}\bigr)^{\otimes k}. \tag{F}
+\end{equation*}
+In particular, with $\phi = 1$, the $t^2$ blocks that an admitted expert $e$ reads in round $t$ are i.i.d.\ with law $\lambda^{(S_e)}$, since their positions are deterministic.
+Moreover, $\{\hat e_t = e\} \in \cH_{D_t}$, and with $\phi = \ind\{\hat e_t = e\}$, (F) shows that the exploitation blocks of round $t$ are i.i.d.\ with law $\lambda^{(S_e)}$ conditionally on $\{\hat e_t = e\}$.
+
+\emph{Validity.}
+Let $\lambda \in \cM$ and $j \ne i^\star(\lambda)$, so that $\lambda \in \Alt_j$.
+Since $F_e$ is an e-variable of $\Alt_j^{(S_e)}$ when $j_e = j$, we have $\int F_e \, \dd\lambda^{(S_e)} \le 1$ for all such experts $e$.
+We show that $(W^j_n)_{n \ge 0}$ is a nonnegative supermartingale under $\Prob_\lambda$, for its own natural filtration.
+Let $n \ge 0$ and let $\Gamma$ be an event determined by $W^j_0, \dots, W^j_n$.
+Let $t$ be the round that contains the observation $n + 1$, and let $e$ be an expert admitted in round $t$.
+On $\{\hat e_t = e\}$, we have $W^j_{n+1} = W^j_n$, unless $j_e = j$ and the observation $n + 1$ ends an exploitation block of $e$.
+In that last case, the block consists of the observations $T' + 1$ to $n + 1$, with $T' = n + 1 - \lvert S_e \rvert \ge D_t$.
+On $\{\hat e_t = e\}$, the product $W^j$ is constant from time $T'$ to time $n$, and $W^j_{n+1} = W^j_{T'} F_e(X^{(1)})$, where $X^{(1)}$ is that block.
+As a consequence, $\Gamma$ is determined by $W^j_0, \dots, W^j_{T'}$ on $\{\hat e_t = e\}$, and $\Gamma \cap \{\hat e_t = e\} \in \cH_{T'}$.
+We apply (F) with $\phi = W^j_{T'}\,\ind_{\Gamma \cap \{\hat e_t = e\}}$, and we obtain
+\[
+  \E_\lambda\bigl[W^j_{n+1}\,\ind_{\Gamma \cap \{\hat e_t = e\}}\bigr]
+  = \E_\lambda\bigl[W^j_{T'}\,\ind_{\Gamma \cap \{\hat e_t = e\}}\bigr] \int F_e \,\dd\lambda^{(S_e)}
+  \le \E_\lambda\bigl[W^j_n\,\ind_{\Gamma \cap \{\hat e_t = e\}}\bigr].
+\]
+We sum over the admitted experts $e$, and we use that $W^j_{n+1} = W^j_n$ if no expert is admitted in round $t$.
+We obtain $\E_\lambda[W^j_{n+1} \ind_\Gamma] \le \E_\lambda[W^j_n \ind_\Gamma]$, which is the supermartingale property.
+Since $W^j_0 = 1$, Ville's inequality shows that $W^j$ reaches $1/(\delta w_j)$ with $\Prob_\lambda$-probability at most $\delta w_j$.
+The algorithm recommends $j$ only on that event.
+Summing over $j \ne i^\star(\lambda)$, we obtain $\Prob_\lambda(\tau_\delta < \infty,\ \hat\jmath_\delta \ne i^\star(\lambda)) \le \delta \sum_j w_j \le \delta$, which is item 1.
+
+\emph{Good rounds.}
+Let $\mu \in \cM$ be as in item 2, let $i = i^\star(\mu)$, and let $D^\star$ be computed for $\mu$ and $\Alt(\mu)$.
+We write $v_e = v_e(\mu)$, and we recall that $v_e \le 0$ if $j_e \ne i$.
+For $\eta > 0$, we say that round $t$ is \emph{$\eta$-good} if it satisfies the two following conditions.
+(a) All the admitted experts $e$ satisfy $\lvert \hat v_e(t) - v_e \rvert \le \eta$.
+(b) If some expert is admitted, then for all $k \le k_t$, the sum of the values of $g_{\hat e_t}$ on the first $k$ exploitation blocks of round $t$ is at least $k\,\lvert S_{\hat e_t} \rvert\,v_{\hat e_t} - \eta\,2^t$.
+A round in which no expert is admitted is $\eta$-good, and an expert is admitted only if $b_t \ge 2$.
+Let $t$ be a round in which an expert $e$ is admitted.
+By (F), the values of $g_e$ on the $t^2$ blocks of $e$ in round $t$ are i.i.d., with values in $[-b_t, b_t]$ and mean $\lvert S_e \rvert\,v_e$.
+Since $\lvert S_e \rvert \ge 1$, Hoeffding's inequality shows that (a) fails for $e$ with probability at most $2 e^{-\eta^2 t^2/(2 b_t^2)}$.
+Conditionally on $\{\hat e_t = e\}$, the exploitation blocks are i.i.d.\ by (F), and there are at most $2^t$ of them.
+By the maximal form of Hoeffding's inequality, the probability that $\hat e_t = e$ and (b) fails is at most $\Prob_\mu(\hat e_t = e)\,e^{-\eta^2 2^t/(2 b_t^2)}$.
+We sum over the at most $b_t$ admitted experts, and we obtain
+\[
+  p_t = \Prob_\mu(\text{round } t \text{ is not } \eta\text{-good}) \le 2\,b_t\,e^{-\eta^2 t^2/(2 b_t^2)} + e^{-\eta^2 2^t/(2 b_t^2)}.
+\]
+Since $b_t \le \log_2 t$, both exponentials are at most $8^{-t}$ for all large $t$.
+Since $T_{2t+2} \le (2t + 3)^5\,4^{t+1}$, we obtain
+\begin{equation*}
+  \sum_{t \ge 0} p_t\,T_{2t+2} < \infty. \tag{R}
+\end{equation*}
+
+\emph{The gain of a good round.}
+Let $L_n = \log W^i_n$.
+In any round $u$, the product $W^i$ changes only at the ends of the at most $2^u$ exploitation blocks, by factors $F_{\hat e_u}$ with $\lvert \log F_{\hat e_u} \rvert \le b_u$.
+Hence $L_n \ge L_{T_u} - b_u 2^u$ for $T_u \le n \le T_{u+1}$, and $L_{T_p} \ge -\sum_{u < p} u\,2^u \ge -p\,2^p$ for all $p \ge 0$.
+Now let $e_0$ be an expert with $j_{e_0} = i$, let $\eta > 0$ and $\gamma$ be such that $0 < \gamma \le v_{e_0} - 2\eta$, and let $t$ be an $\eta$-good round in which $e_0$ is admitted.
+We claim that, for $T_t \le n \le T_{t+1}$,
+\[
+  L_n - L_{T_t} \ge (n - D_t - b_t)\,\gamma - \eta\,2^t.
+\]
+Indeed, let $e = \hat e_t$, which is admitted.
+By (a) and by the choice of $\hat e_t$, we have $v_e \ge \hat v_e(t) - \eta \ge \hat v_{e_0}(t) - \eta \ge v_{e_0} - 2\eta \ge \gamma > 0$, hence $j_e = i$.
+Let $q$ be the number of exploitation blocks of $e$ completed by time $n$.
+In round $t$, the product $W^i$ changes only at the ends of these blocks, hence (b) gives $L_n - L_{T_t} \ge q\,\lvert S_e \rvert\,v_e - \eta\,2^t$.
+Since the exploitation ends at $T_{t+1} = D_t + 2^t$ and $(k_t + 1)\lvert S_e \rvert > 2^t$, we have $n < D_t + (q + 1)\lvert S_e \rvert$.
+Since $\lvert S_e \rvert \le b_t$, we obtain $q\,\lvert S_e \rvert \ge n - D_t - b_t$, and the claim follows from $v_e \ge \gamma > 0$.
+
+\emph{Growth.}
+Let $p \le t$ be such that the rounds $p, \dots, t$ are $\eta$-good and admit $e_0$, and let $T_t \le n \le T_{t+1}$.
+We apply the claim to the rounds $u = p, \dots, t$, at the time $T_{u+1}$ for $u < t$ and at the time $n$ for $u = t$.
+Since $D_u = T_u + \ell_u$, the sum of the gains telescopes, and with $L_{T_p} \ge -p\,2^p$, we obtain
+\begin{equation*}
+  L_n \ge \Bigl(n - T_p - \sum_{u \le t} (\ell_u + b_u)\Bigr)\gamma - \eta\,2^{t+1} - p\,2^p. \tag{W}
+\end{equation*}
+Now let $\beta \ge 0$ be such that $v_{e_0} > \beta + 7\eta$, and let $\gamma = v_{e_0} - 2\eta$, so that $\gamma > \beta + 5\eta$.
+Let $r_0 = e_0 + \lvert S_{e_0} \rvert + c_{e_0}$, so that $e_0$ is admitted in all the rounds $u \ge 2^{r_0}$.
+Let $n$ be in round $t \ge 2^{r_0 + 1}$, and let $p = \lfloor t/2 \rfloor$, so that $e_0$ is admitted in the rounds $p, \dots, t$.
+We have $T_p \le (t + 1)^5\,2^{t/2}$, $\sum_{u \le t} (\ell_u + b_u) \le 2(t + 1)^5$ and $p\,2^p \le (t + 1)^5\,2^{t/2}$.
+If the rounds $p, \dots, t$ are $\eta$-good, (W) thus gives $L_n \ge \gamma n - (3\gamma + 1)(t + 1)^5\,2^{t/2} - 2\eta\,2^t$.
+For $t$ large, we have $(3\gamma + 1)(t + 1)^5\,2^{t/2} \le \eta\,2^t$, and $2^t \le T_t + 1 \le n + 1$.
+As a consequence, there exists $n_1 \ge 2$ such that the following holds for all $n \ge n_1$, with $t$ the round of $n$.
+If the rounds $\lfloor t/2 \rfloor, \dots, t$ are $\eta$-good, then $L_n \ge \gamma n - 3\eta(n + 1) \ge (\beta + 2\eta) n - 3\eta \ge \beta n$.
+A round $t' \ge \lfloor t/2 \rfloor$ satisfies $t \le 2t' + 1$, hence $n < T_{2t'+2}$.
+Each round $t'$ is thus involved in this condition for at most $T_{2t'+2}$ values of $n$, and (R) gives
+\begin{equation*}
+  \sum_{n \ge 0} \Prob_\mu(L_n < \beta n) \le n_1 + \sum_{t' \ge 0} p_{t'}\,T_{2t'+2} < \infty. \tag{S}
+\end{equation*}
+Since the sequence determines $D^\star$ at $\mu$, for all real $\beta$ with $0 \le \beta < D^\star$, there is an expert $e_0$ with $j_{e_0} = i$ and $v_{e_0} > \beta$.
+We apply (S) to such an expert, with $\eta = (v_{e_0} - \beta)/8$, and we obtain $\sum_n \Prob_\mu(L_n < \beta n) < \infty$ for all $\beta \in [0, D^\star)$.
+
+\emph{Almost sure statements.}
+By the Borel--Cantelli lemma, almost surely, for all rational $\beta \in [0, D^\star)$, we have $L_n \ge \beta n$ for all large $n$.
+Let $\beta \in (0, D^\star)$ be rational, which exists since $D^\star > 0$, and let $n_0$ be such that $L_n \ge \beta n$ for all $n \ge n_0$.
+For $n \ge n_0$ such that $\beta n \ge \log(1/(\delta w_i))$, we have $W^i_n \ge 1/(\delta w_i)$, hence $\tau_\delta \le n$.
+As a consequence, $\tau_\delta \le \max(n_0, \log(1/(\delta w_i))/\beta + 1) < \infty$, and $\limsup_{\delta \to 0} \tau_\delta/\log(1/\delta) \le 1/\beta$.
+We let $\beta \to D^\star$ along the rationals.
+
+\emph{Expectation.}
+Let $\beta \in (0, D^\star)$ and $N_\delta = \lceil \log(1/(\delta w_i))/\beta \rceil$.
+For $n \ge N_\delta$, the event $\{\tau_\delta > n\}$ is contained in $\{L_n < \beta n\}$, hence
+\[
+  \E_\mu[\tau_\delta] = \sum_{n \ge 0} \Prob_\mu(\tau_\delta > n)
+  \le N_\delta + \sum_{n \ge 0} \Prob_\mu(L_n < \beta n)
+  \le \frac{\log(1/\delta)}{\beta} + C_\beta,
+\]
+where $C_\beta = \log(1/w_i)/\beta + 1 + \sum_n \Prob_\mu(L_n < \beta n)$ is finite and does not depend on $\delta$.
+We obtain $\limsup_{\delta \to 0} \E_\mu[\tau_\delta]/\log(1/\delta) \le 1/\beta$, and we let $\beta \to D^\star$.
+For $D^\star < \infty$ and $\eta > 0$ with $8\eta < D^\star$, we can choose $e_0$ with $j_{e_0} = i$ and $v_{e_0} > D^\star - \eta$, and then $\beta = D^\star - 8\eta$ satisfies $v_{e_0} > \beta + 7\eta$.
+With (S) for these $e_0$, $\beta$ and $\eta$, we obtain $\E_\mu[\tau_\delta] \le \log(1/\delta)/(D^\star - 8\eta) + C(\eta)$ with $C(\eta) = C_{D^\star - 8\eta}$.
+This is the bound stated after the theorem.
+Finally, since $\Alt(\mu)$ is nonempty and $\tau_\delta < \infty$ $\mu$-almost surely, \cref{design-identification} gives $\E_\mu[\tau_\delta] \ge \kl(\delta, 1 - \delta)/D^\star$ for $\delta \le 1/2$.
+Since $\kl(\delta, 1 - \delta)/\log(1/\delta) \to 1$ as $\delta \to 0$, this proves the limit.
+\end{proof}
+
+In the second direction of the next proof, the experts are the e-variables on tables of fixed size that we built in the proof of \cref{design-wald}, from the algorithms of item 2 stopped at bounded times.
+
+\begin{proof}[Proof of \cref{design-experts-iff}]
+\emph{Item 1 implies item 2.}
+The algorithm of \cref{design-learning}, run with a sequence of experts that determines $D^\star$ at each $\mu \in \cM'$, is $\delta$-correct on $\cM$ for all $\delta \in (0, 1)$.
+At each $\mu \in \cM'$ with $D^\star > 0$, item 2 of \cref{design-learning} gives $\E_\mu[\tau_\delta]/\log(1/\delta) \to 1/D^\star$.
+
+\emph{Item 2 implies item 1: the payoffs.}
+For $r \ge 0$, let $\delta_r = 1/(r + 3) \in (0, \frac12)$ and $B_r = (1 - \delta_r)/\delta_r$.
+Let $\tau_r$ and $\hat\imath_r$ be the stopping time and the recommendation of the algorithm of item 2 at the level $\delta_r$.
+For an answer $j$ and $T \ge 1$, let $V_{r,j,T} = B_r$ on the event $\{\tau_r \le T,\ \hat\imath_r = j\}$, and $V_{r,j,T} = 1/B_r$ elsewhere.
+That variable is $\cH_{\tau_r \wedge T}$-measurable, with values in $[1/B_r, B_r]$.
+For $\lambda \in \Alt_j$, we have $j \ne i^\star(\lambda)$, hence $p = \Prob_\lambda(\tau_r \le T,\ \hat\imath_r = j)$ is at most $\delta_r$ by $\delta_r$-correctness.
+We obtain
+\[
+  \E_\lambda[V_{r,j,T}] = p\,\frac{1 - \delta_r}{\delta_r} + (1 - p)\,\frac{\delta_r}{1 - \delta_r} \le 1.
+\]
+Indeed, the middle term is nondecreasing in $p$ since $\delta_r \le 1/2$, and it is equal to $1$ at $p = \delta_r$.
+
+\emph{Item 2 implies item 1: the experts.}
+For $m \ge 1$ and $n \in \N^K \setminus \{0\}$, let $\tilde Z_{r,j,T,m,n}$ be the function $\tilde Z$ of Step 4 of the proof of \cref{design-wald}, built from the algorithm of level $\delta_r$ and from $m$ and $n$.
+We take there $\sigma = \tau_r \wedge T$, $V = V_{r,j,T}$, $b = 1/B_r$, $B = B_r$ and $\Lambda = \Alt_j$, which satisfy the properties used in Steps 2 to 5 of that proof.
+Hence $\tilde Z_{r,j,T,m,n}$ is a function of the table of size $n$, which does not depend on any instance.
+Its values lie in $[\frac12, \frac12(1 + B_r^m)]$, and $\E_\lambda[\tilde Z_{r,j,T,m,n}] \le 1$ for $\lambda \in \Alt_j$.
+That proof does not use that the algorithm stops under $\lambda$.
+As a consequence, $(j, n, \tilde Z_{r,j,T,m,n})$ is an expert.
+We add the experts $(j, (1, \dots, 1), 1)$, and we enumerate all these experts, for $r \ge 0$, $j \in \cI$, $T \ge 1$, $m \ge 1$ and $n \in \N^K \setminus \{0\}$, in a sequence.
+
+\emph{Item 2 implies item 1: the values.}
+Let $\mu \in \cM'$ and $j = i^\star(\mu)$.
+The values of the experts with answer $j$ are at most $D^\star$ (as noted before \cref{design-learning}).
+It is thus enough to show that, for all real $t < D^\star$, some expert with answer $j$ has a value larger than $t$.
+If $t < 0$, the expert $(j, (1, \dots, 1), 1)$ has value $0 > t$.
+Suppose that $0 \le t < D^\star$, and let $t_1$ be a real such that $t < t_1 < D^\star$.
+By item 2, we have $\E_\mu[\tau_r] \le \log(1/\delta_r)/t_1$ for all large $r$.
+Since $\kl(\delta, 1 - \delta)/\log(1/\delta) \to 1 > t/t_1$ as $\delta \to 0$, we can fix $r$ such that $\E_\mu[\tau_r] < \infty$ and $t\,\E_\mu[\tau_r] < \kl(\delta_r, 1 - \delta_r)$.
+We write $\delta$, $\tau$, $\hat\imath$ and $B$ for $\delta_r$, $\tau_r$, $\hat\imath_r$ and $B_r$.
+We let $E = \E_\mu[\tau]$, $\kappa = \kl(\delta, 1 - \delta)$, $\Delta = \kappa - tE > 0$ and $C = \log B > 0$.
+Since $\tau < \infty$ $\mu$-almost surely, $\delta$-correctness at $\mu$ gives $\Prob_\mu(\tau \le T,\ \hat\imath = j) \ge 1 - \delta - \Prob_\mu(\tau > T)$ for all $T \ge 1$.
+Since $(1 - 2\delta)\,C = \kappa$, we obtain
+\[
+  \E_\mu[\log V_{r,j,T}] = \bigl(2\,\Prob_\mu(\tau \le T,\ \hat\imath = j) - 1\bigr)\,C \ge \kappa - 2\,C\,\Prob_\mu(\tau > T).
+\]
+We choose $T$ such that $2\,C\,\Prob_\mu(\tau > T) < \Delta/3$, we let $\varepsilon = \Delta/(3(tK + 1))$, and we choose $m \ge 1$ such that $m\Delta/3 > \log 2 + C K T^2/\varepsilon^2 + tK$.
+Let $x^T = \E_\mu[N(\tau \wedge T)]$, which satisfies $\sum_a x^T_a \le E$, and let $n_a = \lceil m(x^T_a + \varepsilon) \rceil$ for all arms $a$.
+Then $n \ne 0$ and $\lvert n \rvert \le mE + m\varepsilon K + K$.
+The bounds ($\dagger$) and ($\ddagger$) of the proof of \cref{design-wald} give
+\[
+  \E_\mu\bigl[\log \tilde Z_{r,j,T,m,n}\bigr] \ge m\bigl(\kappa - 2\,C\,\Prob_\mu(\tau > T)\bigr) - \log 2 - \frac{C K T^2}{\varepsilon^2}
+  > m\kappa - \frac{m\Delta}{3} - \log 2 - \frac{C K T^2}{\varepsilon^2}.
+\]
+Moreover, $t \varepsilon K \le \Delta/3$, hence $t\,\lvert n \rvert \le m t E + m\Delta/3 + tK$.
+As a consequence, $\E_\mu[\log \tilde Z_{r,j,T,m,n}] - t\,\lvert n \rvert > m\Delta/3 - \log 2 - C K T^2/\varepsilon^2 - tK > 0$.
+The value of the expert $(j, n, \tilde Z_{r,j,T,m,n})$ at $\mu$ is thus larger than $t$, and the sequence determines $D^\star$ at $\mu$.
+\end{proof}
